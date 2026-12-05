@@ -602,6 +602,12 @@ Relogin:
         MsJson(Result.UserName) = OAuthRefreshToken
         Settings.Set("LoginMsJson", MsJson.ToString(Newtonsoft.Json.Formatting.None))
         Data.Output = New McLoginResult With {.AccessToken = LoginResult.AccessToken, .Name = Result.UserName, .Uuid = Result.UUID, .Type = "Microsoft", .ClientToken = Result.UUID, .ProfileJson = Result.ProfileJson}
+        '微软登录成功：发一条 Windows 通知
+        Try
+            ModNotify.Notify("微软登录成功", "已登录账号 " & Result.UserName & "，可以开始游戏啦！")
+        Catch ex As Exception
+            Logger.Warn(ex, "发送微软登录成功通知失败")
+        End Try
         '结束
 SkipLogin:
         McLaunchLog($"微软登录结束，AccessToken 将在 {DateTimeOffset.FromUnixTimeSeconds(ExpiresAt).LocalDateTime} 过期")

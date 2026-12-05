@@ -216,10 +216,10 @@
     <Compile Include="Modules\Resource\LocalResourceLoaders.vb" />
     <Compile Include="Modules\Minecraft\ModModpack.vb" />
     <Compile Include="Modules\ThirdParty\DragHelper.vb" />
-    <Compile Include="Modules\WindowUpdate.vb" />
     <Compile Include="Modules\ModAnnouncement.vb" />
     <Compile Include="Modules\ModLink.vb" />
     <Compile Include="Modules\ModNotice.vb" />
+    <Compile Include="Modules\ModNotify.vb" />
     <Compile Include="Modules\ModUpdate.vb" />
     <Compile Include="My Project\Resources.Designer.vb">
       <AutoGen>True</AutoGen>

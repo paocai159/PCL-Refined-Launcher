@@ -23,7 +23,7 @@
                         <TextBlock x:Name="LabNoticeTime" Grid.Column="1" FontSize="11.5" VerticalAlignment="Center"
                                    Margin="12,0,2,0" Opacity="0.6" Foreground="{DynamicResource ColorBrush2}" />
                     </Grid>
-                    <Border Height="1" Margin="0,10,0,10" Background="#EEF0F3" />
+                    <Border Height="1" Margin="0,10,0,10" Background="{DynamicResource ColorBrushGray3}" />
                     <TextBlock x:Name="LabNotice" FontSize="13" TextWrapping="Wrap" LineHeight="21"
                                Foreground="{DynamicResource ColorBrush2}" />
                 </StackPanel>

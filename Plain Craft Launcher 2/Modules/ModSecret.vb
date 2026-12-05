@@ -7,7 +7,7 @@ Friend Module ModSecret
     '在开源版的注册表与常规版的注册表隔离，以防数据冲突
     Public Const RegFolder As String = "PCLDebug"
     '用于微软登录的 ClientId
-    Public OAuthClientId As String = If(Environment.GetEnvironmentVariable("PCL_MS_CLIENT_ID"), "")
+    Public OAuthClientId As String = If(Environment.GetEnvironmentVariable("PCL_MS_CLIENT_ID"), "fe72edc2-3a6f-4280-90e8-e2beb64ce7e1")
     'CurseForge API Key
     Public CurseForgeAPIKey As String = If(Environment.GetEnvironmentVariable("PCL_CURSEFORGE_API_KEY"), "")
     '用于匿名数据收集的腾讯云日志服务上报 URL，形如 https://{region}.cls.tencentcs.com/track?topic_id={topic_id}
@@ -65,21 +65,90 @@ Friend Module ModSecret
     Public ColorHue As Integer = 210, ColorSat As Integer = 85, ColorLightAdjust As Integer = 0, ColorHueTopbarDelta As OneOf(Of Integer, Integer()) = 0
     Public ThemeDontClick As Integer = 0
 
+    ''' <summary>当前是否启用了深色模式。</summary>
+    Public IsDarkMode As Boolean = False
+    ''' <summary>卡片/弹窗底色。</summary>
+    Public ColorCard As New MyColor(245, 255, 255, 255)
+
+    ''' <summary>读取系统当前是否使用深色外观（Windows 设置 → 个性化 → 颜色 → 选择默认应用模式）。</summary>
+    Private Function IsSystemDarkTheme() As Boolean
+        Try
+            Dim Key As Microsoft.Win32.RegistryKey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Themes\Personalize")
+            If Key IsNot Nothing Then
+                Dim Raw As Object = Key.GetValue("AppsUseLightTheme")
+                If Raw IsNot Nothing Then Return CInt(Raw) = 0
+            End If
+        Catch
+        End Try
+        Return False
+    End Function
     Public Sub ThemeRefresh(Optional NewTheme As Integer = -1)
         Try
             If ThemeNow = NewTheme AndAlso NewTheme >= 0 Then Return
             If NewTheme >= 0 Then ThemeNow = NewTheme
 
-            Color1 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.2, 25 + ColorLightAdjust * 0.3)
-            Color2 = New MyColor().FromHSL2(ColorHue, ColorSat, 45 + ColorLightAdjust)
-            Color3 = New MyColor().FromHSL2(ColorHue, ColorSat, 55 + ColorLightAdjust)
-            Color4 = New MyColor().FromHSL2(ColorHue, ColorSat, 65 + ColorLightAdjust)
-            Color5 = New MyColor().FromHSL2(ColorHue, ColorSat, 80 + ColorLightAdjust * 0.4)
-            Color6 = New MyColor().FromHSL2(ColorHue, ColorSat, 91 + ColorLightAdjust * 0.1)
-            Color7 = New MyColor().FromHSL2(ColorHue, ColorSat, 95)
-            Color8 = New MyColor().FromHSL2(ColorHue, ColorSat, 97)
-            ColorBg0 = Color4 * 0.4 + Color5 * 0.4 + ColorGray4 * 0.2
-            ColorBg1 = New MyColor(190, Color7)
+            '读取深色模式设置：勾选「跟随系统」时跟随 Windows 外观，否则按「深色模式」开关（设置尚未注册完成时忽略）
+            Dim DarkOn As Boolean = False
+            Dim FollowSystem As Boolean = False
+            Try
+                DarkOn = Settings.Get(Of Boolean)("UiLauncherThemeDark")
+                FollowSystem = Settings.Get(Of Boolean)("UiLauncherThemeFollowSystem")
+            Catch
+            End Try
+            Dim UseDark As Boolean = If(FollowSystem, IsSystemDarkTheme(), DarkOn)
+            IsDarkMode = UseDark
+
+            Dim ColorHalfWhite As MyColor
+            Dim ColorSemiWhite As MyColor
+            Dim ColorSidebar As MyColor
+            If UseDark Then
+                '深色模式：背景压暗、文字提亮，主色调仍跟随所选主题色
+                Color1 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.14, 92)
+                Color2 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.9, 70)
+                Color3 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.85, 79)
+                Color4 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.8, 87)
+                Color5 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.32, 42)
+                Color6 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.26, 32)
+                Color7 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.2, 26)
+                Color8 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.16, 22)
+                ColorBg0 = Color5
+                ColorBg1 = New MyColor(190, Color7)
+                ColorGray1 = New MyColor(237, 237, 237)
+                ColorGray2 = New MyColor(207, 207, 207)
+                ColorGray3 = New MyColor(166, 166, 166)
+                ColorGray4 = New MyColor(128, 128, 128)
+                ColorGray5 = New MyColor(92, 92, 92)
+                ColorGray6 = New MyColor(60, 60, 60)
+                ColorGray7 = New MyColor(52, 52, 52)
+                ColorGray8 = New MyColor(45, 45, 45)
+                ColorCard = New MyColor(245, Color8)
+                ColorHalfWhite = New MyColor(22, 255, 255, 255)
+                ColorSemiWhite = New MyColor(187, Color7)
+                ColorSidebar = New MyColor(241, Color8)
+            Else
+                Color1 = New MyColor().FromHSL2(ColorHue, ColorSat * 0.2, 25 + ColorLightAdjust * 0.3)
+                Color2 = New MyColor().FromHSL2(ColorHue, ColorSat, 45 + ColorLightAdjust)
+                Color3 = New MyColor().FromHSL2(ColorHue, ColorSat, 55 + ColorLightAdjust)
+                Color4 = New MyColor().FromHSL2(ColorHue, ColorSat, 65 + ColorLightAdjust)
+                Color5 = New MyColor().FromHSL2(ColorHue, ColorSat, 80 + ColorLightAdjust * 0.4)
+                Color6 = New MyColor().FromHSL2(ColorHue, ColorSat, 91 + ColorLightAdjust * 0.1)
+                Color7 = New MyColor().FromHSL2(ColorHue, ColorSat, 95)
+                Color8 = New MyColor().FromHSL2(ColorHue, ColorSat, 97)
+                ColorBg0 = Color4 * 0.4 + Color5 * 0.4 + ColorGray4 * 0.2
+                ColorBg1 = New MyColor(190, Color7)
+                ColorGray1 = New MyColor(64, 64, 64)
+                ColorGray2 = New MyColor(115, 115, 115)
+                ColorGray3 = New MyColor(140, 140, 140)
+                ColorGray4 = New MyColor(166, 166, 166)
+                ColorGray5 = New MyColor(204, 204, 204)
+                ColorGray6 = New MyColor(235, 235, 235)
+                ColorGray7 = New MyColor(240, 240, 240)
+                ColorGray8 = New MyColor(245, 245, 245)
+                ColorCard = New MyColor(245, 255, 255, 255)
+                ColorHalfWhite = New MyColor(85, 255, 255, 255)
+                ColorSemiWhite = New MyColor(187, 255, 255, 255)
+                ColorSidebar = New MyColor(241, 255, 255, 255)
+            End If
 
             ColorSemiTransparent = New MyColor(1, Color8)
             Application.Current.Resources("ColorBrush1") = New SolidColorBrush(Color1)
@@ -102,6 +171,31 @@ Friend Module ModSecret
             Application.Current.Resources("ColorObject8") = CType(Color8, Color)
             Application.Current.Resources("ColorObjectBg0") = CType(ColorBg0, Color)
             Application.Current.Resources("ColorObjectBg1") = CType(ColorBg1, Color)
+            '灰度色表
+            Application.Current.Resources("ColorBrushGray1") = New SolidColorBrush(ColorGray1)
+            Application.Current.Resources("ColorBrushGray2") = New SolidColorBrush(ColorGray2)
+            Application.Current.Resources("ColorBrushGray3") = New SolidColorBrush(ColorGray3)
+            Application.Current.Resources("ColorBrushGray4") = New SolidColorBrush(ColorGray4)
+            Application.Current.Resources("ColorBrushGray5") = New SolidColorBrush(ColorGray5)
+            Application.Current.Resources("ColorBrushGray6") = New SolidColorBrush(ColorGray6)
+            Application.Current.Resources("ColorBrushGray7") = New SolidColorBrush(ColorGray7)
+            Application.Current.Resources("ColorBrushGray8") = New SolidColorBrush(ColorGray8)
+            Application.Current.Resources("ColorObjectGray1") = CType(ColorGray1, Color)
+            Application.Current.Resources("ColorObjectGray2") = CType(ColorGray2, Color)
+            Application.Current.Resources("ColorObjectGray3") = CType(ColorGray3, Color)
+            Application.Current.Resources("ColorObjectGray4") = CType(ColorGray4, Color)
+            Application.Current.Resources("ColorObjectGray5") = CType(ColorGray5, Color)
+            Application.Current.Resources("ColorObjectGray6") = CType(ColorGray6, Color)
+            Application.Current.Resources("ColorObjectGray7") = CType(ColorGray7, Color)
+            Application.Current.Resources("ColorObjectGray8") = CType(ColorGray8, Color)
+            '卡片、输入框、侧栏等表面色
+            Application.Current.Resources("ColorBrushCard") = New SolidColorBrush(ColorCard)
+            Application.Current.Resources("ColorBrushLauncherHide") = New SolidColorBrush(If(UseDark, New MyColor(204, 30, 30, 30), New MyColor(221, 221, 221, 221)))
+            Application.Current.Resources("ColorBrushHalfWhite") = New SolidColorBrush(ColorHalfWhite)
+            Application.Current.Resources("ColorBrushSemiWhite") = New SolidColorBrush(ColorSemiWhite)
+            Application.Current.Resources("ColorBrushBackgroundTransparentSidebar") = New SolidColorBrush(ColorSidebar)
+            '卡片投影：深色模式下用黑色阴影
+            Application.Current.Resources("ColorObjectShadow") = CType(If(UseDark, New MyColor(64, 0, 0, 0), Color1), Color)
             ThemeRefreshMain()
         Catch ex As Exception
             Logger.Error(ex, "刷新主题颜色失败", LogBehavior.Toast)
@@ -114,13 +208,21 @@ Friend Module ModSecret
             '顶部条背景
             Dim Brush = New LinearGradientBrush With {.EndPoint = New Point(1, 0), .StartPoint = New Point(0, 0)}
             Dim Deltas = ColorHueTopbarDelta.Switch(Function(d) New Integer() {-d, 0, d}, Function(d) d)
-            Brush.GradientStops.Add(New GradientStop With {.Offset = 0, .Color = New MyColor().FromHSL2(ColorHue + Deltas(0), ColorSat, 48 + ColorLightAdjust)})
-            Brush.GradientStops.Add(New GradientStop With {.Offset = 0.5, .Color = New MyColor().FromHSL2(ColorHue + Deltas(1), ColorSat, 54 + ColorLightAdjust)})
-            Brush.GradientStops.Add(New GradientStop With {.Offset = 1, .Color = New MyColor().FromHSL2(ColorHue + Deltas(2), ColorSat, 48 + ColorLightAdjust)})
+            Dim TopbarLight As Double = If(IsDarkMode, 30, 48 + ColorLightAdjust)
+            Dim TopbarLightMid As Double = If(IsDarkMode, 36, 54 + ColorLightAdjust)
+            Brush.GradientStops.Add(New GradientStop With {.Offset = 0, .Color = New MyColor().FromHSL2(ColorHue + Deltas(0), ColorSat, TopbarLight)})
+            Brush.GradientStops.Add(New GradientStop With {.Offset = 0.5, .Color = New MyColor().FromHSL2(ColorHue + Deltas(1), ColorSat, TopbarLightMid)})
+            Brush.GradientStops.Add(New GradientStop With {.Offset = 1, .Color = New MyColor().FromHSL2(ColorHue + Deltas(2), ColorSat, TopbarLight)})
             FrmMain.PanTitle.Background = Brush
             FrmMain.PanTitle.Background.Freeze()
             '主页面背景
-            If Settings.Get(Of Boolean)("UiBackgroundColorful") Then
+            If IsDarkMode Then
+                Brush = New LinearGradientBrush With {.EndPoint = New Point(0.1, 1), .StartPoint = New Point(0.9, 0)}
+                Brush.GradientStops.Add(New GradientStop With {.Offset = -0.1, .Color = New MyColor().FromHSL2(ColorHue - 15, ColorSat * 0.3, 12)})
+                Brush.GradientStops.Add(New GradientStop With {.Offset = 0.4, .Color = New MyColor().FromHSL2(ColorHue, ColorSat * 0.28, 16)})
+                Brush.GradientStops.Add(New GradientStop With {.Offset = 1.1, .Color = New MyColor().FromHSL2(ColorHue + 15, ColorSat * 0.3, 12)})
+                FrmMain.PanForm.Background = Brush
+            ElseIf Settings.Get(Of Boolean)("UiBackgroundColorful") Then
                 Brush = New LinearGradientBrush With {.EndPoint = New Point(0.1, 1), .StartPoint = New Point(0.9, 0)}
                 Brush.GradientStops.Add(New GradientStop With {.Offset = -0.1, .Color = New MyColor().FromHSL2(ColorHue - 15, ColorSat * 0.8, 91)})
                 Brush.GradientStops.Add(New GradientStop With {.Offset = 0.4, .Color = New MyColor().FromHSL2(ColorHue, ColorSat * 0.8, 91)})
@@ -145,21 +247,15 @@ Friend Module ModSecret
 
 #Region "更新"
 
-    ''' <summary>是否正在检查更新（防止连点或重复触发导致弹出多个窗口）。</summary>
+    ''' <summary>是否正在检查更新（防止连点重复触发）。</summary>
     Private _updateChecking As Boolean = False
 
-    Friend Async Sub UpdateCheckByButton()
+    Friend Sub UpdateCheckByButton()
         If _updateChecking Then Return
         _updateChecking = True
         Try
-            '从更新服务端拉取版本信息（网络请求放后台线程，避免卡住界面）
-            Dim info = Await System.Threading.Tasks.Task.Run(Function() ModUpdate.GetLatestInfo())
-            If Not ModUpdate.IsNewer(info) Then
-                Hint("✅ 已经是最新版本")
-                Return
-            End If
-            '有新版本：交给更新窗口显示更新说明并完成下载、校验、替换、重启
-            WindowUpdate.ShowUpdate(info)
+            '和原版 PCL2 一致：发现新版本直接在后台下载、替换并重启，不弹更新窗口
+            ModUpdate.AutoUpdateAsync(True)
         Catch ex As Exception
             Hint("❌ 更新检测失败：" & ex.Message)
         Finally

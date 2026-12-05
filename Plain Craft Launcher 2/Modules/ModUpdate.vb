@@ -233,6 +233,54 @@ Public Module ModUpdate
         Throw New UpdateException("无法连接更新服务器。" & vbCrLf & String.Join(vbCrLf, errors.Take(4)))
     End Function
 
+    ''' <summary>
+    ''' 静默自动更新（原版 PCL2 的行为）：发现新版本就在后台下载、校验、替换并重启，不弹更新窗口。
+    ''' interactive=True 时（手动点「检查更新」）会在没有新版本或失败时用界面提示反馈。
+    ''' </summary>
+    Public Sub AutoUpdateAsync(Optional interactive As Boolean = False)
+        Global.System.Threading.Tasks.Task.Run(
+            Sub()
+                Try
+                    Dim info = GetLatestInfo()
+                    If Not IsNewer(info) Then
+                        If interactive Then RunInUi(Sub() Hint("✅ 已经是最新版本"))
+                        Return
+                    End If
+                    If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：发现新版本 " & info.Version & "，开始后台下载")
+                    Try
+                        ModNotify.Notify("发现新版本", "正在后台下载 " & info.Version & "，完成后会自动替换并重启")
+                    Catch
+                    End Try
+                    Dim staged = Download(info, Nothing, CancellationToken.None)
+                    If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：下载完成 " & staged)
+                    Try
+                        ModNotify.NotifyDownloaded(info.Version)
+                    Catch
+                    End Try
+                    If ApplyAndRestart(info, staged) Then
+                        '直接退出：走 WPF 正常关闭流程会触发 PCL 动画帧的异常弹窗
+                        Environment.Exit(0)
+                    End If
+                Catch ex As Exception
+                    If Logger.Instance IsNot Nothing Then Logger.Warn(ex, "自动更新失败")
+                    If interactive Then RunInUi(Sub() Hint("❌ 自动更新失败：" & ex.Message))
+                End Try
+            End Sub)
+    End Sub
+
+    ''' <summary>把动作切回 UI 线程执行（自动更新在后台线程里跑）。</summary>
+    Private Sub RunInUi(action As Action)
+        Try
+            Dim app = Application.Current
+            If app Is Nothing Then
+                action.Invoke()
+            Else
+                app.Dispatcher.Invoke(action)
+            End If
+        Catch
+        End Try
+    End Sub
+
     ''' <summary>解析 GitHub Releases JSON 或简单 manifest JSON。</summary>
     Public Function ParseInfo(json As String) As UpdateInfo
         If String.IsNullOrWhiteSpace(json) Then Return Nothing

@@ -23,10 +23,11 @@ Public Class Application
                 ModUpdate.CurrentVersionCode = ModUpdate.VersionCodeFromVersionString(VersionBaseName)
                 ModUpdate.InfoSources.Clear()
                 ModUpdate.InfoSources.Add("https://pcl-refined-launcher-update.pages.dev/version.json?t=" & DateTime.Now.Ticks.ToString())
-                '等主窗口加载完再检查，避免拖慢启动；有新版才弹窗，且同一时间只会有一个窗口
-                WindowUpdate.LogAction = Sub(s) Logger.Info(s)
+                '提前注册通知身份（AppUserModelId + 开始菜单快捷方式），保证第一条通知就有启动器图标
+                Try : ModNotify.EnsureReady() : Catch : End Try
+                '等主窗口加载完再检查；发现新版本直接后台下载、自动替换并重启，不弹更新窗口
                 If Not (e.Args.Contains("--update") OrElse e.Args.Contains("--gpu") OrElse e.Args.Contains("--memory") OrElse ModUpdate.IsUpdatedLaunch(e.Args)) Then
-                    Global.System.Threading.Tasks.Task.Delay(2000).ContinueWith(Sub() WindowUpdate.RunIfUpdateAvailable())
+                    Global.System.Threading.Tasks.Task.Delay(2000).ContinueWith(Sub() ModUpdate.AutoUpdateAsync())
                 End If
                 '更新完成后的提示：只在更新后第一次打开时显示一次
                 If ModUpdate.IsUpdatedLaunch(e.Args) Then
@@ -50,6 +51,12 @@ Public Class Application
                                     Hint("✅ 已更新至 " & newVersion & "，更新完成！", HintType.Green, True)
                                 Catch ex As Exception
                                     Logger.Warn(ex, "显示更新完成提示失败")
+                                End Try
+                                '同时发一条 Windows 系统通知，方便切到别的窗口时也能看到更新结果
+                                Try
+                                    ModNotify.NotifyUpdated(newVersion)
+                                Catch ex As Exception
+                                    Logger.Warn(ex, "发送更新完成通知失败")
                                 End Try
                             End Sub)
                     End If
