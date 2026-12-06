@@ -246,11 +246,20 @@ Public Module ModUpdate
                         If interactive Then RunInUi(Sub() Hint("✅ 已经是最新版本"))
                         Return
                     End If
-                    If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：发现新版本 " & info.Version & "，开始后台下载")
-                    Try
-                        ModNotify.Notify("发现新版本", "正在后台下载 " & info.Version & "，完成后会自动替换并重启")
-                    Catch
-                    End Try
+                    If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：发现新版本 " & info.Version)
+                    '---- 询问用户是否立即更新（与原版 PCL 一致：发现更新！→ 更新！冲！/取消）----
+                    If Not info.Mandatory Then
+                        Dim confirmed As Boolean = False
+                        RunInUi(
+                            Sub()
+                                confirmed = (MyMsgBox("发现启动器更新，是否立即下载？", "发现更新！", "更新！冲！", "取消") = 1)
+                            End Sub)
+                        If Not confirmed Then
+                            If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：用户取消了本次更新")
+                            Return
+                        End If
+                        If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：用户确认更新，开始后台下载")
+                    End If
                     Dim staged = Download(info, Nothing, CancellationToken.None)
                     If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：下载完成 " & staged)
                     Try
