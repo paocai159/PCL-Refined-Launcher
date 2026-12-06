@@ -602,7 +602,10 @@ Public Module ModUpdate
             If exeInZip Is Nothing Then Throw New UpdateException("更新包内未找到启动器可执行文件。")
 
             If progress IsNot Nothing Then progress.Invoke("Apply", 0, "正在准备替换文件…")
-            Dim script = WriteSwapScript(extractDir, Path.GetDirectoryName(exeInZip), target, BuildRestartArgs(info))
+            '包内的新 exe 可能与本机当前 exe 同名，也可能不同名（例如改名发布），
+            '替换脚本统一以包内 exe 名称为准：不同名时删除旧 exe、启动新 exe。
+            Dim newTarget = Path.Combine(Path.GetDirectoryName(target), Path.GetFileName(exeInZip))
+            Dim script = WriteSwapScript(extractDir, Path.GetDirectoryName(exeInZip), target, newTarget, BuildRestartArgs(info))
             Dim psi As New ProcessStartInfo("cmd.exe", "/c """ & script & """") With {
                 .UseShellExecute = False,
                 .CreateNoWindow = True,
@@ -668,7 +671,7 @@ Public Module ModUpdate
     End Function
 
     ''' <summary>生成“等待本进程退出 → 覆盖文件 → 启动新版本 → 自删”的批处理。</summary>
-    Private Function WriteSwapScript(extractDir As String, srcRoot As String, target As String, args As String) As String
+    Private Function WriteSwapScript(extractDir As String, srcRoot As String, target As String, newTarget As String, args As String) As String
         Dim pid = Diagnostics.Process.GetCurrentProcess().Id
         Dim script = Path.Combine(StagingRoot, "apply_update.cmd")
         Dim logPath = Path.Combine(StagingRoot, "apply.log")
@@ -704,7 +707,12 @@ Public Module ModUpdate
         Next
         sb.AppendLine(":launch")
         sb.AppendLine("echo [%date% %time%] launching new version >> ""%LOG%""")
-        sb.AppendLine("start """" /D """ & targetDir & """ """ & target & """ " & args)
+        '新旧 exe 不同名（改名发布）时，删除旧 exe 与旧的 .old 残留，避免旧版本被再次启动
+        sb.AppendLine("if /I not """ & Path.GetFileName(newTarget) & """ == """ & Path.GetFileName(target) & """ (")
+        sb.AppendLine("  del /F /Q """ & target & """ >> ""%LOG%"" 2>&1")
+        sb.AppendLine("  del /F /Q """ & target & ".old"" >> ""%LOG%"" 2>&1")
+        sb.AppendLine(")")
+        sb.AppendLine("start """" /D """ & targetDir & """ """ & newTarget & """ " & args)
         sb.AppendLine("rmdir /S /Q """ & Path.GetDirectoryName(extractDir) & """ >nul 2>nul")
         sb.AppendLine("del /F /Q ""%~f0"" >nul 2>nul")
         File.WriteAllText(script, sb.ToString(), Encoding.Default)

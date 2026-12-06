@@ -10,7 +10,7 @@ Public Module ModBase
         Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString() '显示用版本名
     Public Const CommitHash As String = "" 'Commit Hash，由 GitHub Workflow 自动替换
     '版本号：主×1000000 + 次×10000 + 修订×100 + 编译，与 AssemblyVersion 1.0.4.0 对应
-    Public Const VersionCode As Integer = 1000500
+    Public Const VersionCode As Integer = 1000601
 
     '版本信息
     Public ReadOnly VersionDisplay As String = BuildTypeDisplay & " " & VersionBaseName
@@ -33,7 +33,7 @@ Public Module ModBase
     ''' <summary>
     ''' 程序内嵌图片文件夹路径，以 / 结尾。
     ''' </summary>
-    Public PathImage As String = "pack://application:,,,/Plain Craft Launcher 2;component/Images/"
+    Public PathImage As String = "pack://application:,,,/PCL Refined Launcher;component/Images/"
     ''' <summary>
     ''' 程序的缓存文件夹路径，以 \ 结尾。
     ''' </summary>

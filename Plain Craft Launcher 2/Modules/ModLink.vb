@@ -17,6 +17,16 @@ Public Module ModLink
             If IO.File.Exists(path) Then
                 Dim obj = JObject.Parse(IO.File.ReadAllText(path, Text.Encoding.UTF8))
                 If obj("Link") IsNot Nothing Then
+                    '旧版内置的发现节点 mc1.easytier.cn 已经无法连接，检测到就自动迁移到当前可用的公共节点
+                    Dim link = CType(obj("Link"), JObject)
+                    Dim discoverPeer As String = If(link("DiscoverPeer") Is Nothing, "", link("DiscoverPeer").ToString())
+                    If String.IsNullOrWhiteSpace(discoverPeer) OrElse discoverPeer.Contains("mc1.easytier.cn") Then
+                        Dim def = CType(DefaultLinkConfig()("Link"), JObject)
+                        link("DiscoverPeer") = def("DiscoverPeer")
+                        If link("Peers") Is Nothing OrElse CType(link("Peers"), JArray).Count = 0 Then link("Peers") = def("Peers")
+                        IO.File.WriteAllText(path, obj.ToString(), Text.Encoding.UTF8)
+                        Logger.Warn("联机：本地配置的发现节点已失效，已自动切换为 " & link("DiscoverPeer").ToString())
+                    End If
                     Logger.Info("联机：使用本地配置 " & path)
                     Return obj
                 End If
@@ -39,10 +49,11 @@ Public Module ModLink
             "https://gh-proxy.com/https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-windows-{arch}-v2.6.4.zip")
         link("Argument") = ""
         link("DiscoverPeerId") = 94
-        link("DiscoverPeer") = "tcp://mc1.easytier.cn:55558"
+        'mc1.easytier.cn 已失效（DNS 无记录/连接超时），改用当前可用的 EasyTier 公共服务器
+        link("DiscoverPeer") = "tcp://easytier.weiai.org.cn:11010"
         link("PeersBlackList") = New JArray()
         link("RandomPeer") = 2
-        link("Peers") = New JArray()
+        link("Peers") = New JArray("tcp://easytier.weiai.org.cn:11010")
         link("MandatoryPeers") = New JArray()
         cfg("Link") = link
         Return cfg

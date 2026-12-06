@@ -1,0 +1,6570 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+PCL Refined Launcher
+</name>
+</assembly>
+<members>
+<member name="T:PCL.My.Resources.Resources">
+<summary>
+  一个强类型的资源类，用于查找本地化的字符串等。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.ResourceManager">
+<summary>
+  返回此类使用的缓存的 ResourceManager 实例。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Culture">
+<summary>
+  重写当前线程的 CurrentUICulture 属性，对
+  使用此强类型资源类的所有资源查找执行重写。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.CacheCow_Client">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.CacheCow_Client_FileStore">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.CacheCow_Common">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Custom">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.ForgeInstaller">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Help">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Imazen_WebP">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.libwebp64">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.MeloongCore">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.MeloongCore_Wpf">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Microsoft_Win32_Registry">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.NAudio">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Newtonsoft_Json">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Ookii_Dialogs_Wpf">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.PCLCS">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.System_Net_Http_Formatting">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.ThrottleDebounce">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="P:PCL.My.Resources.Resources.Transformer">
+<summary>
+  查找 System.Byte[] 类型的本地化资源。
+</summary>
+</member>
+<member name="T:PCL.My.MyWpfExtension">
+ <summary>
+ 用于定义“我的 WPF 命名空间”中的可用属性的模块
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="P:PCL.My.MyWpfExtension.Application">
+ <summary>
+ 返回正在运行的应用程序的应用程序对象
+ </summary>
+</member>
+<member name="P:PCL.My.MyWpfExtension.Computer">
+ <summary>
+ 返回有关主机计算机的信息。
+ </summary>
+</member>
+<member name="P:PCL.My.MyWpfExtension.User">
+ <summary>
+ 返回当前用户的信息。  如果希望使用当前的 
+ Windows 用户凭据来运行应用程序，请调用 My.User.InitializeWithWindowsUser()。
+ </summary>
+</member>
+<member name="P:PCL.My.MyWpfExtension.Log">
+ <summary>
+ 返回应用程序日志。可以使用应用程序的配置文件配置侦听器。
+ </summary>
+</member>
+<member name="P:PCL.My.MyWpfExtension.Windows">
+ <summary>
+ 返回项目中定义的 Windows 集合。
+ </summary>
+</member>
+<member name="T:PCL.IRefreshable">
+ <summary>
+ 指示页面可以通过按下 F5 或以其他方式刷新。
+ </summary>
+</member>
+<member name="T:PCL.IDispatcherUnhandledException">
+ <summary>
+ 指示页面可以处理未捕获的异常。
+ </summary>
+</member>
+<member name="T:PCL.IMyRadio">
+ <summary>
+ 指示该控件是可勾选的。
+ </summary>
+</member>
+<member name="M:PCL.LazyLoadBehavior.OnFirstEnterScrollViewerViewport(System.Windows.DependencyObject,System.Action)">
+ <summary>
+ 指定首次进入 ScrollViewer 的可视范围时执行的操作。
+ </summary>
+</member>
+<member name="M:PCL.MyCard.BuildContent">
+ <summary>
+ 使用 ContentBuilder 生成卡片内容。
+ </summary>
+</member>
+<member name="P:PCL.MyCard.UseAnimation">
+ <summary>
+ 是否启用高度改变动画。
+ </summary>
+</member>
+<member name="M:PCL.MyCard.TriggerForceResize">
+ <summary>
+ 通知 MyCard，控件内容已改变，需要中断动画并瞬间更新高度。
+ </summary>
+</member>
+<member name="P:PCL.MyCard.IsSwapped">
+ <summary>
+ 是否已被折叠。
+ </summary>
+</member>
+<member name="P:PCL.ModAnimation.AniSpeed">
+ <summary>
+ 动画速度。最大为 200。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniGroups">
+ <summary>
+ 动画组列表。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniLastTick">
+ <summary>
+ 上一次记刻的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniRunning">
+ <summary>
+ 动画模块是否正在运行。
+ </summary>
+</member>
+<member name="P:PCL.ModAnimation.AniControlEnabled">
+ <summary>
+ 控件动画执行是否开启。先 +1，再 -1。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniData">
+ <summary>
+ 单个动画对象。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.TypeMain">
+ <summary>
+ 动画种类。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.TypeSub">
+ <summary>
+ 动画副种类。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.TimeTotal">
+ <summary>
+ 动画总长度。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.TimeFinished">
+ <summary>
+ 已经执行的动画长度。如果为负数则为延迟。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.TimePercent">
+ <summary>
+ 已经完成的百分比。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.IsAfter">
+ <summary>
+ 是否为“以后”。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.Ease">
+ <summary>
+ 插值器类型。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.Obj">
+ <summary>
+ 动画对象。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.Value">
+ <summary>
+ 动画值。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniData.ValueLast">
+ <summary>
+ 上次执行时的动画值。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="T:PCL.ModAnimation.AniType">
+ <summary>
+ 动画基础种类。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniType.Number">
+ <summary>
+ 单个Double的动画，包括位置、长宽、透明度等。这需要附属类型。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniType.Color">
+ <summary>
+ 颜色属性的动画。这需要附属类型。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniType.Scale">
+ <summary>
+ 缩放控件大小。比起4个DoubleAnimation来说效率更高。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniType.TextAppear">
+ <summary>
+ 文字一个个出现。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniType.Code">
+ <summary>
+ 执行代码。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:PCL.ModAnimation.AniType.ScaleTransform">
+ <summary>
+ 以 WPF 方式缩放控件。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniType.RotateTransform">
+ <summary>
+ 以 WPF 方式旋转控件。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniTypeSub">
+ <summary>
+ 动画扩展种类。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AaX(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 移动X轴的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">进行移动的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaY(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 移动Y轴的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">进行移动的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaWidth(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变宽度的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">宽度改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaHeight(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变高度的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">高度改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaOpacity(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变透明度的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">透明度改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaValue(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变对象的Value属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">Value属性改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaRadius(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变对象的Radius属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">Radius属性改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaBorderThickness(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变对象的BorderThickness属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">BorderThickness属性改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaStrokeThickness(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变对象的StrokeThickness属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">StrokeThickness属性改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+</member>
+<member name="M:PCL.ModAnimation.AaGridLengthWidth(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变 Width 的 GridLength 属性的动画。必须为 Star。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">GridLength.Value 改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+</member>
+<member name="M:PCL.ModAnimation.AaDouble(System.Object,System.Windows.DependencyProperty,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变数字属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Prop">动画的依赖属性。</param>
+ <param name="Value">改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaDouble(System.Threading.ParameterizedThreadStart,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 获取数字动画值。
+ </summary>
+ <param name="Value">改变的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaColor(System.Windows.FrameworkElement,System.Windows.DependencyProperty,PCL.ModBase.MyColor,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变颜色属性的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Prop">动画的依赖属性。</param>
+ <param name="Value">颜色改变的值。以RGB加减法进行计算。不用担心超额。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaColor(System.Windows.FrameworkElement,System.Windows.DependencyProperty,System.String,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 改变颜色属性为一个资源的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Prop">动画的依赖属性。</param>
+ <param name="Res">要将颜色改变为该资源值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaScale(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean,System.Boolean)">
+ <summary>
+ 缩放控件的动画。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">大小改变的百分比（如-0.6）或值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <param name="Absolute">大小改变是否为绝对值。若为 True 则为绝对像素，若为 False 则为相对百分比。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaTextAppear(System.Object,System.Boolean,System.Boolean,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 让一段文字一个个字出现或消失的动画。
+ </summary>
+ <param name="Obj">动画的对象。必须是Label或TextBlock。</param>
+ <param name="Hide">是否为一个个字隐藏。默认为False（一个个字出现）。这些字必须已经存在了。</param>
+ <param name="TimePerText">是否采用根据文本长度决定时间的方式。</param>
+ <param name="Time">动画长度（毫秒）。若TimePerText为True，这代表每个字所占据的时间。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaCode(System.Threading.ThreadStart,System.Int32,System.Boolean)">
+ <summary>
+ 执行代码。
+ </summary>
+ <param name="Code">一个ThreadStart。这将会在执行时在主线程调用。</param>
+ <param name="Delay">代码延迟执行的时间（毫秒）。</param>
+ <param name="After">是否等到以前的动画完成后才执行。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaScaleTransform(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 按照 WPF 方式缩放控件的动画。
+ </summary>
+ <param name="Obj">动画的对象。它必须已经拥有了单一的 ScaleTransform 值。</param>
+ <param name="Value">大小改变的百分比（如-0.6）。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaRotateTransform(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 按照 WPF 方式旋转控件的动画。
+ </summary>
+ <param name="Obj">动画的对象。它必须已经拥有了单一的 ScaleTransform 值。</param>
+ <param name="Value">旋转角度（度）。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:PCL.ModAnimation.AaTranslateX(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 利用 TranslateTransform 移动 X 轴的动画，这不会造成布局更新。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">进行移动的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+</member>
+<member name="M:PCL.ModAnimation.AaTranslateY(System.Object,System.Double,System.Int32,System.Int32,PCL.ModAnimation.AniEase,System.Boolean)">
+ <summary>
+ 利用 TranslateTransform 移动 Y 轴的动画，这不会造成布局更新。
+ </summary>
+ <param name="Obj">动画的对象。</param>
+ <param name="Value">进行移动的值。</param>
+ <param name="Time">动画长度（毫秒）。</param>
+ <param name="Delay">动画延迟执行的时间（毫秒）。</param>
+ <param name="Ease">插值器类型。</param>
+ <param name="After">是否等到以前的动画完成后才继续本动画。</param>
+</member>
+<member name="M:PCL.ModAnimation.AaStack(System.Windows.Controls.StackPanel,System.Int32,System.Int32)">
+ <summary>
+ 将一个StackPanel中的各个项目依次显示。
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="T:PCL.ModAnimation.AniEase">
+ <summary>
+ 缓动函数基类。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniEase.GetValue(System.Double)">
+ <summary>
+ 获取函数值。
+ </summary>
+ <param name="t">时间百分比。</param>
+</member>
+<member name="M:PCL.ModAnimation.AniEase.GetDelta(System.Double,System.Double)">
+ <summary>
+ 获取增量值。
+ </summary>
+ <param name="t1">较大的 X。</param>
+ <param name="t0">较小的 X。</param>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInout">
+ <summary>
+ 渐入渐出组合。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseLinear">
+ <summary>
+ 线性，无缓动。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInFluent">
+ <summary>
+ 平滑开始。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseOutFluent">
+ <summary>
+ 平滑结束。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInoutFluent">
+ <summary>
+ 平滑开始与结束。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseOutFluentWithInitial">
+ <summary>
+ 以特定速度开始的平滑结束。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniEaseOutFluentWithInitial.#ctor(System.Double,System.Double,System.Double)">
+ <param name="InitialPixelPerSecond">初速度，px/s</param>
+ <param name="TotalSecond">总时长，s</param>
+ <param name="TotalDistance">总路程，px</param>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInBack">
+ <summary>
+ 回弹开始。有效时间为 1/3。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseOutBack">
+ <summary>
+ 回弹结束。有效时间为 1/3。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInCar">
+ <summary>
+ 回弹开始，短平滑结束。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseOutCar">
+ <summary>
+ 短平滑开始，回弹结束。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseInElastic">
+ <summary>
+ 弹簧开始。约在 60% 到达最小值。
+ </summary>
+</member>
+<member name="T:PCL.ModAnimation.AniEaseOutElastic">
+ <summary>
+ 弹簧结束。约在 40% 到达最大值。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniStart(System.Collections.IList,System.String,System.Boolean)">
+ <summary>
+ 开始一个动画组。
+ </summary>
+ <param name="AniGroup">由 Aa 开头的函数初始化的 AniData 对象集合。</param>
+ <param name="Name">动画组的名称。如果重复会直接停止同名动画组。</param>
+</member>
+<member name="M:PCL.ModAnimation.AniStart(PCL.ModAnimation.AniData,System.String,System.Boolean)">
+ <summary>
+ 开始一个动画组。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniStop(System.String)">
+ <summary>
+ 直接停止一个动画组。
+ </summary>
+ <param name="name">需要停止的动画组的名称。</param>
+</member>
+<member name="M:PCL.ModAnimation.AniIsRun(System.String)">
+ <summary>
+ 获取动画是否正在进行中。
+ </summary>
+</member>
+<member name="F:PCL.ModAnimation.AniFPS">
+ <summary>
+ 当前的动画 FPS。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniStart">
+ <summary>
+ 开始动画执行。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniTimer(System.Double)">
+ <summary>
+ 动画定时器事件。
+ </summary>
+</member>
+<member name="M:PCL.ModAnimation.AniRun(PCL.ModAnimation.AniData)">
+ <summary>
+ 执行一个动画。
+ </summary>
+ <param name="Ani">执行的动画对象。</param>
+</member>
+<member name="T:PCL.MyExtraTextButton">
+<summary>
+MyExtraTextButton
+</summary>
+</member>
+<member name="M:PCL.MyExtraTextButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="F:PCL.MyImage.FileCacheExpiredTime">
+ <summary>
+ 网络图片的缓存有效期。
+ 在这个时间后，才会重新尝试下载图片。
+ </summary>
+</member>
+<member name="P:PCL.MyImage.EnableCache">
+ <summary>
+ 是否允许将网络图片存储到本地用作缓存。
+ </summary>
+</member>
+<member name="P:PCL.MyImage.Source">
+ <summary>
+ 与 Image 的 Source 类似。
+ 若输入以 http 开头的字符串，则会尝试下载图片然后显示；若 EnableCache 设为 True，图片还会保存为本地缓存。
+ 支持 WebP 格式的图片。
+ </summary>
+</member>
+<member name="P:PCL.MyImage.FallbackSource">
+ <summary>
+ 若 Source 是一个网络图片，该地址将作为第二图片源。
+ </summary>
+</member>
+<member name="P:PCL.MyImage.LoadingSource">
+ <summary>
+ 正在下载网络图片时显示的本地图片。
+ </summary>
+</member>
+<member name="P:PCL.MyImage.ActualSource">
+ <summary>
+ 实际被呈现的图片地址。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageLoaderInit``2(PCL.MyLoading,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,PCL.ModLoader.LoaderTask{``0,``1},System.Action{PCL.ModLoader.LoaderTask{``0,``1}},System.Func{``0},System.Boolean)">
+ <summary>
+ 表明页面存在需要在后台执行的加载器。
+ </summary>
+ <param name="LoaderUi">MyLoading 控件。</param>
+ <param name="PanLoader">MyLoading 控件对应的卡片。</param>
+ <param name="PanContent">加载结束后出现的内容容器。</param>
+ <param name="PanAlways">无论是否在加载总是要显示的容器。可以为 Nothing。</param>
+ <param name="RealLoader">在工作线程执行的加载器。</param>
+ <param name="FinishedInvoke">当加载器执行完成，在 UI 线程触发的 UI 初始化事件。</param>
+</member>
+<member name="M:PCL.MyPageRight.PageLoaderInit``1(PCL.MyLoading,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,PCL.ModLoader.LoaderCombo{``0},System.Action{PCL.ModLoader.LoaderCombo{``0}},System.Func{``0},System.Boolean)">
+ <summary>
+ 表明页面存在需要在后台执行的加载器。
+ </summary>
+ <param name="LoaderUi">MyLoading 控件。</param>
+ <param name="PanLoader">MyLoading 控件对应的卡片。</param>
+ <param name="PanContent">加载结束后出现的内容容器。</param>
+ <param name="PanAlways">无论是否在加载总是要显示的容器。可以为 Nothing。</param>
+ <param name="RealLoader">在工作线程执行的加载器。</param>
+ <param name="FinishedInvoke">当加载器执行完成，在 UI 线程触发的 UI 初始化事件。</param>
+</member>
+<member name="M:PCL.MyPageRight.PageOnEnter">
+ <summary>
+ 需要切换到当前页面，并且原本的 Loaded 事件已执行完成。
+ 需要根据加载器状态，从 Empty 切换到 ContentEnter、LoaderWait、LoaderEnter。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnExit">
+ <summary>
+ 需要切换到其他页面。
+ 需要立即切换至 PageExit 或 Empty。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnForceExit">
+ <summary>
+ 即将切换到其他页面，需要强制完成页面状态清理。
+ 需要立即切换至 Empty。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnContentExit">
+ <summary>
+ PanContent 中的子页面改变，需要让当前内容退出，再显示新的内容。
+ 需要在 PageEnter 事件确认要显示的子页面有哪些。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnEnterAnimationFinished">
+ <summary>
+ 逐个进入动画已执行完成。
+ 需要根据目前状态，从 ContentEnter 切换到 ContentStay，或从 LoaderEnter 切换到 LoaderStayForce。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnExitAnimationFinished">
+ <summary>
+ 逐个退出动画已执行完成。
+ 需要根据目前状态，从 AllExit 切换到 Empty，或从 LoaderExit 切换到 ContentEnter，或从 ContentExit 重新触发 PageOnEnter。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnLoaderWaitFinished">
+ <summary>
+ 加载环进入等待已结束。
+ 需要从 LoaderWait 切换到 LoaderEnter。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageOnLoaderStayFinished">
+ <summary>
+ 加载环展示等待已结束。
+ 需要从 LoaderStayForce 切换到 LoaderStay 或 LoaderExit。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.PageLoaderState(System.Object,PCL.ModBase.LoadState,PCL.ModBase.LoadState)">
+ <summary>
+ 全局加载状态已改变。
+ </summary>
+</member>
+<member name="F:PCL.MyPageRight.DisabledPageAnimControls">
+ <summary>
+ 禁用页面切换动画的控件列表。
+ </summary>
+</member>
+<member name="M:PCL.MyPageRight.GetAllAnimControls(System.Windows.FrameworkElement,System.Boolean)">
+ <summary>
+ 遍历获取所有需要生成动画的控件。
+ </summary>
+</member>
+<member name="T:PCL.MyIconTextButton">
+<summary>
+MyIconTextButton
+</summary>
+</member>
+<member name="M:PCL.MyIconTextButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="M:PCL.MyVirtualizingElement`1.Init">
+ <summary>
+ 实例化此控件。
+ </summary>
+</member>
+<member name="M:PCL.MyVirtualizingElement.Init">
+ <summary>
+ 实例化此控件。
+ </summary>
+</member>
+<member name="M:PCL.MyVirtualizingElement.TryInit(System.Windows.FrameworkElement)">
+ <summary>
+ 获取实例化后的控件。
+ 如果该控件没有实例化，则会立即实例化。
+ 如果类型错误，则返回原值。
+ </summary>
+</member>
+<member name="M:PCL.PclLogger.Format(System.String,MeloongCore.LogLevel,System.String,System.Exception)">
+ <inheritdoc/>
+</member>
+<member name="M:PCL.PclLogger.HandleBehavior(System.String,System.String,MeloongCore.LogBehavior,System.Exception)">
+ <inheritdoc/>
+</member>
+<member name="T:PCL.LocalResourceFile">
+ <summary>
+ 本地的社区资源文件。
+ </summary>
+</member>
+<member name="F:PCL.LocalResourceFile.File">
+ <summary>
+ 该文件的文件信息。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.IsEnabled">
+ <summary>
+ 该文件是否没有被禁用。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.EnabledName">
+ <summary>
+ 假若该资源未被禁用时，文件的文件名。包含 .jar/.litemod 等后缀。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.EnabledFullName">
+ <summary>
+ 假若该资源未被禁用时，文件的完整路径。
+ </summary>
+</member>
+<member name="E:PCL.LocalResourceFile.OnUpdate">
+ <summary>
+ 在初始化结束之后，任何信息被后续更新时触发此事件。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.Display">
+ <summary>
+ 可读名称。
+ 可能为无扩展的文件名，但不会是 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.Description">
+ <summary>
+ Mod 的描述信息。
+ 可能为 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.Version">
+ <summary>
+ Mod 的版本。
+ 不保证符合版本格式规范，且可能为 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.Project">
+ <summary>
+ 该 Mod 关联的网络项目。
+ </summary>
+</member>
+<member name="F:PCL.LocalResourceFile.ProjectVersion">
+ <summary>
+ 本地文件对应的联网文件信息。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.UpdateFile">
+ <summary>
+ 该 Mod 对应的联网最新版本。
+ </summary>
+</member>
+<member name="F:PCL.LocalResourceFile.ChangelogUrls">
+ <summary>
+ 该 Mod 的更新日志网址。
+ </summary>
+</member>
+<member name="F:PCL.LocalResourceFile.OnlineDataLoaded">
+ <summary>
+ 所有网络信息是否已成功加载。
+ </summary>
+</member>
+<member name="M:PCL.LocalResourceFile.ToJson">
+ <summary>
+ 将网络信息保存为 JSON。
+ </summary>
+</member>
+<member name="M:PCL.LocalResourceFile.FromJson(Newtonsoft.Json.Linq.JObject)">
+ <summary>
+ 从 JSON 中读取网络信息。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.HasUpdate">
+ <summary>
+ 该文件是否可以更新。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.CurseForgeHash">
+ <summary>
+ 获取用于 CurseForge 信息获取的 Hash 值（MurmurHash2）。
+ </summary>
+</member>
+<member name="P:PCL.LocalResourceFile.ModrinthHash">
+ <summary>
+ 获取用于 Modrinth 信息获取的 Hash 值（SHA1）。固定为小写。
+ </summary>
+</member>
+<member name="T:PCL.ResourceProject">
+ <summary>
+ 社区资源的项目信息。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Platform">
+ <summary>
+ 该项目信息的所属平台。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Types">
+ <summary>
+ 工程中包含的文件种类。
+ 若为 Modrinth 工程，可能为 Mod 或 数据包。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Slug">
+ <summary>
+ 工程的短名。例如 technical-enchant。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Id">
+ <summary>
+ CurseForge 工程的数字 ID。Modrinth 工程的乱码 ID。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.CurseForgeFileIds">
+ <summary>
+ CurseForge 文件列表的数字 ID。Modrinth 工程的此项无效。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.RawName">
+ <summary>
+ 原始的英文名称。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Description">
+ <summary>
+ 英文描述。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Website">
+ <summary>
+ 来源网站的工程页面网址。确保格式一定标准。
+ CurseForge：https://www.curseforge.com/minecraft/mc-mods/jei
+ Modrinth：https://modrinth.com/mod/technical-enchant
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.LastUpdate">
+ <summary>
+ 最后一次更新的时间。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.DownloadCount">
+ <summary>
+ 下载量计数。注意，该计数仅为一个来源，无法反应两边加起来的下载量！
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.ModLoaders">
+ <summary>
+ 所有支持的 Mod 加载器。可能为 <see cref="F:PCLCS.ModLoaders.None"/>。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Tags">
+ <summary>
+ 描述性标签的内容。已转换为中文。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.LogoUrl">
+ <summary>
+ Logo 图片的下载地址。
+ 若为 Nothing 则没有，保证不为空字符串。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Drops">
+ <summary>
+ 支持的 Drop 编号，从高到低排序，不为 Nothing。
+ 例如：261（26.1.x）、180（1.18.x）。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.UnsafeGameVersions">
+ <summary>
+ Modrinth API 返回的原始版本列表。
+ 仅用于 Modrinth 工程的二次筛选，不会被缓存，不会被预处理。
+ 若非从 Modrinth 获取则为 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.ResourceProject.WikiEntry">
+ <summary>
+ 关联的数据库条目。若为 Nothing 则没有。
+ </summary>
+</member>
+<member name="P:PCL.ResourceProject.WikiId">
+ <summary>
+ MC 百科的页面 ID。若为 0 则没有。
+ </summary>
+</member>
+<member name="P:PCL.ResourceProject.TranslatedName">
+ <summary>
+ 翻译后的中文名。若数据库没有则等同于 RawName。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.#ctor(Newtonsoft.Json.Linq.JObject)">
+ <summary>
+ 从工程 Json 中初始化实例。若出错会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.FromProjectId(System.String,PCLCS.ResourcePlatforms)">
+ <summary>
+ 从工程 ID 联网获取对应工程的信息。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.FromProjectIds(System.Collections.Generic.IEnumerable{System.String},PCLCS.ResourcePlatforms)">
+ <summary>
+ 从工程 ID 列表联网获取工程信息，结果不按原顺序排列。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.ToJson">
+ <summary>
+ 将当前实例转为可用于保存缓存的 Json。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.ToResourceItem(System.Boolean,System.Boolean)">
+ <summary>
+ 将当前工程信息实例化为控件。
+ </summary>
+</member>
+<member name="F:PCL.ResourceProject.Cache">
+ <summary>
+ 工程 ID 对应的工程实例的缓存。不会保存到文件。
+ </summary>
+</member>
+<member name="M:PCL.ResourceProject.IsLike(PCL.ResourceProject)">
+ <summary>
+ 检查是否与某个 Project 是相同的工程，只是在不同的网站。
+ </summary>
+</member>
+<member name="T:PCL.ResourceVersion">
+ <summary>
+ 社区资源的单个可下载版本。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Id">
+ <summary>
+ 用于唯一性鉴别该版本的 ID。CurseForge 中为 123456 的大整数，Modrinth 中为英文乱码的 Version 字段。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.ResourceType">
+ <summary>
+ 该版本所对应的单一资源类别。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Display">
+ <summary>
+ 版本描述名。
+ 并非文件名或版本号，是由上传者完全自定义的字段。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.ReleaseDate">
+ <summary>
+ 发布时间。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.DownloadCount">
+ <summary>
+ 下载量计数。
+ 注意，仅为一个平台的计数，无法反映多平台加起来的下载量，且 CurseForge 可能错误地返回 0。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Version">
+ <summary>
+ 版本号。
+ 不一定是标准格式。CurseForge 默认为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.ModLoaders">
+ <summary>
+ 所有支持的 Mod 加载器列表。可能为 <see cref="F:PCLCS.ModLoaders.None"/>。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.GameVersions">
+ <summary>
+ 支持的游戏版本列表。类型包括："26.1.5"，"26.1"，"26.1 预览版"，"1.18.5"，"1.18"，"1.18 预览版"，"21w15a"，"未知版本"。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.ReleaseType">
+ <summary>
+ 发布状态。
+ </summary>
+</member>
+<member name="P:PCL.ResourceVersion.ReleaseTypeDisplay">
+ <summary>
+ 发布状态的友好描述。
+ 例如："正式版"，"Beta 版"。
+ </summary>
+</member>
+<member name="P:PCL.ResourceVersion.DownloadAvailable">
+ <summary>
+ 下载信息是否可用。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.FileName">
+ <summary>
+ 文件名。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.DownloadUrls">
+ <summary>
+ 对应文件的所有可能的下载 URL。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Hash">
+ <summary>
+ 对应文件的 SHA1 或 MD5。固定为小写。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Size">
+ <summary>
+ 文件大小。不可用时为 -1。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.RawDependencies">
+ <summary>
+ 作为该版本依赖项的项目 ID。
+ 它们可能没有加载，在加载后会添加到 Dependencies 中（主要是因为 Modrinth 返回的是字符串 ID 而非 Slug，导致 Project.Id 查询不到）。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.Dependencies">
+ <summary>
+ 作为该版本依赖项的项目 ID。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.FromPlatformJson(Newtonsoft.Json.Linq.JObject,PCLCS.ResourceTypes)">
+ <summary>
+ 从平台 API 返回的 JSON 中初始化实例。若出错会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.FromProjectId(System.String,PCLCS.ResourcePlatforms,System.Boolean)">
+ <summary>
+ 从项目 ID 获取其下的全部版本列表，并获取其前置项目信息。
+ </summary>
+</member>
+<member name="F:PCL.ResourceVersion.ProjectFilesCache">
+ <summary>
+ 项目 ID 对应的版本信息的缓存。不会保存到文件。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.FromCacheJson(Newtonsoft.Json.Linq.JObject)">
+ <summary>
+ 从缓存 JSON 读取字段数据。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.ToCacheJson">
+ <summary>
+ 转为缓存 JSON。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.ToListItem(PCL.MyListItem.ClickEventHandler,PCL.MyIconButton.ClickEventHandler,System.Boolean)">
+ <summary>
+ 转为列表项。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.ToNetFile(System.String,System.Nullable{PCL.ResourceVersion.DownloadReason},System.String,PCLCS.ModLoaders)">
+ <summary>
+ 获取下载信息。
+ </summary>
+ <param name="LocalFileOrFolder">目标本地文件夹，或完整的文件路径。会自动判断类型。</param>
+</member>
+<member name="M:PCL.ResourceVersion.ParseModrinthTrackArguments(System.Collections.Generic.List{System.String},System.Nullable{PCL.ResourceVersion.DownloadReason},System.String,PCLCS.ModLoaders)">
+ <summary>
+ 添加 Modrinth 追踪参数。
+ </summary>
+</member>
+<member name="M:PCL.ResourceVersion.ParseCurseForgeDownloadUrls(System.String)">
+ <summary>
+ 重新整理 CurseForge 的下载地址。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.Storage">
+ <summary>
+ 结果存储器，会从中获取需加载的页面等。
+ 加载后也应输出到此处。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.TargetResultCount">
+ <summary>
+ 应当尽量达成的结果数量。
+ </summary>
+</member>
+<member name="P:PCL.ResourceSearcher.SearchRequest.CanContinue">
+ <summary>
+ 根据加载位置记录，是否还可以继续获取内容。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.Type">
+ <summary>
+ 筛选资源种类。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.Tag">
+ <summary>
+ 筛选资源标签。空字符串代表不限制。格式例如 "406/worldgen"，分别是 CurseForge 和 Modrinth 的 ID。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.ModLoaders">
+ <summary>
+ 筛选 Mod 加载器类别。
+ <see cref="F:PCLCS.ModLoaders.None"/> 代表不筛选。
+ 对于 Modrinth 请求，支持多个枚举值。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.GameVersion">
+ <summary>
+ 筛选 MC 版本。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.SearchText">
+ <summary>
+ 搜索的初始内容。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchRequest.Sources">
+ <summary>
+ 允许的来源。
+ </summary>
+</member>
+<member name="M:PCL.ResourceSearcher.SearchRequest.GetCurseForgeAddress(System.String,System.Boolean)">
+ <summary>
+ 获取对应的 CurseForge API 请求链接。
+ </summary>
+</member>
+<member name="M:PCL.ResourceSearcher.SearchRequest.GetModrinthAddress(System.String,System.Boolean)">
+ <summary>
+ 获取对应的 Modrinth API 请求链接。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchResult.Results">
+ <summary>
+ 可供展示的所有工程的列表。
+ </summary>
+</member>
+<member name="F:PCL.ResourceSearcher.SearchResult.ErrorMessage">
+ <summary>
+ 当前的错误信息。如果没有则为 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ResourceSearcher.GetLoader(System.Func{PCL.ResourceSearcher.SearchRequest})">
+ <summary>
+ 根据搜索请求获取一系列的工程列表。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.JavaInit">
+ <summary>
+ 初始化 Java 列表。
+ 若没有任何可用的 Java，则触发搜索。
+ </summary>
+</member>
+<member name="F:PCL.ModJava._JavaListRefreshWorker">
+ <summary>
+ 搜索并获取所有可用的 Java，检查所有 Java 的可用性，写入设置，并在结束后更新设置页面显示。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.UpdateJavaLists">
+ <summary>
+ 更新设置页面的 Java 列表显示。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.ManuallyImportJava">
+ <summary>
+ 手动触发导入 Java。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.ManuallyRemoveJava(PCLCS.Java)">
+ <summary>
+ 手动从 Java 列表中移除指定的 Java，并记录到已移除列表中。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.ManuallySearchJava(System.Threading.CancellationToken)">
+ <summary>
+ 手动触发搜索 Java，强制检查所有 Java。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.GetJavaRequirement(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 分析指定 Minecraft 版本的基础 Java 版本要求。不受设置影响。
+ 如果由于 Java 版本要求冲突而导致没有可用的 Java，则返回 null。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.SelectOrDownloadJava(MeloongCore.OneOf{MeloongCore.ValueRange{System.Version},PCL.ModMinecraft.McInstance},System.Boolean,System.Threading.CancellationToken,MeloongCore.ProgressProvider)">
+ <summary>
+ 根据版本或 Java 范围要求寻找适合的 Java。
+ 若指定了 <paramref name="TryFixOrHint"/>，则会在找不到时会尝试下载 Java 或提示用户下载，否则只会静默运行。
+ </summary>
+ <returns>最适合的 Java。若找不到或失败则返回 null，除非取消否则不会抛出异常。</returns>
+</member>
+<member name="M:PCL.ModJava.MigrateInstanceJavaSettings(PCL.ModMinecraft.McInstance,System.Threading.CancellationToken,MeloongCore.ProgressProvider)">
+ <summary>
+ 从老版本 PCL 迁移版本独立的 Java 设置。
+ </summary>
+</member>
+<member name="M:PCL.ModJava.CreateJavaDownloadLoader(PCL.ModJava.JavaDownloadInfo)">
+ <summary>
+ 构建下载指定 Java 的加载器。
+ </summary>
+</member>
+<member name="M:PCL.ModModpack.ModpackInstall">
+ <summary>
+ 弹窗要求选择一个整合包文件并进行安装。
+ </summary>
+</member>
+<member name="M:PCL.ModModpack.ModpackInstall(System.String,System.String,System.String)">
+ <summary>
+ 构建并启动安装给定的整合包文件的加载器，并返回该加载器。若失败则抛出异常。
+ 必须在工作线程执行。
+ </summary>
+</member>
+<member name="M:PCL.ModModpack.CopyOverrideDirectory(System.String,System.String,PCL.ModLoader.LoaderBase)">
+ <summary>
+ 从整合包的 override 目录复制文件，同时设置 PCL 的配置文件与版本隔离。
+ 对路径末尾是否为 \ 没有要求。
+ </summary>
+</member>
+<member name="M:PCL.ModModpack.NotifyIncompatibleLoader(System.String)">
+ <summary>
+ 弹窗提示整合包中存在不兼容的加载器。
+ 如果取消，则抛出 CancelledException。
+ </summary>
+</member>
+<member name="T:PCL.ModAnnouncement">
+ <summary>
+ 启动器公告的数据结构与远程拉取。
+ 公告内容来自 announce.json，失败时回落到本地缓存，再失败则使用 ModNotice 里的内置公告。
+ </summary>
+</member>
+<member name="F:PCL.ModAnnouncement.AnnounceUrl">
+ <summary>公告数据地址。</summary>
+</member>
+<member name="F:PCL.ModAnnouncement.AnnounceMagic">
+ <summary>公告数据的 Magic 校验值，防止拿到错误的 JSON。</summary>
+</member>
+<member name="F:PCL.ModAnnouncement.CacheFileName">
+ <summary>本地缓存文件名。</summary>
+</member>
+<member name="F:PCL.ModAnnouncement.ShowNew">
+ <summary>本次启动是否显示公告栏的橙色 NEW（只在更新完成或首次打开时为 True）。</summary>
+</member>
+<member name="T:PCL.ModAnnouncement.AnnounceItem">
+ <summary>一条公告。</summary>
+</member>
+<member name="P:PCL.ModAnnouncement.CachePath">
+ <summary>本地缓存的完整路径。</summary>
+</member>
+<member name="M:PCL.ModAnnouncement.Fetch">
+ <summary>
+ 联网拉取公告（会阻塞，请在线程中调用）。
+ </summary>
+</member>
+<member name="M:PCL.ModAnnouncement.Parse(System.String)">
+ <summary>
+ 解析 announce.json。
+ </summary>
+</member>
+<member name="M:PCL.ModAnnouncement.TryLoadCache">
+ <summary>
+ 读取本地缓存的公告；没有缓存或解析失败时返回 Nothing。
+ </summary>
+</member>
+<member name="T:PCL.ModLink">
+ <summary>
+ 联机模块的配置来源。
+ 官方版从 PCL 服务器拉取 ServerConfig；开源版没有这个服务器，
+ 因此改为读取 PCL\LinkConfig.json，读不到就用内置的默认配置（走 EasyTier 公共节点）。
+ </summary>
+</member>
+<member name="F:PCL.ModLink.ConfigFileName">
+ <summary>本地联机配置文件名（放在 PCL 数据文件夹下）。</summary>
+</member>
+<member name="M:PCL.ModLink.GetLinkConfig">
+ <summary>
+ 取联机配置：优先读 PCL\LinkConfig.json 的 Link 节点，否则用内置默认配置。
+ </summary>
+</member>
+<member name="M:PCL.ModLink.DefaultLinkConfig">
+ <summary>内置默认配置：EasyTier 官方 Release + 公共发现节点。</summary>
+</member>
+<member name="M:PCL.ModLink.WriteTemplateIfMissing">
+ <summary>把内置默认配置写成模板文件，方便用户自己改。</summary>
+</member>
+<member name="T:PCL.ModNotice">
+ <summary>
+ 主页公告栏的内容。
+ 需要改公告时只改这里，不用动界面代码。
+ </summary>
+</member>
+<member name="F:PCL.ModNotice.NoticeTitle">
+ <summary>公告标题（启动器名字）。</summary>
+</member>
+<member name="F:PCL.ModNotice.NoticeBadge">
+ <summary>标题后面的蓝色椭圆徽标文字，留空则不显示。</summary>
+</member>
+<member name="F:PCL.ModNotice.NoticeIsNew">
+ <summary>是否在「公告」标题后面显示橙色的 NEW 标记。</summary>
+</member>
+<member name="F:PCL.ModNotice.NoticeLines">
+ <summary>公告正文（每行一条，行首可以自己加符号）。</summary>
+</member>
+<member name="M:PCL.ModNotice.GetNoticeText">
+ <summary>拼接成一段可直接显示的文本。</summary>
+</member>
+<member name="T:PCL.ModNotify">
+ <summary>
+ 把消息通过 Windows 自带通知（Toast）弹出来，例如“更新包下载完成”“更新完成”。
+ 实现方式：注册 AppUserModelId（注册表 + 进程 AUMID）后调用 WinRT 的 ToastNotificationManager。
+ 如果系统不支持（Win7/精简版）或调用失败，自动降级为托盘气泡通知。
+ </summary>
+</member>
+<member name="F:PCL.ModNotify.AppId">
+ <summary>本程序的 AppUserModelId，注册表与 Toast 都用它。</summary>
+</member>
+<member name="M:PCL.ModNotify.EnsureReady">
+ <summary>
+ 启动时预先注册通知身份（AUMID + 开始菜单快捷方式），
+ 这样第一条通知弹出时 Windows 就认得图标，不会出现「第一次没图标」。
+ </summary>
+</member>
+<member name="M:PCL.ModNotify.Notify(System.String,System.String)">
+ <summary>
+ 弹出一条 Windows 通知。
+ </summary>
+ <param name="title">通知标题（第一行）。</param>
+ <param name="message">通知正文（第二行）。</param>
+</member>
+<member name="M:PCL.ModNotify.NotifyDownloaded(System.String)">
+ <summary>按“更新包下载完成”的统一格式发通知。</summary>
+</member>
+<member name="M:PCL.ModNotify.NotifyUpdated(System.String)">
+ <summary>按“更新完成”的统一格式发通知。</summary>
+</member>
+<member name="M:PCL.ModNotify.EnsureAppUserModelId">
+ <summary>注册 AppUserModelId（只需一次），让 Windows 认识这个发送者。</summary>
+</member>
+<member name="M:PCL.ModNotify.EnsureStartMenuShortcut">
+ <summary>
+ Windows 只有认得这个程序的身份，才会在通知左上角「启动器名字」左边显示启动器图标。
+ 在开始菜单放一个快捷方式即可（不用写 AppUserModelId 属性，按目标程序关联）。
+ </summary>
+</member>
+<member name="T:PCL.UpdateInfo">
+ <summary>一次可用的更新包信息。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.Version">
+ <summary>目标版本号，例如 "2.9.1.0"。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.DownloadUrl">
+ <summary>更新包下载地址（原始地址，未经过镜像）。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.FileName">
+ <summary>更新包文件名，例如 "PCL.exe" / "PCL.zip"。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.Sha256">
+ <summary>SHA-256（小写十六进制）。为空表示服务端未提供，只能做尺寸校验。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.Size">
+ <summary>更新包字节数，0 表示未知。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.Changelog">
+ <summary>更新说明（Markdown / 纯文本）。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.Mandatory">
+ <summary>是否必须更新（不回退到“稍后”）。</summary>
+</member>
+<member name="P:PCL.UpdateInfo.VersionCode">
+ <summary>整数版本号（某些更新源用递增的 VersionCode 判断新旧，0 表示未提供）。</summary>
+</member>
+<member name="T:PCL.UpdateProgressHandler">
+ <summary>更新过程事件：stage 取值 Check / Download / Verify / Apply。</summary>
+</member>
+<member name="T:PCL.UpdateException">
+ <summary>更新失败异常。</summary>
+</member>
+<member name="T:PCL.UpdateVerifyException">
+ <summary>更新包完整性校验失败（换镜像重试无意义，调用方应直接放弃本次更新）。</summary>
+</member>
+<member name="P:PCL.ModUpdate.CurrentVersion">
+ <summary>当前版本号，接入 PCL 时替换为 ModBase.VersionName。</summary>
+</member>
+<member name="P:PCL.ModUpdate.CurrentVersionCode">
+ <summary>当前整数版本号，配合更新源的 VersionCode 使用；0 表示只按版本名字符串比较。</summary>
+</member>
+<member name="P:PCL.ModUpdate.InfoSources">
+ <summary>更新信息源，按顺序尝试。支持 GitHub Releases API 与简单 manifest JSON 两种格式。</summary>
+</member>
+<member name="P:PCL.ModUpdate.DownloadMirrors">
+ <summary>下载镜像前缀，按顺序尝试（直连始终排在最前）。</summary>
+</member>
+<member name="P:PCL.ModUpdate.UserAgent">
+ <summary>网络请求 User-Agent，GitHub API 强制要求。</summary>
+</member>
+<member name="P:PCL.ModUpdate.GitHubToken">
+ <summary>
+ GitHub Token（可选）。匿名访问 api.github.com 只有 60 次/小时，遇到 403 限流时可填入。
+ 为空时依次读取环境变量 PCL_UPDATE_TOKEN、GITHUB_TOKEN。
+ </summary>
+</member>
+<member name="P:PCL.ModUpdate.RequestTimeout">
+ <summary>单次 HTTP 请求超时（毫秒）。</summary>
+</member>
+<member name="P:PCL.ModUpdate.RetryCount">
+ <summary>失败重试次数（每个镜像）。</summary>
+</member>
+<member name="P:PCL.ModUpdate.RestartArgs">
+ <summary>重启后传给新版本的参数，用于识别“刚刚完成更新”。</summary>
+</member>
+<member name="P:PCL.ModUpdate.PassUpdatedVersion">
+ <summary>
+ 重启时是否附带 "版本号" 参数。接 PCL 官方旧版逻辑（--update &lt;pid&gt; &lt;old&gt; &lt;new&gt; &lt;restart&gt;）时应设为 False，
+ 否则参数个数对不上会在启动时抛异常。
+ </summary>
+</member>
+<member name="P:PCL.ModUpdate.StagingRoot">
+ <summary>更新暂存目录。</summary>
+</member>
+<member name="P:PCL.ModUpdate.ExePath">
+ <summary>当前进程可执行文件路径。</summary>
+</member>
+<member name="M:PCL.ModUpdate.CompareVersion(System.String,System.String)">
+ <summary>比较两个版本号：a &gt; b 返回 1，a = b 返回 0，a &lt; b 返回 -1。支持 "2.9.1"、"2.9.1.0"、"2.9.1-beta.2"。</summary>
+</member>
+<member name="M:PCL.ModUpdate.VersionCodeFromVersionString(System.String)">
+ <summary>
+ 把 "主.次.修订.编译" 形式的版本号换算成整数（0.0.5.1 → 501），用于和服务端的 VersionCode 比较。
+ 只取前四段，缺的段按 0 处理。
+ </summary>
+</member>
+<member name="M:PCL.ModUpdate.IsNewer(PCL.UpdateInfo)">
+ <summary>判断 info 是否比当前版本更新。</summary>
+</member>
+<member name="M:PCL.ModUpdate.GetLatestInfo">
+ <summary>拉取最新版本信息（阻塞，请在后台线程调用）。失败抛出 <see cref="T:PCL.UpdateException"/>。</summary>
+</member>
+<member name="M:PCL.ModUpdate.AutoUpdateAsync(System.Boolean)">
+ <summary>
+ 静默自动更新（原版 PCL2 的行为）：发现新版本就在后台下载、校验、替换并重启，不弹更新窗口。
+ interactive=True 时（手动点「检查更新」）会在没有新版本或失败时用界面提示反馈。
+ </summary>
+</member>
+<member name="M:PCL.ModUpdate.RunInUi(System.Action)">
+ <summary>把动作切回 UI 线程执行（自动更新在后台线程里跑）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.ParseInfo(System.String)">
+ <summary>解析 GitHub Releases JSON 或简单 manifest JSON。</summary>
+</member>
+<member name="M:PCL.ModUpdate.RankAsset(System.String)">
+ <summary>更新包优先级：单文件 exe 最高（可原地热替换），zip 次之。</summary>
+</member>
+<member name="M:PCL.ModUpdate.Download(PCL.UpdateInfo,PCL.UpdateProgressHandler,System.Threading.CancellationToken)">
+ <summary>下载更新包到暂存目录并校验，返回本地路径（阻塞，请在后台线程调用）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.ValidatePackage(System.String,System.String)">
+ <summary>按扩展名检查文件头，避免把 HTML 错误页当成更新包覆盖掉启动器。</summary>
+</member>
+<member name="M:PCL.ModUpdate.SanitizeUrl(System.String)">
+ <summary>清洗下载地址：去掉逗号后的说明文字（例如“密码: axz1”）、首尾空白与引号。</summary>
+</member>
+<member name="M:PCL.ModUpdate.Sha256File(System.String)">
+ <summary>计算文件 SHA-256（小写十六进制）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.ApplyAndRestart(PCL.UpdateInfo,System.String,PCL.UpdateProgressHandler)">
+ <summary>
+ 把已下载的更新包应用到当前程序，并启动新版本。
+ 单文件 exe 走“原地热替换”（先改名再复制，Windows 允许重命名运行中的 exe）；
+ zip 走“退出后由批处理替换”的路径。返回 True 表示已安排重启，调用方应关闭自身。
+ </summary>
+</member>
+<member name="M:PCL.ModUpdate.ExtractPackage(System.String,System.String,PCL.UpdateProgressHandler)">
+ <summary>
+ 解压更新包到指定目录，并返回包内找到的启动器可执行文件路径（找不到返回 Nothing）。
+ </summary>
+</member>
+<member name="M:PCL.ModUpdate.ExtractZip(System.String,System.String,PCL.UpdateProgressHandler)">
+ <summary>解压更新包，并按条目数汇报进度（大小包都能看到“操作进程”）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.WriteSwapScript(System.String,System.String,System.String,System.String,System.String)">
+ <summary>生成“等待本进程退出 → 覆盖文件 → 启动新版本 → 自删”的批处理。</summary>
+</member>
+<member name="M:PCL.ModUpdate.CleanupAfterUpdate">
+ <summary>启动时调用：清理上次更新残留（*.old、暂存目录）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.IsUpdatedLaunch(System.String[])">
+ <summary>判断本次启动是否由更新流程触发（PCL 原版约定：命令行含 --update）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.GetUpdatedVersion(System.String[])">
+ <summary>从命令行取出更新后的版本号（--update 之后第一个参数）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.SafeName(System.String)">
+ <summary>
+ 把任意名字（可能含中文，如“PCL Refined Launcher 正式版1.0.4.1”）转成纯 ASCII 的安全文件名。
+ 必须保证纯 ASCII：批处理脚本按系统编码读写，路径里带中文会让 xcopy 找不到文件夹，导致“下载完替换不了”。
+ </summary>
+</member>
+<member name="M:PCL.ModUpdate.JsonValue(System.String,System.String)">
+ <summary>取 JSON 中某个键的字符串值（支持字符串/数字/布尔，自动反转义）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.JsonArrayRegion(System.String,System.String)">
+ <summary>取出 "key": [ ... ] 的数组区域（含两侧方括号）。</summary>
+</member>
+<member name="M:PCL.ModUpdate.SplitObjects(System.String)">
+ <summary>把 [{...},{...}] 拆成单个对象字符串。</summary>
+</member>
+<member name="M:PCL.ModUpdate.IsDirectDownloadLink(System.String)">
+ <summary>
+ 判断更新地址是否是可以直接下载文件的直链。
+ 网盘页面（如蓝奏云附带“密码: xxxx”的分享链接）返回 False，此时界面应改为“打开下载页”。
+ </summary>
+</member>
+<member name="T:PCL.MyLocalModItem">
+<summary>
+MyLocalModItem
+</summary>
+</member>
+<member name="M:PCL.MyLocalModItem.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.CustomEventCollection">
+ <summary>
+ 用于在 XAML 中初始化列表对象。
+ 附加属性无法在 XAML 中为每个对象初始化独立的列表对象，因此需要一个包装类，然后在 XAML 中显式初始化。
+ </summary>
+</member>
+<member name="T:PCL.CustomEventService">
+ <summary>
+ 提供自定义事件的附加属性。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.RaiseCustomEvent(System.Windows.DependencyObject)">
+ <summary>
+ 触发该控件上的自定义事件。
+ 事件会在新线程中执行。
+ </summary>
+</member>
+<member name="T:PCL.ModMain.HintType">
+ <summary>
+ 提示信息的种类。
+ 该枚举在自定义事件中使用，是公开 API 的一部分。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HintWaiting">
+ <summary>
+ 等待弹出的提示列表。以 {String, HintType, Log As Boolean} 形式存储为数组。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.Hint(System.String,PCL.ModMain.HintType,System.Boolean)">
+ <summary>
+ 在窗口左下角弹出提示文本。
+ </summary>
+</member>
+<member name="T:PCL.ModMain.MyMsgBoxConverter">
+ <summary>
+ 存储弹窗信息的转换器。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.Content">
+ <summary>
+ 输入模式：文本框的文本。
+ 选择模式：需要放进去的 IEnumberable(Of IMyRadio)。
+ 登录模式：登录步骤 1 中返回的 JSON。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.ValidateRules">
+ <summary>
+ 输入模式：输入验证规则。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.HintText">
+ <summary>
+ 输入模式：提示文本。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.HighLight">
+ <summary>
+ 有多个按钮时，是否给第一个按钮加高亮。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.Button1Action">
+ <summary>
+ 点击第一个按钮将执行该方法，不关闭弹窗。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.Button2Action">
+ <summary>
+ 点击第二个按钮将执行该方法，不关闭弹窗。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.Button3Action">
+ <summary>
+ 点击第三个按钮将执行该方法，不关闭弹窗。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.IsExited">
+ <summary>
+ 弹窗是否已经关闭。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.MyMsgBoxConverter.Result">
+ <summary>
+ 输入模式：输入的文本。若点击了 非 第一个按钮，则为 Nothing。
+ 选择模式：点击的按钮编号，从 1 开始。
+ 登录模式：字符串数组 {AccessToken, RefreshToken} 或一个 Exception。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.MyMsgBox(System.String,System.String,System.String,System.String,System.String,System.Boolean,System.Boolean,System.Boolean,System.Action,System.Action,System.Action)">
+ <summary>
+ 显示弹窗，返回点击按钮的编号（从 1 开始）。
+ </summary>
+ <param name="Title">弹窗的标题。</param>
+ <param name="Caption">弹窗的内容。</param>
+ <param name="Button1">显示的第一个按钮，默认为“确定”。</param>
+ <param name="Button2">显示的第二个按钮，默认为空。</param>
+ <param name="Button3">显示的第三个按钮，默认为空。</param>
+ <param name="Button1Action">点击第一个按钮将执行该方法，不关闭弹窗。</param>
+ <param name="Button2Action">点击第二个按钮将执行该方法，不关闭弹窗。</param>
+ <param name="Button3Action">点击第三个按钮将执行该方法，不关闭弹窗。</param>
+ <param name="IsWarn">是否为警告弹窗，若为 True，弹窗配色和背景会变为红色。</param>
+</member>
+<member name="M:PCL.ModMain.MyMsgBoxInput(System.String,System.String,System.String,System.Collections.ObjectModel.Collection{PCL.Validate},System.String,System.String,System.String,System.Boolean)">
+ <summary>
+ 显示输入框并返回输入的文本。若点击第二个按钮，则返回 Nothing。
+ </summary>
+ <param name="Title">弹窗的标题。</param>
+ <param name="ValidateRules">文本框的输入检测。</param>
+ <param name="Text">弹窗的介绍文本。</param>
+ <param name="DefaultInput">文本框的默认内容。</param>
+ <param name="HintText">文本框的提示内容。</param>
+ <param name="Button1">显示的第一个按钮，默认为“确定”。</param>
+ <param name="Button2">显示的第二个按钮，默认为“取消”。</param>
+ <param name="IsWarn">是否为警告弹窗，若为 True，弹窗配色和背景会变为红色。</param>
+</member>
+<member name="M:PCL.ModMain.MyMsgBoxSelect(System.Collections.Generic.IEnumerable{PCL.IMyRadio},System.String,System.String,System.String,System.Boolean)">
+ <summary>
+ 显示选择框并返回选择的第几项（从 0 开始）。若点击第二个按钮，则返回 Nothing。
+ </summary>
+ <param name="Title">弹窗的标题。</param>
+ <param name="Button1">显示的第一个按钮，默认为 “确定”。</param>
+ <param name="Button2">显示的第二个按钮，默认为空。</param>
+ <param name="IsWarn">是否为警告弹窗，若为 True，弹窗配色和背景会变为红色。</param>
+</member>
+<member name="F:PCL.ModMain.WaitingMyMsgBox">
+ <summary>
+ 等待显示的弹窗。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.RawPath">
+ <summary>
+ 原始信息路径。用于刷新。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.Title">
+ <summary>
+ 显示标题。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.Desc">
+ <summary>
+ 显示描述。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.Search">
+ <summary>
+ 检索关键字。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.Types">
+ <summary>
+ 用于分类的标签列表。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.Logo">
+ <summary>
+ 帮助项的自定义图标。可能为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.ShowInSearch">
+ <summary>
+ 是否显示在搜索结果。默认为 True。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.ShowInPublic">
+ <summary>
+ 是否在公开版的 PCL 中显示（这会影响主页与搜索）。默认为 True。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.ShowInSnapshot">
+ <summary>
+ 是否在快照版的 PCL 中显示（这会影响主页与搜索）。默认为 True。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.IsEvent">
+ <summary>
+ 是否为 “执行事件”。
+ </summary>
+</member>
+<member name="F:PCL.ModMain.HelpEntry.XamlContent">
+ <summary>
+ 若非执行事件，其对应的 .xaml 本地文件内容。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.HelpEntry.#ctor(System.String)">
+ <summary>
+ 从文件初始化 HelpEntry 对象，失败会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.HelpEntry.ToListItem">
+ <summary>
+ 获取该 HelpEntry 对应的 MyListItem。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.HelpEntry.SetToListItem(PCL.MyListItem)">
+ <summary>
+ 将属性设置入一个现有的 ListItem。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.HelpLoad(PCL.ModLoader.LoaderTask{System.Int32,System.Collections.Generic.List{PCL.ModMain.HelpEntry}})">
+ <summary>
+ 初始化帮助列表对象。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.HelpTryExtract">
+ <summary>
+ 尝试解压内置帮助文件。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.ShowWindowToTop(System.IntPtr)">
+ <summary>
+ 把某个 PCL 窗口拖到最前面。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.SetGPUPreference(System.String)">
+ <summary>
+ 将特定程序设置为使用高性能显卡启动。
+ 如果失败，则抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.ArgumentReplace(System.String,System.Func{System.String,System.String},System.Boolean)">
+ <summary>
+ 对替换标记进行处理。会对替换内容使用 EscapeHandler 进行转义。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.TryClearTaskTemp">
+ <summary>
+ 尝试清理任务缓存文件夹。
+ 在整次运行中只会实际清理一次。
+ </summary>
+</member>
+<member name="M:PCL.ModMain.RequestTaskTempFolder(System.Boolean)">
+ <summary>
+ 申请一个可用于任务缓存的临时文件夹，以 \ 结尾。这些文件夹无需进行后续清理。
+ 若所有缓存位置均没有权限，会抛出异常。
+ </summary>
+ <param name="RequireNonSpace">是否要求路径不包含空格。</param>
+</member>
+<member name="M:PCL.ModMain.FeedbackInfo">
+ <summary>
+ 在日志中输出系统诊断信息。
+ </summary>
+</member>
+<member name="T:PCL.CustomEvent">
+ <summary>
+ 自定义事件。
+ </summary>
+</member>
+<member name="M:PCL.CustomEvent.Raise">
+ <summary>
+ 在当前线程中触发该自定义事件。
+ </summary>
+</member>
+<member name="M:PCL.CustomEvent.Raise(PCL.CustomEvent.EventType,System.String)">
+ <summary>
+ 在当前线程中触发一个自定义事件。
+ </summary>
+</member>
+<member name="M:PCL.CustomEvent.GetAbsoluteUrls(System.String,PCL.CustomEvent.EventType)">
+ <summary>
+ 返回自定义事件的绝对 Url。实际返回 {绝对 Url, WorkingDir}。
+ 失败会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.CustomEvent.EventSafetyConfirm(System.String)">
+ <summary>
+ 弹出安全确认弹窗。返回是否继续执行。
+ </summary>
+</member>
+<member name="T:PCL.MyExtraButton">
+<summary>
+MyExtraButton
+</summary>
+</member>
+<member name="M:PCL.MyExtraButton.Ribble">
+ <summary>
+ 发出一圈波浪效果提示。
+ </summary>
+</member>
+<member name="M:PCL.MyExtraButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyHint">
+<summary>
+MyHint
+</summary>
+</member>
+<member name="M:PCL.MyHint.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyLoading">
+<summary>
+MyLoading
+</summary>
+</member>
+<member name="P:PCL.MyLoading.TextErrorInherit">
+ <summary>
+ 是否在使用 Loader 时使用 Loader 的错误输出来替换默认的错误文本显示。
+ </summary>
+</member>
+<member name="P:PCL.MyLoading.HasAnimation">
+ <summary>
+ 是否需要动画。
+ </summary>
+</member>
+<member name="F:PCL.MyLoading.IsLooping">
+ <summary>
+ 主动画循环是否正在运行中。
+ </summary>
+</member>
+<member name="F:PCL.MyLoading.ErrorAnimationWaiting">
+ <summary>
+ 镐子是否还没挥下去，要求错误动画等待。
+ </summary>
+</member>
+<member name="M:PCL.MyLoading.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyMsgInput">
+<summary>
+MyMsgInput
+</summary>
+</member>
+<member name="F:PCL.MyMsgInput._Btn1">
+<summary>
+Btn1 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgInput._Btn2">
+<summary>
+Btn2 Name Field
+</summary>
+</member>
+<member name="M:PCL.MyMsgInput.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyMsgSelect">
+<summary>
+MyMsgSelect
+</summary>
+</member>
+<member name="F:PCL.MyMsgSelect._Btn1">
+<summary>
+Btn1 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgSelect._Btn2">
+<summary>
+Btn2 Name Field
+</summary>
+</member>
+<member name="M:PCL.MyMsgSelect.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MySearchBox">
+<summary>
+MySearchBox
+</summary>
+</member>
+<member name="M:PCL.MySearchBox.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="P:PCL.MyTextBox.ValidateResult">
+ <summary>
+ 输入验证结果。若为空字符串则无错误，否则为第一个错误原因。
+ </summary>
+</member>
+<member name="P:PCL.MyTextBox.IsValidated">
+ <summary>
+ 是否通过了输入验证。
+ </summary>
+</member>
+<member name="P:PCL.MyTextBox.ValidateRules">
+ <summary>
+ 输入验证的规则。
+ </summary>
+</member>
+<member name="M:PCL.MyTextBox.Validate">
+ <summary>
+ 进行输入验证。
+ </summary>
+</member>
+<member name="M:PCL.MyTextBox.ForceShowAsSuccess">
+ <summary>
+ 强制显示结果为正常，类似尚未输入过文本的状态。不影响实际的检查结果。
+ </summary>
+</member>
+<member name="F:PCL.MyTextBox.IsTextChanged">
+ <summary>
+ 是否已经由用户输入过文本，若尚未输入过，则不显示输入检查的失败。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.Collect(System.String,System.Collections.Generic.IList{System.String})">
+ <summary>
+ 将可用于分析的日志存储到 AnalyzeRawFiles。
+ </summary>
+ <param name="LatestLog">从 PCL 捕获到的最后 200 行程序输出。</param>
+</member>
+<member name="M:PCL.CrashAnalyzer.Import(System.String)">
+ <summary>
+ 从文件路径直接导入日志文件或崩溃报告压缩包。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.Prepare">
+ <summary>
+ 从 AnalyzeRawFiles 中提取实际有用的文本片段存储到 AnalyzeFiles，并整理可用于生成报告的文件。
+ 返回是否有足够信息可用于分析。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.GetHeadTailLines(System.String[],System.Int32,System.Int32)">
+ <summary>
+ 输出字符串的前后某些行，并统一行尾为 vbLf (正则 \n)、删除空行和重复行。
+ </summary>
+</member>
+<member name="T:PCL.CrashAnalyzer.CrashReason">
+ <summary>
+ 导致崩溃的原因枚举。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.Analyze">
+ <summary>
+ 根据 AnalyzeLogs 与可能的版本信息分析崩溃原因。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AppendReason(PCL.CrashAnalyzer.CrashReason,System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 增加一个可能的崩溃原因。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AnalyzeCrit1">
+ <summary>
+ 进行精准日志匹配。匹配优先级高于堆栈分析的崩溃。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AnalyzeCrit2">
+ <summary>
+ 进行精准日志匹配。匹配优先级高于堆栈分析的崩溃，但低于上面的。
+ 如果第一步已经找到了原因则不执行该检测。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AnalyzeCrit3">
+ <summary>
+ 进行精准日志匹配。匹配优先级低于堆栈分析的崩溃。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AnalyzeStackKeyword(System.String)">
+ <summary>
+ 从堆栈中提取 Mod ID 关键字。若失败则返回空列表。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.AnalyzeModName(System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 根据 Mod 关键词尝试获取实际的 Mod 名称。
+ 若失败则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.TryAnalyzeModName(System.String)">
+ <summary>
+ 尝试从关键字获取 Mod 名称，若失败则返回原关键字。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.TryAnalyzeModName(System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 尝试从关键字获取 Mod 名称，若失败则返回原关键字。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.Output(System.Boolean,System.Collections.Generic.List{System.String})">
+ <summary>
+ 弹出崩溃弹窗，并指导导出崩溃报告。
+ </summary>
+</member>
+<member name="M:PCL.CrashAnalyzer.GetAnalyzeResult(System.Boolean)">
+ <summary>
+ 获取崩溃分析的结果描述。
+ </summary>
+</member>
+<member name="F:PCL.ModMusic.MusicWaitingList">
+ <summary>
+ 接下来要播放的音乐文件路径。未初始化时为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ModMusic.MusicAllList">
+ <summary>
+ 全部音乐文件路径。未初始化时为 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicListInit(System.Boolean,System.String)">
+ <summary>
+ 初始化音乐播放列表。
+ </summary>
+ <param name="ForceReload">强制全部重新载入列表。</param>
+ <param name="PreventFirst">在重载列表时避免让某项成为第一项。</param>
+</member>
+<member name="M:PCL.ModMusic.DequeueNextMusicAddress">
+ <summary>
+ 获取下一首播放的音乐路径并将其从列表中移除。
+ 如果没有，可能会返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicRefreshUI">
+ <summary>
+ 刷新背景音乐按钮 UI 与设置页 UI。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicControlPause">
+ <summary>
+ 让音乐在暂停、播放间切换，并显示提示文本。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicControlNext">
+ <summary>
+ 播放下一曲，并显示提示文本。
+ </summary>
+</member>
+<member name="P:PCL.ModMusic.MusicState">
+ <summary>
+ 获取当前的音乐播放状态。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicRefreshPlay(System.Boolean,System.Boolean)">
+ <summary>
+ 重载播放列表并尝试开始播放背景音乐。
+ </summary>
+ <param name="ShowHint">是否显示刷新提示。</param>
+</member>
+<member name="M:PCL.ModMusic.MusicStartPlay(System.String,System.Boolean)">
+ <summary>
+ 开始播放音乐。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicPause">
+ <summary>
+ 暂停音乐播放，返回是否成功切换了状态。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicResume">
+ <summary>
+ 继续音乐播放，返回是否成功切换了状态。
+ </summary>
+</member>
+<member name="F:PCL.ModMusic.MusicNAudio">
+ <summary>
+ 当前正在播放的 WaveOutEvent。
+ 如果为它赋了类别，则会没有必要地加载 NAudio.dll。
+ </summary>
+</member>
+<member name="F:PCL.ModMusic.MusicCurrent">
+ <summary>
+ 当前播放的音乐地址。
+ </summary>
+</member>
+<member name="M:PCL.ModMusic.MusicLoop(System.Boolean)">
+ <summary>
+ 在 MusicUuid 不变的前提下，持续播放某地址的音乐，且在播放结束后随机播放下一曲。
+ </summary>
+</member>
+<member name="F:PCL.ModWatcher.Watcher.IsWindowFinished">
+ <summary>
+ 窗口检查是否已经完成。这不一定代表着找到了窗口（如果没有找到，IsWindowAppeared 仍为 False）。
+ </summary>
+</member>
+<member name="M:PCL.ModWatcher.Watcher.TryGetMinecraftWindow">
+ <summary>
+ 获取可能是当前进程对应的 Minecraft 窗口的句柄和标题。
+ Nothing 代表未找到。
+ </summary>
+</member>
+<member name="M:PCL.ModSecret.SecretHeadersSign(System.String,System.Net.Http.HttpRequestMessage@,System.Boolean)">
+ <summary>
+ 设置 Headers 的 UA、Referer。
+ </summary>
+</member>
+<member name="F:PCL.ModSecret.IsDarkMode">
+ <summary>当前是否启用了深色模式。</summary>
+</member>
+<member name="F:PCL.ModSecret.ColorCard">
+ <summary>卡片/弹窗底色。</summary>
+</member>
+<member name="M:PCL.ModSecret.IsSystemDarkTheme">
+ <summary>读取系统当前是否使用深色外观（Windows 设置 → 个性化 → 颜色 → 选择默认应用模式）。</summary>
+</member>
+<member name="F:PCL.ModSecret._updateChecking">
+ <summary>是否正在检查更新（防止连点重复触发）。</summary>
+</member>
+<member name="F:PCL.ModSecret.IsUpdateWaitingRestart">
+ <summary>是否正处于“更新后等待重启”的状态。</summary>
+</member>
+<member name="M:PCL.ModSecret.UpdateRestart(System.Boolean)">
+ <summary>
+ 重启启动器：先拉起新进程，再结束当前进程。
+ </summary>
+</member>
+<member name="M:PCL.ModSecret.UpdateReplace(System.Int32,System.String,System.String,System.Boolean)">
+ <summary>
+ 等待旧进程退出后，用 NewFileName 覆盖 OldFileName 完成原地更新。
+ 对应 --update &lt;旧进程 PID&gt; &lt;旧文件&gt; &lt;新文件&gt; &lt;是否重启&gt; 的启动流程。
+ </summary>
+</member>
+<member name="M:PCL.ModSecret.DownloadLatestPCL(PCL.ModLoader.LoaderBase)">
+ <summary>
+ 确保 PathTemp/Latest.exe 是最新正式版的 PCL，它会被用于整合包打包。
+ 如果不是，则下载一个。
+ </summary>
+</member>
+<member name="F:PCL.ModSecret.ServerConfig">
+ <summary>
+ 联网获取的配置信息。
+ 若获取失败或仍在获取中，可能为 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModSecret.GetIdentify">
+ <summary>
+ 获取设备识别码。
+ </summary>
+</member>
+<member name="T:PCL.PageResource">
+<summary>
+PageResource
+</summary>
+</member>
+<member name="P:PCL.PageResource.SearchTags">
+ <summary>
+ 用于 XAML 快速设置的 Tag 下拉框列表。
+ </summary>
+</member>
+<member name="P:PCL.PageResource.TypeName">
+ <summary>
+ 英文前后不含空格的可读资源类型名，例如 "Mod"、"整合包"。
+ </summary>
+</member>
+<member name="P:PCL.PageResource.TypeNameSpaced">
+ <summary>
+ 英文前后含一个空格的可读资源类型名，例如 " Mod "、"整合包"。
+ </summary>
+</member>
+<member name="P:PCL.PageResource.PageType">
+ <summary>
+ 该页面对应的资源类型。
+ </summary>
+</member>
+<member name="F:PCL.PageResource.TargetInstance">
+ <summary>
+ 在切换到页面时，应自动将筛选项设置为与该目标 MC 版本和加载器相同。
+ </summary>
+</member>
+<member name="F:PCL.PageResource.TargetName">
+ <summary>
+ 在切换到该页面时自动设置的搜索框内的内容。
+ </summary>
+</member>
+<member name="F:PCL.PageResource.PAGE_SIZE">
+ <summary>
+ 每页展示的结果数量。
+ </summary>
+</member>
+<member name="M:PCL.PageResource.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadDataPack">
+<summary>
+PageDownloadDataPack
+</summary>
+</member>
+<member name="M:PCL.PageDownloadDataPack.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadPack">
+<summary>
+PageDownloadPack
+</summary>
+</member>
+<member name="M:PCL.PageDownloadPack.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadShader">
+<summary>
+PageDownloadShader
+</summary>
+</member>
+<member name="M:PCL.PageDownloadShader.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadResourcePack">
+<summary>
+PageDownloadResourcePack
+</summary>
+</member>
+<member name="M:PCL.PageDownloadResourcePack.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadClientLoader(System.String,System.String,System.String)">
+ <summary>
+ 获取下载某个 Minecraft 版本的加载器列表。
+ </summary>
+ <param name="VersionFolder">版本文件输出目录。</param>
+</member>
+<member name="M:PCL.ModDownloadLib.McUpdateLogShow(Newtonsoft.Json.Linq.JToken)">
+ <summary>
+ 显示某 Minecraft 版本的更新日志。
+ </summary>
+ <param name="InstanceJson">在 version_manifest.json 中的对应项。</param>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadOptiFineLoader(PCL.ModDownload.DlOptiFineListEntry,System.String,PCL.ModLoader.LoaderCombo{System.String},System.String)">
+ <summary>
+ 获取下载某个 OptiFine 版本的加载器列表。
+ 这不会补全所需的支持库文件，需要后续手动补全支持库。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadOptiFineSaveLoader(PCL.ModDownload.DlOptiFineListEntry,System.String)">
+ <summary>
+ 获取保存某个 OptiFine 版本的加载器列表。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadLiteLoaderLoader(PCL.ModDownload.DlLiteLoaderListEntry,System.String)">
+ <summary>
+ 获取下载某个 LiteLoader 版本的加载器列表。
+ 这不会补全所需的支持库文件，需要后续手动补全支持库。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadForgelikeLoader(System.Boolean,System.String,System.String,System.String,PCL.ModDownload.DlForgelikeEntry,System.String,PCL.ModLoader.LoaderCombo{System.String},System.String)">
+ <summary>
+ 获取下载某个 Forgelike 版本的加载器列表。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadForgeRecommendedRefresh">
+ <summary>
+ 尝试刷新 Forge 推荐版本缓存。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadForgeRecommendedGet(System.String)">
+ <summary>
+ 尝试获取某个 MC 版本对应的 Forge 推荐版本。如果不可用会返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McDownloadFabricLoader(System.String,System.String,System.String)">
+ <summary>
+ 获取下载某个 Fabric 版本的加载器列表。
+ 这不会补全所需的支持库文件，需要后续手动补全支持库。
+ </summary>
+</member>
+<member name="T:PCL.ModDownloadLib.McInstallRequest">
+ <summary>
+ 安装请求。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.NewInstanceName">
+ <summary>
+ 新版本安装必填。安装目标版本名称。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.InstanceFolder">
+ <summary>
+ 必填。安装目标文件夹。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.Components">
+ <summary>
+ 必填。欲安装的 Minecraft 与组件版本。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.MinecraftJson">
+ <summary>
+ 可选。欲下载的 Minecraft Json 地址。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.ForgeEntry">
+ <summary>
+ 欲下载的 Forge。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.NeoForgeEntry">
+ <summary>
+ 欲下载的 NeoForge。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.FabricApi">
+ <summary>
+ 欲下载的 Fabric API 信息。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.OptiFabric">
+ <summary>
+ 欲下载的 OptiFabric 信息。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.LiteLoaderEntry">
+ <summary>
+ 欲下载的 LiteLoader 详细信息。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.McInstallRequest.IsIntermediateOutput">
+ <summary>
+ 是否为中间产物。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McInstallLoadersGet(PCL.ModDownloadLib.McInstallRequest)">
+ <summary>
+ 获取合并安装加载器列表。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McInstallStart(PCL.ModDownloadLib.McInstallRequest)">
+ <summary>
+ 进行合并安装。返回是否已经开始安装。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McModificationStart(PCL.ModDownloadLib.McInstallRequest,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 进行修改安装。返回是否已经开始安装。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McInstallCommit(PCL.ModMinecraft.McInstance,PCLCS.McInstallManifest,System.String,System.String)">
+ <summary>
+ 将安装好的临时版本文件夹覆盖到一个现有文件夹中。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.LoaderStateChangedHintOnly(PCL.ModLoader.LoaderBase)">
+ <summary>
+ 在加载器状态改变后显示一条提示。
+ 不会进行任何其他操作。
+ </summary>
+</member>
+<member name="M:PCL.ModDownloadLib.McInstallState(PCL.ModLoader.LoaderBase)">
+ <summary>
+ 安装加载器状态改变后进行提示和重载文件夹列表的方法。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.InstallSyncLock">
+ <summary>
+ 如果 OptiFine 与 Forge 同时开始安装，就会导致 Forge 安装失败。
+ </summary>
+</member>
+<member name="F:PCL.ModDownloadLib.VanillaSyncLock">
+ <summary>
+ 如果 OptiFine 与 Forge 同时复制原版 JAR，就会导致复制文件时冲突。
+ </summary>
+</member>
+<member name="T:PCL.MyResourceItem">
+<summary>
+MyResourceItem
+</summary>
+</member>
+<member name="P:PCL.MyResourceItem.CanInteraction">
+ <summary>
+ 是否允许交互。目前仅用于 PageDownloadResourceDetail 的顶部栏展示：若关闭碰撞检测，则无法展开 Tooltip。
+ </summary>
+</member>
+<member name="M:PCL.MyResourceItem.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadMod">
+<summary>
+PageDownloadMod
+</summary>
+</member>
+<member name="M:PCL.PageDownloadMod.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadInstall">
+<summary>
+PageDownloadInstall
+</summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.PrepareSelectPage">
+ <summary>
+ 选择页面 UI 初始化。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.ReloadSelected">
+ <summary>
+ 重载已选择的项目的显示。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.ClearSelected">
+ <summary>
+ 清空已选择的项目。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.GetSelectLogo">
+ <summary>
+ 获取版本图标。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.GetSelectName">
+ <summary>
+ 获取默认版本名。
+ </summary>
+</member>
+<member name="F:PCL.PageDownloadInstall.VersionWaitingSelect">
+ <summary>
+ 当 MC 版本列表加载完时，立即自动选择的版本。用于外部调用。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadOptiFineGetError">
+ <summary>
+ 获取 OptiFine 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.OptiFine_Loaded">
+ <summary>
+ 尝试重新可视化 OptiFine 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadLiteLoaderGetError">
+ <summary>
+ 获取 LiteLoader 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LiteLoader_Loaded">
+ <summary>
+ 尝试重新可视化 LiteLoader 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadForgeGetError">
+ <summary>
+ 获取 Forge 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.Forge_Loaded">
+ <summary>
+ 尝试重新可视化 Forge 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadNeoForgeGetError">
+ <summary>
+ 获取 NeoForge 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.NeoForge_Loaded">
+ <summary>
+ 尝试重新可视化 NeoForge 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadFabricGetError">
+ <summary>
+ 获取 Fabric 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.Fabric_Loaded">
+ <summary>
+ 尝试重新可视化 Fabric 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.IsFabricApiCompatible(PCL.ResourceVersion,System.String)">
+ <summary>
+ 判断某 Fabric API 是否适配指定的原版版本。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadFabricApiGetError">
+ <summary>
+ 获取 FabricApi 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.FabricApi_Loaded">
+ <summary>
+ 尝试重新可视化 FabricApi 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.IsOptiFabricCompatible(PCL.ResourceVersion,System.String)">
+ <summary>
+ 判断某 OptiFabric 是否适配指定的原版版本。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.LoadOptiFabricGetError">
+ <summary>
+ 获取 OptiFabric 的加载异常信息。若正常则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.OptiFabric_Loaded">
+ <summary>
+ 尝试重新可视化 OptiFabric 版本列表。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.GetSelectedComponents">
+ <summary>
+ 获取当前选择的组件信息。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadInstall.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadModify">
+ <summary>
+ 版本修改页：完整还原已安装组件后，复用安装页的选择交互。
+ </summary>
+</member>
+<member name="F:PCL.PageDownloadModify.IsVanillaVersionReliable">
+ <summary>
+ 原版的版本号是否可靠（不是通过 json 模糊分析）。
+ </summary>
+</member>
+<member name="F:PCL.PageDownloadModify.PendingComponents">
+ <summary>
+ 开始修改 MC 版本时，记录当前选择的组件，以在修改 MC 版本后尝试自动选中相同组件。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadModify.LoadInstance(PCL.ModLoader.LoaderTask{PCL.ModMinecraft.McInstance,System.Object})">
+ <summary>
+ 读取或初始化版本的安装清单。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadModify.LoadInstanceFinished(PCL.ModLoader.LoaderTask{PCL.ModMinecraft.McInstance,System.Object})">
+ <summary>
+ 初始化修改页
+ </summary>
+</member>
+<member name="T:PCL.PageDownloadResourceDetail">
+<summary>
+PageDownloadResourceDetail
+</summary>
+</member>
+<member name="F:PCL.PageDownloadResourceDetail.TargetResourceType">
+ <summary>
+ 当前页面应展示的内容类别。
+ 若当前页面是在查看前置时进入，则为 Any；这也能用于指示当前是否在查看前置。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadResourceDetail.InitializeStackResourceVersions(System.Windows.Controls.StackPanel)">
+ <summary>
+ 根据卡片中的 StackPanel.Tag 将资源版本列表数据实例化为 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadResourceDetail.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyMsgLogin">
+<summary>
+MyMsgLogin
+</summary>
+</member>
+<member name="F:PCL.MyMsgLogin._Btn1">
+<summary>
+Btn1 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgLogin._Btn2">
+<summary>
+Btn2 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgLogin._Btn3">
+<summary>
+Btn3 Name Field
+</summary>
+</member>
+<member name="M:PCL.MyMsgLogin.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginAuth">
+<summary>
+PageLoginAuth
+</summary>
+</member>
+<member name="M:PCL.PageLoginAuth.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginAuth.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginAuth.IsVaild(PCL.ModLaunch.McLoginServer)">
+ <summary>
+ 当前页面的登录信息是否有效。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginAuth.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginAuthSkin">
+<summary>
+PageLoginAuthSkin
+</summary>
+</member>
+<member name="M:PCL.PageLoginAuthSkin.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginAuthSkin.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginAuthSkin.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginMs">
+<summary>
+PageLoginMs
+</summary>
+</member>
+<member name="M:PCL.PageLoginMs.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginMs.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginMs.IsVaild(PCL.ModLaunch.McLoginMs)">
+ <summary>
+ 当前页面的登录信息是否有效。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginMs.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginMsSkin">
+<summary>
+PageLoginMsSkin
+</summary>
+</member>
+<member name="M:PCL.PageLoginMsSkin.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginMsSkin.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginMsSkin.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginNideSkin">
+<summary>
+PageLoginNideSkin
+</summary>
+</member>
+<member name="M:PCL.PageLoginNideSkin.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginNideSkin.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginNideSkin.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLinkMain">
+<summary>
+PageLinkMain
+</summary>
+</member>
+<member name="M:PCL.PageLinkMain.ChangeState(PCL.PageLinkMain.LinkStates)">
+ <summary>
+ 切换到指定的状态。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.Join">
+ <summary>
+ 输入邀请码，切换到联机页并立即加入房间。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.Join(System.String)">
+ <summary>
+ 切换到联机页并立即加入指定房间。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.TryExit(System.Boolean,System.Boolean)">
+ <summary>
+ 退出联机。
+ 返回是否弹出了警告窗口并且玩家选择了取消。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.PathEasyTier">
+ <summary>
+ EasyTier 所在的文件夹路径，以 \ 结尾。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.IsServerSide">
+ <summary>
+ 当前是服务端还是客户端。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.ServerPort">
+ <summary>
+ 服务端映射前的端口号。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.ClientPort">
+ <summary>
+ 客户端映射后的端口号。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.RPCPort">
+ <summary>
+ RPC 端口号。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.ClientAddress">
+ <summary>
+ 在客户端映射后的地址。
+ 除非已作为客户端启动 EasyTier，否则一直为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.DiscoverNodeID">
+ <summary>
+ 发现节点的 ID。
+ 若必须设定自定义节点则为 -2；若等待选择则为 -1；选择回退节点则为 0；否则为对应节点的 ID。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.NetworkName">
+ <summary>
+ 网络信息。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.NetworkSecret">
+ <summary>
+ 网络信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.GetTargetPeers">
+ <summary>
+ 从在线配置和 API 获取需要连接的节点列表，并更新发现节点 ID。
+ 根据发现节点 ID，会有以下行为变化：
+   -1：作为房主，根据负载均衡选择一个发现节点。
+   0：作为加入者，但邀请码未提供发现节点 ID，使用回退发现节点。
+   >0：作为加入者，根据 ID 选择对应的发现节点；如果没有，使用回退发现节点。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.ProcessCore">
+ <summary>
+ EasyTier Core 进程。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.ProcessStop">
+ <summary>
+ 若程序正在运行，则结束程序进程。
+ 即使失败也不会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.Panic(System.String,System.String)">
+ <summary>
+ 出现意外错误，给出错误信息并结束联机。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.ProcessStart(System.String)">
+ <summary>
+ 启动进程。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Type">
+ <summary>
+ 该节点的类型。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Types.Client">
+ <summary>
+ 客户端。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Types.Server">
+ <summary>
+ 服务器。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Types.Misc">
+ <summary>
+ 公共节点。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Types.Self">
+ <summary>
+ 自己，或者自己的重复（它可能返回多个自己）。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Ping">
+ <summary>
+ 与该节点的延迟 (ms)。
+ 若是自己则为 0。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Name">
+ <summary>
+ 名称。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.Relay">
+ <summary>
+ 是否通过中继连接。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peer.NATType">
+ <summary>
+ NAT 类型。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.Peer.#ctor(Newtonsoft.Json.Linq.JObject)">
+ <summary>
+ 从 CLI 给出的信息分析对应的数据。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.NATTypes.Pending">
+ <summary>
+ 尚未获取。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.Peers">
+ <summary>
+ 当前的节点列表，使用 RefreshPeerLoader 来刷新。
+ 若尚未成功获取过则为 Nothing，但保证在加载完成后至少是一个列表。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.NATType">
+ <summary>
+ 自己的 NAT 类型。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.RefreshPeerLoader">
+ <summary>
+ 调用 EasyTier CLI 获取已连接节点信息。
+ 这会过滤掉尚未完成连接的其他节点以及自己。
+ 若在加载完成后连续获取失败 3 次，则会强制断开连接。
+ </summary>
+</member>
+<member name="F:PCL.PageLinkMain.FailCount">
+ <summary>
+ CLI 调用连续失败的次数。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.GetPeerPing">
+ <summary>
+ 根据当前的节点列表获取 Ping 值。
+ 服务端会返回所有节点中最低的 Ping，客户端会返回服务端的 Ping。
+ 0 代表尚不可用。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.GetTargetPeer">
+ <summary>
+ 服务端会返回所有节点中 Ping 大于 0 最低的那一个，客户端会返回服务端。
+ 若没有则为 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.PageLinkMain.PeopleCount">
+ <summary>
+ 获取当前房间中的人数，包括自己。
+ 0 代表不可用。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.CheckCrash">
+ <summary>
+ 检查联机模块是否崩溃。
+ </summary>
+</member>
+<member name="M:PCL.PageLinkMain.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageOtherHelpDetail">
+<summary>
+PageOtherHelpDetail
+</summary>
+</member>
+<member name="M:PCL.PageOtherHelpDetail.Init(PCL.ModMain.HelpEntry)">
+ <summary>
+ 根据特定帮助项初始化页面 UI，返回是否成功加载。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherHelpDetail.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="P:PCL.ExportOption.ShowRules">
+ <summary>
+ 如果 Rules 为空，则根据 ShowRules 的内容判断是否应该显示这个复选框。
+ 如果 ShowRules 也为空，则始终显示。
+ </summary>
+</member>
+<member name="T:PCL.PageInstanceExport">
+<summary>
+PageInstanceExport
+</summary>
+</member>
+<member name="M:PCL.PageInstanceExport.ReloadAllSubOptions">
+ <summary>
+ 动态生成子文件夹下的选项，例如资源包、存档等。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.RefreshAllOptionsUI">
+ <summary>
+ 重新确认是否应该显示每个选项，并将 ExportOption 同步到 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.StandardizeLines(System.Collections.Generic.IEnumerable{System.String},System.Boolean)">
+ <summary>
+ 对文本行进行标准化处理，以便使用 Like 进行匹配。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.GetAllOptions(System.Boolean)">
+ <summary>
+ 获取所有可作为选项的 CheckBox。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.GetExportOption(PCL.MyCheckBox)">
+ <summary>
+ 获取该 CheckBox 对应的 ExportOption。
+ </summary>
+</member>
+<member name="P:PCL.PageInstanceExport.RulesOverrides">
+ <summary>
+ 从配置文件中读取的规则。
+ 如果不为 Nothing，则会覆写当前勾选的规则并禁用对应 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.GetAllRules">
+ <summary>
+ 获取当前实际生效的所有规则。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.GetExtraFileLines">
+ <summary>
+ 获取当前实际生效的追加内容。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.ResetConfigOverrides">
+ <summary>
+ 重置配置文件所带来的影响。
+ </summary>
+</member>
+<member name="F:PCL.PageInstanceExport.ConfigPackPath">
+ <summary>
+ 配置文件中指定的导出位置。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.StartExport">
+ <summary>
+ 开始导出。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceExport.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageInstanceLeft">
+<summary>
+PageInstanceLeft
+</summary>
+</member>
+<member name="F:PCL.PageInstanceLeft.Instance">
+ <summary>
+ 当前显示设置的 MC 版本。
+ </summary>
+</member>
+<member name="F:PCL.PageInstanceLeft.PageID">
+ <summary>
+ 当前页面的编号。从 0 开始计算。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceLeft.PageCheck(System.Windows.FrameworkElement,PCL.ModBase.RouteEventArgs)">
+ <summary>
+ 勾选事件改变页面。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceLeft.PageChange(PCL.FormMain.PageSubType)">
+ <summary>
+ 切换现有页面。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageInstanceMod">
+<summary>
+PageInstanceMod
+</summary>
+</member>
+<member name="M:PCL.PageInstanceMod.ReloadModList(System.Boolean)">
+ <summary>
+ 刷新 Mod 列表。
+ </summary>
+</member>
+<member name="F:PCL.PageInstanceMod.ModItems">
+ <summary>
+ 已加载的 Mod UI 缓存，不确保按显示顺序排列。Key 为 Mod 的 RawFileName。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.LoadUIFromLoaderOutput">
+ <summary>
+ 将加载器结果的 Mod 列表加载为 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.RefreshUI">
+ <summary>
+ 刷新整个 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.RefreshBars">
+ <summary>
+ 刷新顶栏和底栏显示。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.BtnManageOpen_Click(System.Object,System.EventArgs)">
+ <summary>
+ 打开 Mods 文件夹。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.BtnManageSelectAll_Click(System.Object,System.Windows.Input.MouseButtonEventArgs)">
+ <summary>
+ 全选。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.BtnManageInstall_Click(System.Object,System.Windows.Input.MouseButtonEventArgs)">
+ <summary>
+ 安装 Mod。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.InstallMods(System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 尝试安装 Mod。
+ 返回输入的文件是否为一个 Mod 文件，仅用于判断拖拽行为。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.BtnManageDownload_Click(System.Object,System.Windows.Input.MouseButtonEventArgs)">
+ <summary>
+ 下载 Mod。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.CanPassFilter(PCL.LocalResourceFile)">
+ <summary>
+ 检查该 Mod 项是否符合当前筛选的类别。
+ </summary>
+</member>
+<member name="F:PCL.PageInstanceMod.UpdatingInstanceModFolders">
+ <summary>
+ 记录正在进行 Mod 更新的 mods 文件夹路径。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceMod.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageInstanceModDisabled">
+<summary>
+PageInstanceModDisabled
+</summary>
+</member>
+<member name="M:PCL.PageInstanceModDisabled.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageInstanceOverall">
+<summary>
+PageInstanceOverall
+</summary>
+</member>
+<member name="M:PCL.PageInstanceOverall.Reload">
+ <summary>
+ 确保当前页面上的信息已正确显示。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceOverall.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageInstanceSetup">
+<summary>
+PageInstanceSetup
+</summary>
+</member>
+<member name="M:PCL.PageInstanceSetup.RefreshRam(System.Boolean)">
+ <summary>
+ 刷新 UI 上的 RAM 显示。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceSetup.RefreshRamText">
+ <summary>
+ 刷新 UI 上的文本位置。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceSetup.GetRam(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取当前设置的 RAM 值。单位为 GB。
+ </summary>
+</member>
+<member name="M:PCL.PageInstanceSetup.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="P:PCL.MyDropShadow.Color">
+ <summary>
+ 阴影颜色。
+ </summary>
+</member>
+<member name="P:PCL.MyDropShadow.ShadowRadius">
+ <summary>
+ 阴影模糊半径。
+ </summary>
+</member>
+<member name="P:PCL.MyDropShadow.CornerRadius">
+ <summary>
+ 圆角大小。
+ </summary>
+</member>
+<member name="T:PCL.ModLoader.LoaderBase">
+ <summary>
+ 加载器的统一基类。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.Uuid">
+ <summary>
+ 加载器的标识编号。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.Name">
+ <summary>
+ 加载器的名称。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.LockState">
+ <summary>
+ 用于状态改变检测的同步锁。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.Parent">
+ <summary>
+ 父加载器。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.RealParent">
+ <summary>
+ 最上级的加载器。
+ </summary>
+</member>
+<member name="E:PCL.ModLoader.LoaderBase.OnStateChangedThread">
+ <summary>
+ 当状态改变时，在工作线程触发代码。在添加事件后，必须将 HasOnStateChangedThread 设为 True。
+ </summary>
+</member>
+<member name="E:PCL.ModLoader.LoaderBase.OnStateChangedUi">
+ <summary>
+ 当状态改变时，在 UI 线程触发代码。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.OnStateChanged">
+ <summary>
+ 简易的在 UI 线程添加触发事件的方式。主要用于在新建 Loader 时直接使用 With 绑定事件，以及进行老代码兼容。
+ </summary>
+</member>
+<member name="E:PCL.ModLoader.LoaderBase.PreviewFinish">
+ <summary>
+ 在加载器目标事件执行完成，加载器状态即将变为 Finish 时调用。可以视为扩展加载器目标事件。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.State">
+ <summary>
+ 加载器的状态。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.Error">
+ <summary>
+ 若加载器出错，可提供给外部参考的异常。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.Block">
+ <summary>
+ 使用 LoaderCombo 加载时，该任务是否会阻碍后续任务的进行。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.Show">
+ <summary>
+ 该加载器是否显示在列表中。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderBase.IsForceRestarting">
+ <summary>
+ 当前加载器是否由 IsForceRestart 强制调起。
+ 这个属性自身不会干任何事，而是提供给加载器执行的函数，使得加载器调用另一个加载器时，可以继承强制重启属性。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.Progress">
+ <summary>
+ 加载器的执行进度，为 0 至 1 的小数。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderBase.CreateSyncProgressProvider(System.Double,System.Double)">
+ <summary>
+ 创建一个 ProgressProvider，在其进度改变时，并将其进度单向映射到此加载器上。
+ 这是 Loader 对新框架的兼容层。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderBase.ProgressWeight">
+ <summary>
+ 计算总进度时的权重。它应该为预计时间（秒）。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderBase.CreateCancellationToken">
+ <summary>
+ 创建一个随此加载器取消的取消令牌；令牌取消时也会调用此加载器的 Cancel。
+ 这是 Loader 对新框架的兼容层。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderBase.WaitForExit(System.Object,PCL.ModLoader.LoaderBase,System.Boolean,System.Threading.CancellationToken,MeloongCore.ProgressProvider)">
+ <summary>
+ 无限期地等待加载器完成，直到结束或抛出异常。若加载器尚未开始，则会开始执行。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderBase.WaitForExitTime(System.Int32,System.Object,System.String,System.Object,System.Boolean)">
+ <summary>
+ 等待加载器完成，直到结束、抛出异常或超时。若加载器尚未开始，则会开始执行。
+ </summary>
+ <param name="Timeout">等待的超时时间，以毫秒为单位。</param>
+ <param name="TimeoutMessage">若执行超时，将会抛出的异常信息。</param>
+</member>
+<member name="T:PCL.ModLoader.LoaderTask`2">
+ <summary>
+ 用于异步执行并监控单一函数的加载器。
+ </summary>
+</member>
+<member name="P:PCL.ModLoader.LoaderTask`2.IsCanceled">
+ <summary>
+ 当前执行线程是否应当中断。只应用在加载器的工作线程中判断，不可跨线程调用。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderTask`2.IsCanceledWithThread(System.Threading.Thread)">
+ <summary>
+ 当前执行线程是否应当中断。需要手动提供加载器线程，用于需要跨线程检查的情况。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderTask`2.ReloadTimeout">
+ <summary>
+ 在输入相同时使用原有结果的超时，单位为毫秒。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderTask`2.LastFinishedTime">
+ <summary>
+ 上次完成加载时的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModLoader.LoaderTask`2.LastRunningThread">
+ <summary>
+ 最后一次运行加载器的线程。可能为 Nothing，或线程已结束。
+ </summary>
+</member>
+<member name="T:PCL.ModLoader.LoaderWorker">
+ <summary>
+ 新 Worker 对老 Loader 的兼容包装类。
+ </summary>
+</member>
+<member name="T:PCL.ModLoader.LoaderCombo`1">
+ <summary>
+ 支持多个加载器连续运作的复合加载器。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderCombo`1.SubTaskStateChanged(PCL.ModLoader.LoaderBase,PCL.ModBase.LoadState,PCL.ModBase.LoadState)">
+ <summary>
+ 子任务状态变更。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderCombo`1.Update">
+ <summary>
+ 触发一次更新，以启动新加载器或完成。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderCombo`1.GetLoaderList(System.Object,System.Collections.Generic.List{PCL.ModLoader.LoaderBase}@,System.Boolean)">
+ <summary>
+ 获得最底层的，应被显示给用户的加载器列表，并追加于 List。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderCombo`1.GetLoaderList(System.Collections.Generic.List{PCL.ModLoader.LoaderBase}@,System.Boolean)">
+ <summary>
+ 获得最底层的，应被显示给用户的加载器列表，并追加于 List。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderCombo`1.GetLoaderList(System.Boolean)">
+ <summary>
+ 获得最底层的，应被显示给用户的加载器列表。
+ </summary>
+</member>
+<member name="M:PCL.ModLoader.LoaderFolderRun(PCL.ModLoader.LoaderBase,System.String,PCL.ModLoader.LoaderFolderRunType,System.Int32,System.String,System.Boolean)">
+ <summary>
+ 执行以文件夹检测作为输入的加载器。加载器需以文件夹路径为输入值。
+ 返回是否执行了加载器。
+ </summary>
+ <param name="ExtraPath">用于检查文件夹修改的额外路径。该路径不会传入加载器。</param>
+</member>
+<member name="M:PCL.ModNet.NetRequestByClient(System.String,System.Net.Http.HttpMethod,System.Object,System.String,System.String,System.Int32,System.String[0:,0:],System.Boolean,System.Text.Encoding,System.Boolean,System.Boolean)">
+ <summary>
+ 发送一次网络请求并获取返回内容。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetRequestByClientRetry(System.String,System.Net.Http.HttpMethod,System.String,System.Object,System.String,System.String,System.String[0:,0:],System.Boolean,System.Text.Encoding,System.Boolean)">
+ <summary>
+ 发送网络请求并获取返回内容。
+ 会进行至多 45 秒 3 次的尝试，允许最长 30s 的超时。
+ </summary>
+ <param name="BackupUrl">如果第一次尝试失败，换用的备用 URL。</param>
+</member>
+<member name="M:PCL.ModNet.NetRequestByClientMultiple(System.String,System.Net.Http.HttpMethod,System.Int32,System.Object,System.String,System.String,System.String[0:,0:],System.Boolean,System.Int32,System.Text.Encoding,System.Boolean)">
+ <summary>
+ 生成数个线程，同时发送网络请求并获取返回内容。
+ 每个线程开始之前会略有延迟。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetRequestByLoader(System.String,System.Int32,System.Boolean,System.Boolean)">
+ <summary>
+ 以多线程下载网页文件的方式获取内容。
+ 不支持缓存协商；若需缓存协商，需要换用 NetRequestByClient。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetRequestByLoader(System.Collections.Generic.IEnumerable{System.String},System.Int32,System.Boolean,System.Boolean)">
+ <summary>
+ 以多线程下载网页文件的方式获取内容。
+ 不支持缓存协商；若需缓存协商，需要换用 NetRequestByClient。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetDownloadByClient(System.String,System.String,System.Boolean)">
+ <summary>
+ 通过网络请求直接下载小文件，若文件已存在将被覆盖。
+ 不建议用于下载大文件。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetDownloadByLoader(System.String,System.String,PCL.ModLoader.LoaderBase,MeloongCore.FileChecker,System.Boolean)">
+ <summary>
+ 通过多线程下载引擎下载文件。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetDownloadByLoader(System.Collections.Generic.IEnumerable{System.String},System.String,PCL.ModLoader.LoaderBase,MeloongCore.FileChecker,System.Boolean)">
+ <summary>
+ 通过多线程下载引擎下载文件。
+ </summary>
+ <param name="Urls">文件的 Url 列表。</param>
+ <param name="LocalPath">下载的本地地址。</param>
+</member>
+<member name="P:PCL.ModNet.NetTaskThreadLimit">
+ <summary>
+ 最大线程数。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetTaskSpeedLimitLow">
+ <summary>
+ 速度下限。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetTaskSpeedLimitHigh">
+ <summary>
+ 速度上限。若无限制则为 -1。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetTaskSpeedLimitLeft">
+ <summary>
+ 基于限速，当前可以下载的剩余量。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetTaskThreadCount">
+ <summary>
+ 正在运行中的线程数。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetSource">
+ <summary>
+ 下载源。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetSource.SingleThread">
+ <summary>
+ 若该下载源正在进行强制单线程下载，标记这个唯一的线程。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetState">
+ <summary>
+ 下载进度标示。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.WaitingToCheck">
+ <summary>
+ 尚未进行已存在检查。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.WaitingToDownload">
+ <summary>
+ 尚未开始。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Connecting">
+ <summary>
+ 正在连接，尚未获取文件大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Reading">
+ <summary>
+ 已连接，正在尝试接收首个下载数据包。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Downloading">
+ <summary>
+ 正在下载。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Merging">
+ <summary>
+ 正在合并文件。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Finished">
+ <summary>
+ 已完成。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetState.Canceled">
+ <summary>
+ 已失败或中断。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetPreDownloadBehaviour">
+ <summary>
+ 预下载检查行为。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetPreDownloadBehaviour.HintWhileExists">
+ <summary>
+ 当文件已存在时，显示提示以提醒用户是否继续下载。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetPreDownloadBehaviour.ExitWhileExistsOrDownloading">
+ <summary>
+ 当文件已存在或正在下载时，直接退出下载函数执行，不对用户进行提示。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetPreDownloadBehaviour.IgnoreCheck">
+ <summary>
+ 不进行已存在检查。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetThread">
+ <summary>
+ 下载线程。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.Task">
+ <summary>
+ 对应的下载任务。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.Thread">
+ <summary>
+ 对应的线程。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.NextThread">
+ <summary>
+ 链表中的下一个线程。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.Uuid">
+ <summary>
+ 分配给任务中每个线程（无论其是否失败）的编号。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetThread.IsFirstThread">
+ <summary>
+ 是否为第一个线程。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.Temp">
+ <summary>
+ 该线程的缓存文件。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.DownloadStart">
+ <summary>
+ 线程下载起始位置。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetThread.DownloadEnd">
+ <summary>
+ 线程下载结束位置。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetThread.DownloadUndone">
+ <summary>
+ 线程未下载的文件大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.DownloadDone">
+ <summary>
+ 线程已下载的文件大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.SpeedLastTime">
+ <summary>
+ 上次记速时的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.SpeedLastDone">
+ <summary>
+ 上次记速时的已下载大小。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetThread.Speed">
+ <summary>
+ 当前的下载速度，单位为 Byte / 秒。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.InitTime">
+ <summary>
+ 线程初始化时的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.LastReceiveTime">
+ <summary>
+ 上次接受到有效数据的时间，-1 表示尚未有有效数据。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.State">
+ <summary>
+ 当前线程的状态。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetThread.IsEnded">
+ <summary>
+ 是否已经结束。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetThread.Source">
+ <summary>
+ 当前选取的是哪一个 Url。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetFile">
+ <summary>
+ 下载单个文件。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Tasks">
+ <summary>
+ 所属的文件列表任务。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Sources">
+ <summary>
+ 所有下载源。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.FirstThreadSource">
+ <summary>
+ 用于在第一个线程出错时切换下载源。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.SourcesOnce">
+ <summary>
+ 所有已经被标记为失败的，但未完整尝试过的，不允许断点续传的下载源。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Retried">
+ <summary>
+ 仅当合并失败或首次下载失败时，会将所有下载源重新标记为不允许断点续传的下载源，逐个重新尝试下载。
+ 这一策略可以兼容多个下载源中的一部分返回错误的文件的情况，以及部分在多线程下载时会抽风的源。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.GetSource(System.Int32)">
+ <summary>
+ 获取从某个源开始，第一个可用的源。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.HasAvailableSource(System.Boolean)">
+ <summary>
+ 是否存在可用源。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.LocalPath">
+ <summary>
+ 存储在本地的带文件名的地址。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.LocalName">
+ <summary>
+ 存储在本地的文件名。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.State">
+ <summary>
+ 当前的下载状态。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Ex">
+ <summary>
+ 导致下载失败的原因。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Threads">
+ <summary>
+ 作为文件组成部分的线程链表。
+ 如果没有线程，可以为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.FileSize">
+ <summary>
+ 文件的总大小。若为 -2 则为未获取，若为 -1 则为无法获取准确大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.IsUnknownSize">
+ <summary>
+ 该文件是否无法获取准确大小。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetFile.IsNoSplit">
+ <summary>
+ 该文件是否不需要分割。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Cache">
+ <summary>
+ 为不需要分割的小文件在内存中提供临时存储。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.DownloadDone">
+ <summary>
+ 文件的已下载大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.Check">
+ <summary>
+ 文件的校验规则。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.SimulateBrowserHeaders">
+ <summary>
+ 是否模拟浏览器的 UserAgent 和 Referer。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.SpeedLastTime">
+ <summary>
+ 上次记速时的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.SpeedLastDone">
+ <summary>
+ 上次记速时的已下载大小。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetFile.Speed">
+ <summary>
+ 当前的下载速度，单位为 Byte / 秒。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.IsCopy">
+ <summary>
+ 该文件是否由本地文件直接复制完成。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetFile.Progress">
+ <summary>
+ 本文件的显示进度。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.ConnectCount">
+ <summary>
+ 各个线程建立连接成功的总次数。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetFile.ConnectTime">
+ <summary>
+ 各个线程建立连接成功的总时间。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.NetFile.ConnectAverage">
+ <summary>
+ 各个线程建立连接成功的平均时间，单位为毫秒，-1 代表尚未有成功连接。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.#ctor(System.Collections.Generic.IEnumerable{System.String},System.String,MeloongCore.FileChecker,System.Boolean)">
+ <summary>
+ 新建一个需要下载的文件。
+ </summary>
+ <param name="LocalPath">包含文件名的本地地址。</param>
+</member>
+<member name="M:PCL.ModNet.NetFile.TryBeginThread">
+ <summary>
+ 尝试开始一个新的下载线程。
+ 如果失败，返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.Thread(PCL.ModNet.NetThread)">
+ <summary>
+ 每个下载线程执行的代码。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.Merge(PCL.ModNet.NetThread)">
+ <summary>
+ 下载完成。合并文件。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.Fail(System.Exception)">
+ <summary>
+ 下载失败。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.Cancel(PCL.ModNet.LoaderDownload)">
+ <summary>
+ 取消下载。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetFile.Finish(System.Boolean)">
+ <summary>
+ 将该文件设置为已下载完成。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.LoaderDownload">
+ <summary>
+ 下载一系列文件的加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.LoaderDownload.Files">
+ <summary>
+ 需要下载的文件。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.LoaderDownload.FileRemain">
+ <summary>
+ 剩余未完成的文件数。（用于减轻 FilesLock 的占用）
+ </summary>
+</member>
+<member name="P:PCL.ModNet.LoaderDownload.Progress">
+ <summary>
+ 用于显示的百分比进度。
+ </summary>
+</member>
+<member name="P:PCL.ModNet.LoaderDownload.FailCount">
+ <summary>
+ 任务中的文件的连续失败计数。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.LoaderDownload.RefreshStat">
+ <summary>
+ 刷新公开属性。由 NetManager 每 0.1 秒调用一次。
+ </summary>
+</member>
+<member name="T:PCL.ModNet.NetManagerClass">
+ <summary>
+ 下载文件管理。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetManagerClass.AllFiles">
+ <summary>
+ 需要下载的文件。为“本地地址 - 文件对象”键值对。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetManagerClass.Tasks">
+ <summary>
+ 当前的所有下载任务。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetManagerClass.DownloadDone">
+ <summary>
+ 已下载完成的大小。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetManagerClass.FileRemain">
+ <summary>
+ 尚未完成下载的文件数。
+ </summary>
+</member>
+<member name="F:PCL.ModNet.NetManagerClass.Speed">
+ <summary>
+ 当前的全局下载速度，单位为 Byte / 秒。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetManagerClass.RefreshStat">
+ <summary>
+ 进度与下载速度由下载管理线程每隔约 0.1 秒刷新一次。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetManagerClass.StartManager">
+ <summary>
+ 启动监控线程，用于新增下载线程。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.NetManagerClass.Start(PCL.ModNet.LoaderDownload)">
+ <summary>
+ 开始一个下载任务。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.HasDownloadingTask(System.Boolean)">
+ <summary>
+ 是否有正在进行中、需要在任务管理页面显示的下载任务？
+ </summary>
+</member>
+<member name="M:PCL.ModNet.FindFreePort">
+ <summary>
+ 随机获取单个可用的端口。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.GetUsedPorts">
+ <summary>
+ 获取当前已被占用的端口列表。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.FindFreePorts(System.Int32,System.Int32[])">
+ <summary>
+ 寻找数个连续编号的可用端口。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.Ping(System.String,System.Int32,System.Boolean)">
+ <summary>
+ 测试 Ping。失败则返回 -1。
+ </summary>
+</member>
+<member name="M:PCL.ModNet.ShouldValidateSslCertificateOnLogin(System.Boolean)">
+ <summary>
+ 设置是否应当在正版登录时校验 SSL 证书。
+ </summary>
+</member>
+<member name="M:PCL.ModValidate.Validate(System.String,System.Collections.Generic.IEnumerable{PCL.Validate})">
+ <summary>
+ 进行输入验证，并返回错误原因。
+ 如果没有错误则返回空字符串。
+ </summary>
+</member>
+<member name="T:PCL.Validate">
+ <summary>
+ 输入验证规则基类。要查看所有的输入验证规则，可在输入 Validate 后查看自动补全。
+ </summary>
+</member>
+<member name="M:PCL.Validate.Validate(System.String)">
+ <summary>
+ 验证某字符串是否符合验证要求。若符合，返回空字符串；若不符合，返回错误原因；若需要中断检查并直接通过，返回 Nothing。
+ </summary>
+</member>
+<member name="T:PCL.ValidateNullable">
+ <summary>
+ 若为空则直接通过检查。
+ </summary>
+</member>
+<member name="T:PCL.ValidateNullOrEmpty">
+ <summary>
+ 不能为 Nothing 或空字符串（不包括全空格检查）。
+ </summary>
+</member>
+<member name="T:PCL.ValidateNullOrWhiteSpace">
+ <summary>
+ 不能为 Nothing 或空字符串（包括全空格检查）。
+ </summary>
+</member>
+<member name="T:PCL.ValidateFunc">
+ <summary>
+ 自定义的 Validate。
+ </summary>
+</member>
+<member name="T:PCL.ValidateRegex">
+ <summary>
+ 必须满足正则表达式。
+ </summary>
+</member>
+<member name="T:PCL.ValidateHttp">
+ <summary>
+ 必须是一个完整网址。
+ </summary>
+</member>
+<member name="T:PCL.ValidateInteger">
+ <summary>
+ 必须为整数。
+ </summary>
+</member>
+<member name="T:PCL.ValidateLength">
+ <summary>
+ 长度限制。
+ </summary>
+</member>
+<member name="T:PCL.ValidateExcept">
+ <summary>
+ 不能包含某些特定字符串。忽略大小写。
+ </summary>
+</member>
+<member name="T:PCL.ValidateExceptSame">
+ <summary>
+ 不能与某些特定字符串相同。
+ </summary>
+</member>
+<member name="T:PCL.ValidateSame">
+ <summary>
+ 必须为特定字符串。
+ </summary>
+</member>
+<member name="T:PCL.ValidateFolderName">
+ <summary>
+ 对文件夹名的粗略的特化检测。
+ </summary>
+</member>
+<member name="T:PCL.ValidateFileName">
+ <summary>
+ 对文件名的粗略的特化检测。
+ </summary>
+</member>
+<member name="T:PCL.ValidateFolderPath">
+ <summary>
+ 要求输入一个可用的文件夹路径。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlClientJarGet(PCL.ModMinecraft.McInstance,System.Boolean)">
+ <summary>
+ 返回某 Minecraft 版本对应的原版主 Jar 文件的下载信息，要求对应依赖版本已存在。
+ 失败则抛出异常，不需要下载则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlClientAssetIndexGet(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 返回某 Minecraft 版本对应的原版主 AssetIndex 文件的下载信息，要求对应依赖版本已存在。
+ 若未找到，则会返回 Legacy 资源文件或 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlClientFix(PCL.ModMinecraft.McInstance,System.Boolean,System.Boolean)">
+ <summary>
+ 构造补全某 Minecraft 版本的所有文件的加载器列表。失败会抛出异常。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.AllDrops">
+ <summary>
+ 所有正式版的 Minecraft Drop 序数。
+ 若从未完成过获取，返回 Nothing；否则必定存在元素，且从高到低排列。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Mojang”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListResult.Value">
+ <summary>
+ 获取到的 Json 数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListLoader">
+ <summary>
+ Minecraft 客户端 版本列表，主加载器。
+ 若要求镜像源必须包含某个版本，则将该版本 ID 作为输入（#5195）。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListMojangLoader">
+ <summary>
+ Minecraft 客户端 版本列表，Mojang 官方源加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlClientListBmclapiLoader">
+ <summary>
+ Minecraft 客户端 版本列表，BMCLAPI 源加载器。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlClientListGet(System.String)">
+ <summary>
+ 获取某个版本的 Json 下载地址，若失败则返回 Nothing。必须在工作线程执行。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Official”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListResult.Value">
+ <summary>
+ 获取到的数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.DisplayName">
+ <summary>
+ 显示名称，已去除 HD_U 字样，如“1.12.2 C8”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.FileName">
+ <summary>
+ 原始文件名称，如“preview_OptiFine_1.11_HD_U_E1_pre.jar”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.InstanceName">
+ <summary>
+ 对应的版本名称，如“1.13.2-OptiFine_HD_U_E6”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.IsPreview">
+ <summary>
+ 是否为测试版。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlOptiFineListEntry.Inherit">
+ <summary>
+ 对应的 Minecraft 版本，如“1.12.2”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.ReleaseTime">
+ <summary>
+ 发布时间，格式为“yyyy/mm/dd”。OptiFine 源无此数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListEntry.RequiredForgeVersion">
+ <summary>
+ 需要的最低 Forge 版本。空字符串为无限制，Nothing 为不兼容，“28.1.56” 表示版本号，“1161” 表示版本号的最后一位。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListLoader">
+ <summary>
+ OptiFine 版本列表，主加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListOfficialLoader">
+ <summary>
+ OptiFine 版本列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFineListBmclapiLoader">
+ <summary>
+ OptiFine 版本列表，BMCLAPI。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Official”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListResult.Value">
+ <summary>
+ 获取到的数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListLoader">
+ <summary>
+ Forge 版本列表，主加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListOfficialLoader">
+ <summary>
+ Forge 版本列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeListBmclapiLoader">
+ <summary>
+ Forge 版本列表，BMCLAPI。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlForgelikeEntry.LoaderName">
+ <summary>
+ 加载器名称。Forge 或 NeoForge。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlForgelikeEntry.FileExtension">
+ <summary>
+ 文件扩展名。不以小数点开头。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgelikeEntry.Version">
+ <summary>
+ 标准化后的版本号，仅可用于比较与排序，且 NeoForge 项不包含 alpha/beta 编号！
+ 格式：Major.Minor.Build.Revision
+ Forge：如 “50.1.9.0”（最后一位固定为 0）、“14.22.1.2478”（Legacy）。
+ NeoForge：如 “20.4.30.0”（最后一位固定为 0）、“19.47.1.99”（Legacy：第一位固定为 19）。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgelikeEntry.VersionName">
+ <summary>
+ 可读的非格式化版本名。
+ Forge：如 “50.1.9”、“14.22.1.2478”（Legacy）。
+ NeoForge：如 “20.4.30-beta”、“47.1.99”（Legacy）。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgelikeEntry.Inherit">
+ <summary>
+ 对应的 Minecraft 版本，如 1.12.2、26.1-snapshot-1。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeVersionEntry.ReleaseTime">
+ <summary>
+ 发布时间，格式为“yyyy/MM/dd HH:mm”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeVersionEntry.Hash">
+ <summary>
+ 文件的 MD5 或 SHA1（BMCLAPI 的老版本是 MD5，新版本是 SHA1；官方源总是 MD5）。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeVersionEntry.IsRecommended">
+ <summary>
+ 是否为推荐版本。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeVersionEntry.Category">
+ <summary>
+ 安装类型。有 installer、client、universal 三种。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlForgeVersionEntry.FileVersion">
+ <summary>
+ 用于下载的文件版本名。可能在 Version 的基础上添加了分支。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlForgeVersionEntry.LoaderName">
+ <summary>
+ 加载器名称。Forge 或 NeoForge。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlForgeVersionEntry.FileExtension">
+ <summary>
+ 文件扩展名。不以小数点开头。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlForgeVersionMain(PCL.ModLoader.LoaderTask{System.String,System.Collections.Generic.List{PCL.ModDownload.DlForgeVersionEntry}})">
+ <summary>
+ Forge 版本列表，主加载器。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlForgeVersionOfficialMain(PCL.ModLoader.LoaderTask{System.String,System.Collections.Generic.List{PCL.ModDownload.DlForgeVersionEntry}})">
+ <summary>
+ Forge 版本列表，官方源。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlForgeVersionBmclapiMain(PCL.ModLoader.LoaderTask{System.String,System.Collections.Generic.List{PCL.ModDownload.DlForgeVersionEntry}})">
+ <summary>
+ Forge 版本列表，BMCLAPI。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Official”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListResult.Value">
+ <summary>
+ 所有版本的列表。已经按从新到老排序。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListEntry.IsBeta">
+ <summary>
+ 是否是 Beta 版。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListEntry.ApiName">
+ <summary>
+ API 使用的原始版本字符串，如 “20.4.30-beta”、“1.20.1-47.1.99”（Legacy）。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlNeoForgeListEntry.UrlBase">
+ <summary>
+ 文件在官网的基础地址，不包含后缀。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlNeoForgeListEntry.LoaderName">
+ <summary>
+ 加载器名称。Forge 或 NeoForge。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlNeoForgeListEntry.FileExtension">
+ <summary>
+ 文件扩展名。不以小数点开头。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListLoader">
+ <summary>
+ NeoForge 版本列表，主加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListOfficialLoader">
+ <summary>
+ NeoForge 版本列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlNeoForgeListBmclapiLoader">
+ <summary>
+ NeoForge 版本列表，BMCLAPI。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Official”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListResult.Value">
+ <summary>
+ 获取到的数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListResult.OfficialError">
+ <summary>
+ 官方源的失败原因。若没有则为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.FileName">
+ <summary>
+ 实际的文件名，如“liteloader-installer-1.12-00-SNAPSHOT.jar”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.IsPreview">
+ <summary>
+ 是否为测试版。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.Inherit">
+ <summary>
+ 对应的 Minecraft 版本，如“1.12.2”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.IsLegacy">
+ <summary>
+ 是否为 1.7 及更早的远古版。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.ReleaseTime">
+ <summary>
+ 发布时间，格式为“yyyy/mm/dd HH:mm”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.MD5">
+ <summary>
+ 文件的 MD5。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListEntry.JsonToken">
+ <summary>
+ 对应的 Json 项。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListLoader">
+ <summary>
+ LiteLoader 版本列表，主加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListOfficialLoader">
+ <summary>
+ LiteLoader 版本列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlLiteLoaderListBmclapiLoader">
+ <summary>
+ LiteLoader 版本列表，BMCLAPI。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListResult.SourceName">
+ <summary>
+ 数据来源名称，如“Official”，“BMCLAPI”。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListResult.IsOfficial">
+ <summary>
+ 是否为官方的实时数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListResult.Value">
+ <summary>
+ 获取到的数据。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListLoader">
+ <summary>
+ Fabric 列表，主加载器。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListOfficialLoader">
+ <summary>
+ Fabric 列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricListBmclapiLoader">
+ <summary>
+ Fabric 列表，BMCLAPI。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlFabricApiLoader">
+ <summary>
+ Fabric API 列表，官方源。
+ </summary>
+</member>
+<member name="F:PCL.ModDownload.DlOptiFabricLoader">
+ <summary>
+ OptiFabric 列表，官方源。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlModRequest(System.String,System.Net.Http.HttpMethod,System.String,System.String)">
+ <summary>
+ 对可能涉及 Mod 镜像源的请求进行处理，返回 JToken。
+ 调用 NetRequest，会进行重试。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlSourcePreferMojang">
+ <summary>
+ 下载文件（而非获取版本列表）的时候，是否优先使用官方源。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlSourceOrder(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 下载文件（而非获取版本列表）的时候，根据是否优先使用官方源决定使用 Url 的顺序。
+ </summary>
+</member>
+<member name="P:PCL.ModDownload.DlVersionListPreferMojang">
+ <summary>
+ 获取版本列表（而非下载文件）的时候，是否优先使用官方源。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlVersionListOrder(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})">
+ <summary>
+ 获取版本列表（而非下载文件）的时候，根据是否优先使用官方源决定使用 Url 的顺序。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlSourceAssetsGet(System.String)">
+ <summary>
+ 下载 Assets 文件。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlSourceLibraryGet(System.String)">
+ <summary>
+ 下载 Libraries 文件。
+ </summary>
+</member>
+<member name="M:PCL.ModDownload.DlSourceLauncherOrMetaGet(System.String)">
+ <summary>
+ 下载 Launcher 或 Meta 文件。
+ 不应使用它来获取版本列表（因为它只使用文件下载源设置来决定源顺序）。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLaunchOptions.ServerIp">
+ <summary>
+ 强制指定在启动后进入的服务器 IP。
+ 默认值：Nothing。使用版本设置的值。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLaunchOptions.SaveBatch">
+ <summary>
+ 将启动脚本保存到该地址，然后取消启动。这同时会改变启动时的提示等。
+ 默认值：Nothing。不保存。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLaunchOptions.Instance">
+ <summary>
+ 强行指定启动的 MC 版本。
+ 默认值：Nothing。使用 McInstanceCurrent。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLaunchOptions.ExtraGameArgs">
+ <summary>
+ 额外的启动参数。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.McLaunchStart(PCL.ModLaunch.McLaunchOptions)">
+ <summary>
+ 尝试启动 Minecraft。必须在 UI 线程调用。
+ 返回是否实际开始了启动（如果没有，则一定弹出了错误提示）。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.McLaunchLog(System.String,MeloongCore.LogLevel)">
+ <summary>
+ 记录启动日志。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.CanceledHint">
+ <summary>
+ 指定启动中断时的提示文本。若不为 Nothing 则会显示为绿色。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginData.Type">
+ <summary>
+ 登录方式。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.UserName">
+ <summary>
+ 登录用户名。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.Password">
+ <summary>
+ 登录密码。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.BaseUrl">
+ <summary>
+ 登录服务器基础地址。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.Token">
+ <summary>
+ 登录所使用的标识符，目前只可能为 “Auth” 或 “Nide”，用于存储缓存等。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.Description">
+ <summary>
+ 登录方式的描述字符串，如 “正版”、“统一通行证”。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginServer.ForceReselectProfile">
+ <summary>
+ 是否在本次登录中强制要求玩家重新选择角色，目前仅对 Authlib-Injector 生效。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginMs.OAuthRefreshToken">
+ <summary>
+ 缓存的 OAuth Refresh Token。若没有则为空字符串。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginLegacy.UserName">
+ <summary>
+ 登录用户名。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginLegacy.SkinType">
+ <summary>
+ 皮肤种类。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginLegacy.SkinName">
+ <summary>
+ 若采用正版皮肤，则为该皮肤名。
+ </summary>
+</member>
+<member name="F:PCL.ModLaunch.McLoginResult.ProfileJson">
+ <summary>
+ 进行微软登录时返回的 profile 信息。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.McLoginName">
+ <summary>
+ 根据登录信息获取玩家的 MC 用户名。如果无法获取则返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.McLoginAble">
+ <summary>
+ 当前是否可以进行登录。若不可以则会返回错误原因。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.McLoginAble(PCL.ModLaunch.McLoginData)">
+ <summary>
+ 登录输入是否可以进行登录。若不可以则会返回错误原因。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.SplitJavaArguments(System.String)">
+ <summary>
+ 分割 Java 参数字符串。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.DeduplicateJavaArguments(System.Collections.Generic.List{System.String},System.Boolean)">
+ <summary>
+ 对 Java 参数进行去重。
+ </summary>
+</member>
+<member name="M:PCL.ModLaunch.GetNativesFolder(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取 Natives 文件夹路径，以 \ 结尾。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McFolderSelected">
+ <summary>
+ 当前的 Minecraft 文件夹路径，以 \ 结尾。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McFolderList">
+ <summary>
+ 当前的 Minecraft 文件夹列表。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McFolder.Location">
+ <summary>
+ 文件夹路径。
+ 以 \ 结尾，例如 "D:\Game\MC\.minecraft\"。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McFolderListLoader">
+ <summary>
+ 加载 Minecraft 文件夹列表。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McFolderLauncherProfilesJsonCreate(System.String)">
+ <summary>
+ 为 Minecraft 文件夹创建 launcher_profiles.json 文件。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstanceSelected">
+ <summary>
+ 当前的 Minecraft 版本。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.PathVersion">
+ <summary>
+ 版本文件夹路径，以 \ 结尾。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.PathIndie">
+ <summary>
+ 应用版本隔离后，该版本所对应的 Minecraft 根文件夹，以 \ 结尾。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.Name">
+ <summary>
+ 该版本的版本文件夹名称。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstance.Info">
+ <summary>
+ 显示的描述文本。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstance.State">
+ <summary>
+ 该版本的列表检查原始结果，不受自定义影响。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstance.Logo">
+ <summary>
+ 显示的版本图标。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstance.IsStar">
+ <summary>
+ 是否为收藏的版本。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstance.DisplayType">
+ <summary>
+ 强制版本分类，0 为未启用，1 为隐藏，2 及以上为其他普通分类。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.Modable">
+ <summary>
+ 该版本是否可以安装 Mod。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.Version">
+ <summary>
+ 版本信息。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.ReleaseTime">
+ <summary>
+ 版本的发布时间。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.GetJsonPath">
+ <summary>
+ 获取该版本的 JSON 路径。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.JsonText">
+ <summary>
+ 该版本的 Json 文本。会抛出异常。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.JsonObject">
+ <summary>
+ 该版本的 Json 对象。
+ 若 Json 存在问题，在获取该属性时即会抛出异常。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.IsOldJson">
+ <summary>
+ 是否为旧版 Json 格式。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.IsHmclFormatJson">
+ <summary>
+ Json 是否为 HMCL 格式。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.JsonVersion">
+ <summary>
+ 版本 jar 中的 version.json 文件对象。
+ 若没有则返回 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McInstance.InheritName">
+ <summary>
+ 该版本的依赖版本。若无依赖版本则为空字符串。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.#ctor(System.String)">
+ <summary>
+ 从版本名，或版本文件夹的完整路径初始化。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.Check">
+ <summary>
+ 检查 Minecraft 版本，若检查通过 State 则为 Original 且返回 True。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.Load">
+ <summary>
+ 加载 Minecraft 版本的详细信息。不使用其缓存，且会更新缓存。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.RefreshInfo">
+ <summary>
+ 根据当前组件信息刷新版本描述。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.VersionDisplayName">
+ <summary>
+ 获取对版本信息的简短描述。
+ 例如 “快照 16w01a”、“原版 1.12.2, Forge 1.2.3”、“愚人节版本 2.0”。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstance.Rename(System.String)">
+ <summary>
+ 重命名 MC 版本。
+ </summary>
+</member>
+<member name="T:PCL.ModMinecraft.McInstanceLock">
+ <summary>
+ MC 版本独占锁。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstanceLock.TryAcquire(MeloongCore.IWorker,System.String)">
+ <summary>
+ 在 <paramref name="Worker"/> 结束前，锁定指定的 MC 版本。当 <paramref name="Worker"/> 结束时，会自动将锁定释放。
+ <para/> 仅在该版本已被锁定时返回 false，此时不会改变锁定状态。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstanceLock.IsLocked(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 检查 MC 版本是否正被锁定。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.GetMcFoolName(System.String)">
+ <summary>
+ 根据版本名获取对应的愚人节版本描述。非愚人节版本会返回空字符串。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstanceList">
+ <summary>
+ 当前按卡片分类的所有版本列表。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstanceListForceRefresh">
+ <summary>
+ 是否要求本次加载强制刷新版本列表。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.IsFirstMcInstanceListLoad">
+ <summary>
+ 是否为本次打开 PCL 后第一次加载版本列表。
+ 这会清理所有 .pclignore 文件，而非跳过这些对应版本。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McInstanceListLoader">
+ <summary>
+ 加载 Minecraft 文件夹的版本列表。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McInstanceFilter(System.Collections.Generic.List{PCL.ModMinecraft.McInstance}@,System.Collections.Generic.Dictionary{PCL.ModMinecraft.McInstanceCardType,System.Collections.Generic.List{PCL.ModMinecraft.McInstance}}@,PCL.ModMinecraft.McInstance.McInstanceState[],PCL.ModMinecraft.McInstanceCardType)">
+ <summary>
+ 筛选特定种类的版本，并直接添加为卡片。
+ </summary>
+ <param name="InstanceList">用于筛选的列表。</param>
+ <param name="Formula">需要筛选出的版本类型。-2 代表隐藏的版本。</param>
+ <param name="CardType">卡片的名称。</param>
+</member>
+<member name="M:PCL.ModMinecraft.McInstanceFilter(System.Collections.Generic.List{PCL.ModMinecraft.McInstance}@,PCL.ModMinecraft.McInstance.McInstanceState[],System.Collections.Generic.List{PCL.ModMinecraft.McInstance}@)">
+ <summary>
+ 筛选特定种类的版本，并增加入一个已有列表中。
+ </summary>
+ <param name="InstanceList">用于筛选的列表。</param>
+ <param name="Formula">需要筛选出的版本类型。-2 代表隐藏的版本。</param>
+ <param name="KeepList">传入需要增加入的列表。</param>
+</member>
+<member name="M:PCL.ModMinecraft.McSkinSelect">
+ <summary>
+ 要求玩家选择一个皮肤文件，并进行相关校验。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McSkinGetAddress(System.String,System.String)">
+ <summary>
+ 获取 Uuid 对应的皮肤文件地址，失败将抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McSkinDownload(System.String)">
+ <summary>
+ 从 Url 下载皮肤，可能会使用缓存。返回本地文件路径，失败将抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McSkinSex(System.String)">
+ <summary>
+ 获取 Uuid 对应的皮肤，返回“Steve”或“Alex”。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McLibEntry.LocalPath">
+ <summary>
+ 文件的完整本地路径。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McLibEntry.Size">
+ <summary>
+ 文件大小。若无有效数据即为 0。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McLibEntry.IsNatives">
+ <summary>
+ 是否为 Natives 文件。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McLibEntry.SHA1">
+ <summary>
+ 文件的 SHA1。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McLibEntry.Url">
+ <summary>
+ 由 Json 提供的 URL，若没有则为 Nothing。
+ </summary>
+</member>
+<member name="P:PCL.ModMinecraft.McLibEntry.Name">
+ <summary>
+ 原 Json 中 Name 项除去版本号部分的较前部分。可能为 Nothing。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McLibEntry.OriginalName">
+ <summary>
+ 原 Json 中的 Name 项。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McJsonRuleCheck(Newtonsoft.Json.Linq.JToken)">
+ <summary>
+ 检查是否符合 Json 中的 Rules。
+ </summary>
+ <param name="RuleToken">Json 中的 "rules" 项目。</param>
+</member>
+<member name="M:PCL.ModMinecraft.McLibListGet(PCL.ModMinecraft.McInstance,System.Boolean)">
+ <summary>
+ 递归获取 Minecraft 某一版本的完整支持库列表。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McLibListGetWithJson(Newtonsoft.Json.Linq.JObject,System.Boolean,System.String)">
+ <summary>
+ 获取 Minecraft 某一版本忽视继承的支持库列表，即结果中没有继承项。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McLibNetFilesFromInstance(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取版本所需支持库文件的 NetFile。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McLibNetFilesFromTokens(System.Collections.Generic.List{PCL.ModMinecraft.McLibEntry},System.String)">
+ <summary>
+ 将 McLibToken 列表转换为 NetFile。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McLibGet(System.String,System.Boolean,System.Boolean,System.String)">
+ <summary>
+ 获取对应的支持库文件地址。
+ </summary>
+ <param name="Original">原始地址，如 com.mumfrey:liteloader:1.12.2-SNAPSHOT。</param>
+ <param name="WithHead">是否包含 Lib 文件夹头部，若不包含，则会类似以 com\xxx\ 开头。</param>
+</member>
+<member name="M:PCL.ModMinecraft.ShouldIgnoreFileCheck(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 检查设置，是否应当忽略文件检查？
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McAssetsGetIndex(PCL.ModMinecraft.McInstance,System.Boolean,System.Boolean)">
+ <summary>
+ 获取某版本资源文件索引的对应 Json 项，详见版本 Json 中的 assetIndex 项。失败会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McAssetsGetIndexName(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取某版本资源文件索引名，优先使用 assetIndex，其次使用 assets。失败会返回 legacy。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McAssetsToken.LocalPath">
+ <summary>
+ 文件的完整本地路径。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McAssetsToken.SourcePath">
+ <summary>
+ Json 中书写的源路径。例如 minecraft/sounds/mob/stray/death2.ogg 。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McAssetsToken.Size">
+ <summary>
+ 文件大小。若无有效数据即为 0。
+ </summary>
+</member>
+<member name="F:PCL.ModMinecraft.McAssetsToken.Hash">
+ <summary>
+ 文件的 Hash 校验码。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McAssetsListGet(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取 Minecraft 的资源文件列表。失败会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McAssetsFixList(PCL.ModMinecraft.McInstance,System.Boolean,PCL.ModLoader.LoaderBase@)">
+ <summary>
+ 获取版本资源文件所对应的 NetFile。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.McDownloadClientUpdateHint(System.String,Newtonsoft.Json.Linq.JObject)">
+ <summary>
+ 发送 Minecraft 更新提示。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.FilterAccessToken(System.String,System.Char)">
+ <summary>
+ 打码字符串中的 AccessToken。
+ </summary>
+</member>
+<member name="M:PCL.ModMinecraft.FilterUserName(System.String,System.Char)">
+ <summary>
+ 打码字符串中的 Windows 用户名。
+ </summary>
+</member>
+<member name="T:PCL.PageOtherTest">
+<summary>
+PageOtherTest
+</summary>
+</member>
+<member name="M:PCL.PageOtherTest.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MySkin">
+<summary>
+MySkin
+</summary>
+</member>
+<member name="M:PCL.MySkin.Load">
+ <summary>
+ 载入皮肤。
+ </summary>
+</member>
+<member name="M:PCL.MySkin.Clear">
+ <summary>
+ 清空皮肤。
+ </summary>
+</member>
+<member name="M:PCL.MySkin.RefreshCache(PCL.ModLoader.LoaderTask{System.ValueTuple{System.String,System.String},System.String})">
+ <summary>
+ 刷新皮肤缓存。
+ </summary>
+</member>
+<member name="M:PCL.MySkin.ReloadCache(System.String)">
+ <summary>
+ 在更换正版皮肤后，刷新正版皮肤。
+ </summary>
+ <param name="SkinAddress">新的正版皮肤完整地址。</param>
+</member>
+<member name="M:PCL.MySkin.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginNide">
+<summary>
+PageLoginNide
+</summary>
+</member>
+<member name="M:PCL.PageLoginNide.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginNide.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginNide.IsVaild(PCL.ModLaunch.McLoginServer)">
+ <summary>
+ 当前页面的登录信息是否有效。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginNide.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLoginLegacy">
+<summary>
+PageLoginLegacy
+</summary>
+</member>
+<member name="M:PCL.PageLoginLegacy.Reload(System.Boolean)">
+ <summary>
+ 刷新页面显示的所有信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginLegacy.GetLoginData">
+ <summary>
+ 获取当前页面的登录信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginLegacy.IsVaild(PCL.ModLaunch.McLoginLegacy)">
+ <summary>
+ 当前页面的登录信息是否有效。
+ </summary>
+</member>
+<member name="M:PCL.PageLoginLegacy.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSelectRight">
+<summary>
+PageSelectRight
+</summary>
+</member>
+<member name="F:PCL.PageSelectRight.ShowHidden">
+ <summary>
+ 是否显示隐藏的 Minecraft 版本。
+ </summary>
+</member>
+<member name="M:PCL.PageSelectRight.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSelectLeft">
+<summary>
+PageSelectLeft
+</summary>
+</member>
+<member name="M:PCL.PageSelectLeft.AddFolder(System.String,System.String,System.Boolean)">
+ <summary>
+ 将指定文件夹添加到 Minecraft 文件夹列表，并选中它。
+ </summary>
+</member>
+<member name="M:PCL.PageSelectLeft.RemoveFolderFromSetup(PCL.ModMinecraft.McFolder)">
+ <summary>
+ 从设置的文件夹列表中删除指定的文件夹。
+ 返回被删除的文件夹的显示名称。如果没有，返回 Nothing。
+ </summary>
+</member>
+<member name="M:PCL.PageSelectLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLaunchLeft">
+<summary>
+PageLaunchLeft
+</summary>
+</member>
+<member name="M:PCL.PageLaunchLeft.PageChangeToLaunching">
+ <summary>
+ 切换至启动中页面。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchLeft.PageChangeToLogin">
+ <summary>
+ 切换至登录页面。
+ </summary>
+</member>
+<member name="F:PCL.PageLaunchLeft.PageCurrent">
+ <summary>
+ 当前页面的种类。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchLeft.PageChange(PCL.PageLaunchLeft.PageType,System.Boolean)">
+ <summary>
+ 切换现有登录页面种类，返回新页面的实例。
+ </summary>
+ <param name="Type">新页面的种类。</param>
+ <param name="Anim">是否显示动画。</param>
+</member>
+<member name="M:PCL.PageLaunchLeft.RefreshPage(System.Boolean,System.Boolean)">
+ <summary>
+ 确认当前显示的子页面正确，并刷新该页面。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchLeft.LaunchingRefresh">
+ <summary>
+ 每 0.1s 执行一次，刷新启动的数据 UI 显示。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageLaunchRight">
+<summary>
+PageLaunchRight
+</summary>
+</member>
+<member name="F:PCL.PageLaunchRight._noticeInlineReady">
+ <summary>公告标题后的 NEW / 刷新按钮是否已经添加过（避免页面切换时重复添加）。</summary>
+</member>
+<member name="F:PCL.PageLaunchRight._refreshGlyph">
+ <summary>公告栏的刷新图标（用于旋转动画）。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.FetchAnnouncementAsync">
+ <summary>在后台线程拉取远程公告，成功后回到 UI 线程刷新公告栏；失败显示错误提示。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.ApplyAnnouncement(PCL.ModAnnouncement.AnnounceItem)">
+ <summary>把公告内容显示到公告栏。必须在 UI 线程调用。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.ShowAnnouncementError">
+ <summary>公告加载失败时的提示。必须在 UI 线程调用。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.ReloadAnnouncement">
+ <summary>点刷新按钮：进入加载中状态、旋转图标并真正重新拉取公告。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.StartRefreshSpin">
+ <summary>让刷新图标转起来，作为正在刷新的视觉反馈。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.StopRefreshSpin">
+ <summary>停止刷新图标的旋转。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.AddRefreshInline">
+ <summary>在「公告」标题行末尾追加一个刷新按钮（带悬停/按下反馈，点击后旋转）。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.CreateRefreshButtonTemplate">
+ <summary>刷新按钮的样式模板：悬停浅蓝底、按下更深的蓝底，带圆角。</summary>
+</member>
+<member name="M:PCL.PageLaunchRight.Refresh">
+ <summary>
+ 刷新主页。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.ForceRefresh">
+ <summary>
+ 立即强制刷新主页。
+ 必须在 UI 线程调用。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.ClearCache">
+ <summary>
+ 清空主页缓存信息。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.LoadContent(System.String)">
+ <summary>
+ 从文本内容中加载主页。
+ 必须在 UI 线程调用。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.OnLoadContentFailed(System.Exception)">
+ <summary>
+ 加载主页失败时调用。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.DispatcherUnhandledException(System.Object,System.Windows.Threading.DispatcherUnhandledExceptionEventArgs)">
+ <summary>
+ 捕获主页在 Measure 和 Arrange 阶段抛出的异常。
+ </summary>
+</member>
+<member name="M:PCL.PageLaunchRight.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageOtherAbout">
+<summary>
+PageOtherAbout
+</summary>
+</member>
+<member name="M:PCL.PageOtherAbout.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageOtherHelp">
+<summary>
+PageOtherHelp
+</summary>
+</member>
+<member name="M:PCL.PageOtherHelp.HelpListLoad(PCL.ModLoader.LoaderTask{System.Int32,System.Collections.Generic.List{PCL.ModMain.HelpEntry}})">
+ <summary>
+ 将帮助列表对象实例化为主页 UI。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherHelp.OnItemClick(PCL.ModMain.HelpEntry)">
+ <summary>
+ 帮助项目的点击事件。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherHelp.SearchRun">
+ <summary>
+ 搜索帮助。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherHelp.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageDownloadLeft">
+<summary>
+PageDownloadLeft
+</summary>
+</member>
+<member name="F:PCL.PageDownloadLeft.PageID">
+ <summary>
+ 当前页面的编号。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadLeft.PageCheck(System.Windows.FrameworkElement,PCL.ModBase.RouteEventArgs)">
+ <summary>
+ 勾选事件改变页面。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadLeft.PageChange(PCL.FormMain.PageSubType)">
+ <summary>
+ 切换现有页面。
+ </summary>
+</member>
+<member name="M:PCL.PageDownloadLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageOtherLeft">
+<summary>
+PageOtherLeft
+</summary>
+</member>
+<member name="F:PCL.PageOtherLeft.PageID">
+ <summary>
+ 当前页面的编号。从 0 开始计算。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherLeft.PageCheck(System.Windows.FrameworkElement,PCL.ModBase.RouteEventArgs)">
+ <summary>
+ 勾选事件改变页面。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherLeft.PageChange(PCL.FormMain.PageSubType)">
+ <summary>
+ 切换现有页面。
+ </summary>
+</member>
+<member name="M:PCL.PageOtherLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSetupLeft">
+<summary>
+PageSetupLeft
+</summary>
+</member>
+<member name="F:PCL.PageSetupLeft.PageID">
+ <summary>
+ 当前页面的编号。从左往右从 0 开始计算。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLeft.PageCheck(PCL.MyListItem,System.EventArgs)">
+ <summary>
+ 勾选事件改变页面。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLeft.PageGet(PCL.FormMain.PageSubType)">
+ <summary>
+ 获取当前导航指定的右页面。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLeft.PageChange(PCL.FormMain.PageSubType)">
+ <summary>
+ 切换现有页面。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="F:PCL.Settings.Setting.OnChanged">
+ <summary>
+ 当设置项的值实际被改变时触发，参数为新值。
+ </summary>
+</member>
+<member name="F:PCL.Settings.Setting.Type">
+ <summary>
+ 该设置的值的实际类型。
+ </summary>
+</member>
+<member name="F:PCL.Settings.Setting.ValueCache">
+ <summary>
+ 读取过的设置的缓存，若从未读取过则为 Nothing。
+ 若为版本独立设置，键为版本路径；否则，键为空字符串。
+ </summary>
+</member>
+<member name="M:PCL.Settings.Setting.Save(PCL.ModMinecraft.McInstance)">
+ <summary>
+ 立即将当前的 Value 写入对应的注册表或文件。
+ </summary>
+</member>
+<member name="M:PCL.Settings.Set(System.String,System.Object,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 改变某个设置项的值。
+ </summary>
+</member>
+<member name="M:PCL.Settings.SetSafe(System.String,System.Object,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 写入某个未经加密的设置项。
+ 若该设置项经过了加密，则会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.Settings.Get(System.String,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取某个设置项的值。
+ </summary>
+</member>
+<member name="M:PCL.Settings.GetSafe(System.String,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 获取某个未经加密的设置项的值。
+ 若该设置项经过了加密，则会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.Settings.Reset(System.String,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 初始化某个设置项的值。
+ </summary>
+</member>
+<member name="M:PCL.Settings.GetDefault(System.String)">
+ <summary>
+ 获取某个设置项的默认值。
+ </summary>
+</member>
+<member name="M:PCL.Settings.HasSaved(System.String,PCL.ModMinecraft.McInstance)">
+ <summary>
+ 对应的注册表或文件是否已经储存了某个设置项。
+ 若改成了和默认值一样的，在 2.12.3- 会储存更改，在 2.12.4+ 不会储存更改。
+ </summary>
+</member>
+<member name="M:PCL.Settings.DesEncrypt(System.String,System.String)">
+ <summary>
+ 使用 DES 对称加密算法加密字符串。
+ </summary>
+</member>
+<member name="M:PCL.Settings.DesDecrypt(System.String,System.String)">
+ <summary>
+ 使用 DES 对称加密算法解密字符串。
+ </summary>
+</member>
+<member name="T:PCL.PageSetupLaunch">
+<summary>
+PageSetupLaunch
+</summary>
+</member>
+<member name="M:PCL.PageSetupLaunch.RefreshRam(System.Boolean)">
+ <summary>
+ 刷新 UI 上的 RAM 显示。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLaunch.RefreshRamText">
+ <summary>
+ 刷新 UI 上的文本位置。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLaunch.GetRam(PCL.ModMinecraft.McInstance,System.Boolean)">
+ <summary>
+ 获取当前设置的 RAM 值。单位为 GB。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupLaunch.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSetupSystem">
+<summary>
+PageSetupSystem
+</summary>
+</member>
+<member name="M:PCL.PageSetupSystem.IsLauncherNewest">
+ <summary>
+ 启动器是否已经是最新版？
+ 若返回 Nothing，则代表无更新缓存文件或出错。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupSystem.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSetupLink">
+<summary>
+PageSetupLink
+</summary>
+</member>
+<member name="M:PCL.PageSetupLink.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSetupUI">
+<summary>
+PageSetupUI
+</summary>
+</member>
+<member name="M:PCL.PageSetupUI.BackgroundRefresh(System.Boolean,System.Boolean)">
+ <summary>
+ 刷新背景图片及设置页 UI。
+ </summary>
+ <param name="IsHint">是否显示刷新提示。</param>
+ <param name="Refresh">是否刷新图片显示。</param>
+</member>
+<member name="P:PCL.PageSetupUI.HiddenForceShow">
+ <summary>
+ 是否强制显示被禁用的功能。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupUI.HiddenRefresh">
+ <summary>
+ 更新功能隐藏带来的显示变化。
+ </summary>
+</member>
+<member name="M:PCL.PageSetupUI.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="M:PCL.SettingService.GetKey(System.Windows.DependencyObject)">
+ <summary>
+ 指定该控件所对应的设置项。
+ </summary>
+</member>
+<member name="M:PCL.SettingService.GetValue(System.Windows.DependencyObject)">
+ <summary>
+ 指定该控件所对应的设置值。
+ </summary>
+</member>
+<member name="M:PCL.SettingService.ResetSettings(System.Windows.DependencyObject)">
+ <summary>
+ 重置该控件以及它所有的子控件的设置值。
+ </summary>
+</member>
+<member name="M:PCL.SettingService.RefreshSettings(System.Windows.DependencyObject)">
+ <summary>
+ 更新该控件以及它所有的子控件当前显示的设置值。
+ </summary>
+</member>
+<member name="M:PCL.SettingService.SaveSetting(System.Object)">
+ <summary>
+ 当控件对应的设置改变时，将内容保存到设置中。
+ </summary>
+</member>
+<member name="M:PCL.ISettingControl.RefreshSetting(System.String)">
+ <summary>
+ 更新该控件当前所显示的设置值。
+ </summary>
+</member>
+<member name="M:PCL.ISettingControl.GetCurrentSetting">
+ <summary>
+ 获取该控件当前设定的设置值。
+ 若不应当关联该设置值，则返回 Nothing。
+ </summary>
+</member>
+<member name="T:PCL.PageSpeedLeft">
+<summary>
+PageSpeedLeft
+</summary>
+</member>
+<member name="M:PCL.PageSpeedLeft.TryReturnToHome">
+ <summary>
+ 若没有任务，尝试返回主页。
+ </summary>
+</member>
+<member name="M:PCL.PageSpeedLeft.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.PageSpeedRight">
+<summary>
+PageSpeedRight
+</summary>
+</member>
+<member name="M:PCL.PageSpeedRight.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.Application">
+<summary>
+Application
+</summary>
+</member>
+<member name="M:PCL.Application.WaitingMutex(System.Windows.StartupEventArgs)">
+ <summary>
+ 要求程序以单例运行。
+ 如果已在运行，则将其窗口拖出来并播放提示音，然后结束当前进程。
+ </summary>
+</member>
+<member name="M:PCL.Application.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="M:PCL.Application.Main">
+<summary>
+Application Entry Point.
+</summary>
+</member>
+<member name="T:PCL.MyListItem">
+<summary>
+MyListItem
+</summary>
+</member>
+<member name="P:PCL.MyListItem.IsScaleAnimationEnabled">
+ <summary>
+ 是否启用缩放动画。
+ </summary>
+</member>
+<member name="P:PCL.MyListItem.MinPaddingRight">
+ <summary>
+ 右边距的最小值。
+ 在存在右侧按钮时，右边距会被自动设置为 5 + 按钮数 * 25。
+ </summary>
+</member>
+<member name="P:PCL.MyListItem.LogoClickable">
+ <summary>
+ 该 Logo 是否可用点击触发事件。需要在 Logo 属性之前设置。
+ </summary>
+</member>
+<member name="M:PCL.MyListItem.SetChecked(System.Boolean,System.Boolean,System.Boolean)">
+ <summary>
+ 手动设置 Checked 属性。
+ </summary>
+ <param name="value">新的 Checked 属性。</param>
+ <param name="user">是否由用户引发。</param>
+ <param name="anime">是否执行动画。</param>
+</member>
+<member name="M:PCL.MyListItem.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyButton">
+<summary>
+MyButton
+</summary>
+</member>
+<member name="M:PCL.MyButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyCheckBox">
+<summary>
+MyCheckBox
+</summary>
+</member>
+<member name="E:PCL.MyCheckBox.Change">
+ <summary>
+ 复选框勾选状态改变。
+ </summary>
+ <param name="user">是否为用户手动改变的勾选状态。</param>
+</member>
+<member name="M:PCL.MyCheckBox.SetChecked(System.Boolean,System.Boolean)">
+ <summary>
+ 手动设置 Checked 属性。
+ </summary>
+ <param name="value">新的 Checked 属性。</param>
+ <param name="user">是否由用户引发。</param>
+</member>
+<member name="F:PCL.MyCheckBox._LabText">
+<summary>
+LabText Name Field
+</summary>
+</member>
+<member name="M:PCL.MyCheckBox.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyIconButton">
+<summary>
+MyIconButton
+</summary>
+</member>
+<member name="M:PCL.MyIconButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyMsgText">
+<summary>
+MyMsgText
+</summary>
+</member>
+<member name="F:PCL.MyMsgText._Btn1">
+<summary>
+Btn1 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgText._Btn2">
+<summary>
+Btn2 Name Field
+</summary>
+</member>
+<member name="F:PCL.MyMsgText._Btn3">
+<summary>
+Btn3 Name Field
+</summary>
+</member>
+<member name="M:PCL.MyMsgText.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyRadioBox">
+<summary>
+MyRadioBox
+</summary>
+</member>
+<member name="M:PCL.MyRadioBox.SetChecked(System.Boolean,System.Boolean)">
+ <summary>
+ 手动设置 Checked 属性。
+ </summary>
+ <param name="value">新的 Checked 属性。</param>
+ <param name="user">是否由用户引发。</param>
+</member>
+<member name="M:PCL.MyRadioBox.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MySlider">
+<summary>
+MySlider
+</summary>
+</member>
+<member name="M:PCL.MySlider.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.MyRadioButton">
+<summary>
+MyRadioButton
+</summary>
+</member>
+<member name="M:PCL.MyRadioButton.SetChecked(System.Boolean,System.Boolean,System.Boolean)">
+ <summary>
+ 手动设置 Checked 属性。
+ </summary>
+ <param name="value">新的 Checked 属性。</param>
+ <param name="raiseByMouse">是否由用户引发。</param>
+ <param name="anime">是否执行动画。</param>
+</member>
+<member name="M:PCL.MyRadioButton.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="T:PCL.FormMain">
+<summary>
+FormMain
+</summary>
+</member>
+<member name="M:PCL.FormMain.EndProgram(System.Boolean)">
+ <summary>
+ 正常关闭程序。程序将在执行此方法后约 0.3s 退出。
+ </summary>
+ <param name="SendWarning">是否在还有下载任务未完成时发出警告。</param>
+</member>
+<member name="F:PCL.FormMain.IsSizeSaveable">
+ <summary>
+ 是否可以向注册表储存尺寸改变信息。以此避免初始化时误储存。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.ShowWindowToTop">
+ <summary>
+ 把当前窗口拖到最前面。
+ </summary>
+</member>
+<member name="T:PCL.FormMain.PageType">
+ <summary>
+ 页面种类。
+ 该枚举在自定义事件中使用，是公开 API 的一部分。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.Launch">
+ <summary>
+ 启动。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.Download">
+ <summary>
+ 下载。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.Link">
+ <summary>
+ 联机。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.Setup">
+ <summary>
+ 设置。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.Other">
+ <summary>
+ 更多。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.InstanceSelect">
+ <summary>
+ 版本选择。这是一个副页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.TaskManager">
+ <summary>
+ 任务管理。这是一个副页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.InstanceSetup">
+ <summary>
+ 版本设置。这是一个副页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.ResourceDetail">
+ <summary>
+ 社区资源详情。这是一个副页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageType.HelpDetail">
+ <summary>
+ 帮助详情。这是一个副页面。
+ </summary>
+</member>
+<member name="T:PCL.FormMain.PageSubType">
+ <summary>
+ 次要页面种类。其数值必须与 StackPanel 中的下标一致。
+ 该枚举在自定义事件中使用，是公开 API 的一部分。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageNameGet(PCL.FormMain.PageStackData)">
+ <summary>
+ 获取次级页面的名称。若并非次级页面则返回空字符串，故可以以此判断是否为次级页面。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageNameRefresh(PCL.FormMain.PageStackData)">
+ <summary>
+ 刷新次级页面的名称。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageNameRefresh">
+ <summary>
+ 刷新次级页面的名称。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageCurrent">
+ <summary>
+ 当前的主页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageLast">
+ <summary>
+ 上一个主页面。
+ </summary>
+</member>
+<member name="P:PCL.FormMain.PageCurrentSub">
+ <summary>
+ 当前的子页面。
+ </summary>
+</member>
+<member name="F:PCL.FormMain.PageStack">
+ <summary>
+ 上层页面的编号堆栈，用于返回。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageChange(PCL.FormMain.PageStackData,PCL.FormMain.PageSubType)">
+ <summary>
+ 切换页面，并引起对应选择 UI 的改变。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.BtnTitleSelect_Click(PCL.MyRadioButton,System.Boolean)">
+ <summary>
+ 通过点击导航栏改变页面。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageBack">
+ <summary>
+ 通过点击返回按钮或手动触发返回来改变页面。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageChangeActual(PCL.FormMain.PageStackData,PCL.FormMain.PageSubType)">
+ <summary>
+ 切换现有页面的实际方法。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.PageChangeExit">
+ <summary>
+ 退出子界面。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.BackToTop">
+ <summary>
+ 返回顶部。
+ </summary>
+</member>
+<member name="M:PCL.FormMain.InitializeComponent">
+<summary>
+InitializeComponent
+</summary>
+</member>
+<member name="F:PCL.MyBitmap.Pic">
+ <summary>
+ 存储的图片
+ </summary>
+</member>
+<member name="M:PCL.MyBitmap.Clip(System.Int32,System.Int32,System.Int32,System.Int32)">
+ <summary>
+ 获取裁切的图片，这个方法不会导致原对象改变且会返回一个新的对象。
+ </summary>
+</member>
+<member name="M:PCL.MyBitmap.RotateFlip(System.Drawing.RotateFlipType)">
+ <summary>
+ 获取旋转或翻转后的图片，这个方法不会导致原对象改变且会返回一个新的对象。
+ </summary>
+</member>
+<member name="M:PCL.MyBitmap.Save(System.String)">
+ <summary>
+ 将图像保存到文件。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Handle">
+ <summary>
+ 主窗口句柄。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.PathExe">
+ <summary>
+ 包含程序名的完整路径。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.PathImage">
+ <summary>
+ 程序内嵌图片文件夹路径，以 / 结尾。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.PathTemp">
+ <summary>
+ 程序的缓存文件夹路径，以 \ 结尾。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Lang">
+ <summary>
+ 当前程序的语言。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ApplicationStartTick">
+ <summary>
+ 程序的打开计时。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ApplicationOpenTime">
+ <summary>
+ 程序打开时的时间。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Identify">
+ <summary>
+ 识别码。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.IsProgramEnding">
+ <summary>
+ 程序是否正在结束。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.IsGBKEncoding">
+ <summary>
+ 是否使用 GBK 编码。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.OsDrive">
+ <summary>
+ 系统盘盘符，以 \ 结尾。例如 “C:\”。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonLikeLine">
+ <summary>
+ 图标按钮，心（空心），1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonLikeFill">
+ <summary>
+ 图标按钮，心（实心），1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonDelete">
+ <summary>
+ 图标按钮，垃圾桶，1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonStop">
+ <summary>
+ 图标按钮，禁止，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonCheck">
+ <summary>
+ 图标按钮，勾选，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonEdit">
+ <summary>
+ 图标按钮，笔，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonSetup">
+ <summary>
+ 图标按钮，齿轮，1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonReset">
+ <summary>
+ 图标按钮，重置，0.9x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonRefresh">
+ <summary>
+ 图标按钮，刷新，0.85x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonSave">
+ <summary>
+ 图标按钮，软盘，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonInfo">
+ <summary>
+ 图标按钮，信息，1.05x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonList">
+ <summary>
+ 图标按钮，列表，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonOpen">
+ <summary>
+ 图标按钮，文件夹，1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonArrowUp">
+ <summary>
+ 图标按钮，上箭头，0.95x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonArrowDown">
+ <summary>
+ 图标按钮，下箭头，0.95x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonCard">
+ <summary>
+ 图标按钮，名片，1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonCross">
+ <summary>
+ 图标按钮，×，0.85x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonMojang">
+ <summary>
+ 图标按钮，Mojang，1.1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonUser">
+ <summary>
+ 图标按钮，用户，0.95x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonShield">
+ <summary>
+ 图标按钮，盾牌，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonOffline">
+ <summary>
+ 图标按钮，离线，0.85x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconButtonServer">
+ <summary>
+ 图标，服务端，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconMusic">
+ <summary>
+ 图标，音符，1x
+ </summary>
+</member>
+<member name="F:PCL.ModBase.Logo.IconPlay">
+ <summary>
+ 图标，播放，0.8x
+ </summary>
+</member>
+<member name="T:PCL.ModBase.MyColor">
+ <summary>
+ 支持小数与常见类型隐式转换的颜色。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.MyColor.Lerp(PCL.ModBase.MyColor,PCL.ModBase.MyColor,System.Double)">
+ <summary>
+ 获取两颜色间的百分比，基于 RGB 计算。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.MyColor.ClampToByte(System.Double)">
+ <summary>
+ 将一个数字限制为 0~255 的 Byte 值。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.MyRect">
+ <summary>
+ 支持负数与浮点数的矩形。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.LoadState">
+ <summary>
+ 模块加载状态枚举。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.ProcessReturnValues">
+ <summary>
+ 执行返回值。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.Success">
+ <summary>
+ 执行成功。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.Fail">
+ <summary>
+ 执行失败。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.Exception">
+ <summary>
+ 执行时出现未经处理的异常。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.Timeout">
+ <summary>
+ 执行超时。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.Cancel">
+ <summary>
+ 取消执行。可能是由于不满足执行的前置条件。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.ProcessReturnValues.TaskDone">
+ <summary>
+ 任务成功完成。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.IniClearCache(System.String)">
+ <summary>
+ 清除某 ini 文件的运行时缓存。
+ </summary>
+ <param name="FileName">文件完整路径或简写文件名。简写将会使用“ApplicationName\文件名.ini”作为路径。</param>
+</member>
+<member name="M:PCL.ModBase.IniGetContent(System.String)">
+ <summary>
+ 获取 ini 文件缓存。如果没有，则新读取 ini 文件内容。
+ 在文件不存在或读取失败时返回 Nothing。
+ </summary>
+ <param name="FileName">文件完整路径或简写文件名。简写将会使用“ApplicationName\文件名.ini”作为路径。</param>
+</member>
+<member name="M:PCL.ModBase.ReadIni(System.String,System.String,System.String)">
+ <summary>
+ 读取 ini 文件。这可能会使用到缓存。
+ </summary>
+ <param name="FileName">文件完整路径或简写文件名。简写将会使用“ApplicationName\文件名.ini”作为路径。</param>
+ <param name="Key">键。</param>
+ <param name="DefaultValue">没有找到键时返回的默认值。</param>
+</member>
+<member name="M:PCL.ModBase.HasIniKey(System.String,System.String)">
+ <summary>
+ 判断 ini 文件中是否包含某个键。这可能会使用到缓存。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.DeleteIniKey(System.String,System.String)">
+ <summary>
+ 从 ini 文件中移除某个键。这会更新缓存。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.WriteIni(System.String,System.String,System.String)">
+ <summary>
+ 写入 ini 文件，这会更新缓存。
+ 若 Value 为 Nothing，则删除该键。
+ </summary>
+ <param name="FileName">文件完整路径或简写文件名。简写将会使用“ApplicationName\文件名.ini”作为路径。</param>
+ <param name="Key">键。</param>
+ <param name="Value">值。</param>
+</member>
+<member name="M:PCL.ModBase.CheckPermission(System.String)">
+ <summary>
+ 检查是否拥有某一文件夹的 I/O 权限。如果文件夹不存在，会返回 False。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.CheckPermissionWithException(System.String)">
+ <summary>
+ 检查是否拥有某一文件夹的 I/O 权限。如果出错，则抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.Val(System.Object)">
+ <summary>
+ 不会报错的 Val。
+ 如果输入有误，返回 0。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.SearchSimilarity(System.String,System.String)">
+ <summary>
+ 获取搜索文本的相似度。
+ </summary>
+ <param name="Source">被搜索的长内容。</param>
+ <param name="Query">用户输入的搜索文本。</param>
+</member>
+<member name="M:PCL.ModBase.SearchSimilarityWeighted(System.Collections.Generic.List{PCL.ModBase.SearchSource},System.String)">
+ <summary>
+ 获取多段文本加权后的相似度。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.SearchEntry`1">
+ <summary>
+ 用于搜索的项目。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.SearchEntry`1.Item">
+ <summary>
+ 该项目对应的源数据。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.SearchEntry`1.SearchSource">
+ <summary>
+ 该项目用于搜索的文本源。
+ 在搜索时，会对每个文本源单独加权，但单个文本源内的多个别名只取最高的一个的相似度。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.SearchEntry`1.Similarity">
+ <summary>
+ 相似度。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.SearchEntry`1.AbsoluteRight">
+ <summary>
+ 是否完全匹配。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.SearchSource">
+ <summary>
+ 单个用于搜索的文本源。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.Search``1(System.Collections.Generic.List{PCL.ModBase.SearchEntry{``0}},System.String,System.Int32,System.Double)">
+ <summary>
+ 进行多段文本加权搜索，获取相似度较高的数项结果。
+ 在搜索时，会对每个文本源单独加权，但单个文本源内的多个别名只取最高的一个的相似度。
+ 这会修改 Entries 中每项的 Similarity 与 AbsoluteRight 字段。
+ </summary>
+ <param name="MaxBlurCount">返回的最大模糊结果数。</param>
+ <param name="MinBlurSimilarity">返回结果要求的最低相似度。</param>
+</member>
+<member name="M:PCL.ModBase.GetResultWithTimeout``1(System.Threading.Tasks.Task{``0},System.Threading.CancellationTokenSource,System.Int32)">
+ <summary>
+ 为 Task 设置超时，在超时时抛出 TimeoutException。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetResultWithTimeout(System.Threading.Tasks.Task,System.Threading.CancellationTokenSource,System.Int32)">
+ <summary>
+ 为 Task 设置超时，在超时时抛出 TimeoutException。
+ </summary>
+</member>
+<member name="F:PCL.ModBase.PathPure">
+ <summary>
+ 可用于临时存放文件的，不含任何特殊字符的文件夹路径，以“\”结尾。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.RestartException">
+ <summary>
+ 指示接取到这个异常的函数进行重试。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunAsAdmin(System.String)">
+ <summary>
+ 以管理员权限运行当前程序，并等待程序运行结束。
+ 返回程序的返回代码，如果运行失败将抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetUuid">
+ <summary>
+ 获取一个全程序内不会重复的数字（伪 Uuid）。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetTimeMs">
+ <summary>
+ 获取一个单调递增时间值（毫秒）。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetUnixTimestampUtc">
+ <summary>
+ 获取十进制 Unix 时间戳。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.ToUnixTimestampUtc(System.DateTime)">
+ <summary>
+ 获取十进制 Unix 时间戳。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetDate(System.Int32)">
+ <summary>
+ 时间戳转化为日期。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetLocalTime(System.DateTime)">
+ <summary>
+ 将 UTC 时间转化为当前时区的时间。
+ </summary>
+</member>
+<member name="T:PCL.ModBase.RouteEventArgs">
+ <summary>
+ 用于储存 RaiseByMouse 的 EventArgs。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.StartProcess(System.String,System.String)">
+ <summary>
+ 启动进程并返回进程实例，若失败则抛出异常。
+ 会自动进行长路径处理。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.StartProcess(System.Diagnostics.ProcessStartInfo)">
+ <summary>
+ 启动进程并返回进程实例，若失败则抛出异常。
+ 会自动进行长路径处理。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInNewThread(System.Action,System.String,System.Threading.ThreadPriority)">
+ <summary>
+ 在新的工作线程中执行代码。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInUiWait``1(System.Func{``0})">
+ <summary>
+ 确保在 UI 线程中执行代码。
+ 如果当前并非 UI 线程，则会阻断当前线程，直至 UI 线程执行完毕。
+ 为防止线程互锁，请仅在开始加载动画、从 UI 获取输入时使用！
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInUiWait(System.Action)">
+ <summary>
+ 确保在 UI 线程中执行代码。
+ 如果当前并非 UI 线程，则会阻断当前线程，直至 UI 线程执行完毕。
+ 为防止线程互锁，请仅在开始加载动画、从 UI 获取输入时使用！
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInUi(System.Action,System.Boolean)">
+ <summary>
+ 确保在 UI 线程中执行代码，代码按触发顺序执行。
+ 如果当前并非 UI 线程，也不阻断当前线程的执行。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInThread(System.Action)">
+ <summary>
+ 确保在工作线程中执行代码。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.SortByComparison``1(System.Collections.Generic.IList{``0},System.Func{``0,``0,System.Boolean})">
+ <summary>
+ 按照既定的函数进行选择排序。
+ 返回第一个对象是否应该排在前面（a > b）。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetProgramArgument(System.String,System.Object)">
+ <summary>
+ 获取程序启动参数。
+ </summary>
+ <param name="Name">参数名。</param>
+ <param name="DefaultValue">默认值。</param>
+</member>
+<member name="M:PCL.ModBase.OpenWebsite(System.String)">
+ <summary>
+ 打开网页。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.OpenExplorer(System.String)">
+ <summary>
+ 打开 explorer。
+ 若不以 \ 结尾，则将视作文件路径，打开并选中此文件。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.ClipboardSet(System.String,System.Boolean)">
+ <summary>
+ 设置剪贴板。将在另一线程运行，且不会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.ClipboardGetText">
+ <summary>
+ 获取剪贴板文本。将在 UI 线程运行，且不会抛出异常。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.ExtractResources(System.String,System.String)">
+ <summary>
+ 将程序中的资源释放到文件。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetPixelSize(System.Double)">
+ <summary>
+ 将经过 DPI 缩放的 WPF 尺寸转化为实际的像素尺寸。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetWPFSize(System.Double)">
+ <summary>
+ 将实际的像素尺寸转化为经过 DPI 缩放的 WPF 尺寸。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetObjectFromXML(System.Xml.Linq.XElement)">
+ <summary>
+ 将 XML 转换为对应 UI 对象。
+ 注意：性能较差，不应大量使用。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.GetObjectFromXML(System.String)">
+ <summary>
+ 将 XML 转换为对应 UI 对象。
+ 注意：性能较差，不应大量使用。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RunInUi">
+ <summary>
+ 当前线程是否为主线程。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.IsVisibleInForm(System.Windows.FrameworkElement)">
+ <summary>
+ 检查某个控件是否位于主窗口可视区域内，且控件本身可见。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.IsTextTrimmed(System.Windows.Controls.TextBlock)">
+ <summary>
+ 控件是否受到 TextTrimming 属性影响，导致内容被截取。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.ToVisibility(System.Boolean)">
+ <summary>
+ 将布尔值转换为 Visibility。True 转换为 Visible，False 转换为 Collapsed。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RandomOne``1(System.Collections.Generic.ICollection{``0})">
+ <summary>
+ 随机选择其一。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.RandomInteger(System.Int32,System.Int32)">
+ <summary>
+ 取随机整数（包含）。
+ </summary>
+</member>
+<member name="M:PCL.ModBase.Shuffle``1(System.Collections.Generic.IEnumerable{``0})">
+ <summary>
+ 将数组随机打乱。
+ </summary>
+</member>
+<member name="T:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper">
+<summary>
+GeneratedInternalTypeHelper
+</summary>
+</member>
+<member name="M:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateInstance(System.Type,System.Globalization.CultureInfo)">
+<summary>
+CreateInstance
+</summary>
+</member>
+<member name="M:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper.GetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Globalization.CultureInfo)">
+<summary>
+GetPropertyValue
+</summary>
+</member>
+<member name="M:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper.SetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Object,System.Globalization.CultureInfo)">
+<summary>
+SetPropertyValue
+</summary>
+</member>
+<member name="M:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateDelegate(System.Type,System.Object,System.String)">
+<summary>
+CreateDelegate
+</summary>
+</member>
+<member name="M:PCL.XamlGeneratedNamespace.GeneratedInternalTypeHelper.AddEventHandler(System.Reflection.EventInfo,System.Object,System.Delegate)">
+<summary>
+AddEventHandler
+</summary>
+</member>
+</members>
+</doc>

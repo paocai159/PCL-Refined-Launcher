@@ -327,6 +327,16 @@ Public Class PageLinkMain
             BtnFinishIp.Visibility = Visibility.Visible
             LabFinishIp.Visibility = Visibility.Visible
         End If
+        'Windows 通知
+        Try
+            If IsServerSide Then
+                ModNotify.Notify("联机房间已创建", "邀请码：" & GetInviteCode() & "，发给朋友就能加入")
+            Else
+                ModNotify.Notify("已加入联机房间", "在多人游戏页面的最下方就能找到联机房间")
+            End If
+        Catch ex As Exception
+            Logger.Warn(ex, "发送联机通知失败")
+        End Try
         Update() '立即刷新
     End Sub
 
@@ -489,11 +499,20 @@ Public Class PageLinkMain
         '解压文件
         UpdateLoadingPage("正在解压联机模块……", "解压联机模块")
         If FileUtils.Exists(PathEasyTier & "EasyTier.zip") Then
-            '解压
+            '解压（必须先把压缩包解压到临时文件夹，再从解压结果里找出 EasyTier 所在的根目录）
             Dim ExtractPath As String = RequestTaskTempFolder()
-            'FileUtils.ExtractToDirectory(PathEasyTier & "EasyTier.zip", ExtractPath,
-            '    progressHandler:=Sub(Percentage) Task.Progress = Percentage * 0.05)
-            DirectoryUtils.Copy(DirectoryUtils.EnumerateDirectories(ExtractPath, True).First, PathEasyTier)
+            Try
+                FileUtils.ExtractToDirectory(PathEasyTier & "EasyTier.zip", ExtractPath)
+            Catch ex As Exception
+                '压缩包损坏时删掉，下次启动会重新下载
+                FileUtils.Delete(PathEasyTier & "EasyTier.zip")
+                Settings.Set("LinkEasyTierVersion", -1)
+                Throw New Exception($"$联机模块压缩包解压失败，请重试（若反复失败，请手动删除 {PathEasyTier}EasyTier.zip 后再试）", ex)
+            End Try
+            '压缩包内可能带一层根文件夹（如 easytier-windows-x86_64），也可能是散落文件，这里按 easytier-core.exe 定位实际目录
+            Dim CoreFile As String = DirectoryUtils.EnumerateFiles(ExtractPath, True, "easytier-core.exe").FirstOrDefault()
+            Dim ExtractedFolder As String = If(CoreFile Is Nothing, ExtractPath, IO.Path.GetDirectoryName(CoreFile))
+            DirectoryUtils.Copy(ExtractedFolder, PathEasyTier)
             '重命名
             FileUtils.Move(PathEasyTier & "easytier-core.exe", PathEasyTier & "联机模块.exe")
             FileUtils.Move(PathEasyTier & "easytier-cli.exe", PathEasyTier & "联机模块 CLI.exe")
@@ -678,7 +697,7 @@ ForcedPass:
             End If
         Catch ex As Exception
             ex.ThrowIfCanceled()
-            Logger.Error(ex, "获取节点列表失败，联机质量可能受到影响", LogBehavior.Toast)
+            Logger.Warn(ex, "获取节点列表失败，将使用内置节点与回退发现节点（不影响联机）")
             FinalPeers.AddRange(ServerConfig("Link")("Peers").Select(Function(p) p.ToString))
             If FinalDiscoverID <= 0 Then
                 FinalPeers.Add(FallbackDiscoverAddress)
@@ -915,10 +934,41 @@ ForcedPass:
     ''' 若在加载完成后连续获取失败 3 次，则会强制断开连接。
     ''' </summary>
     Private RefreshPeerLoader As New LoaderTask(Of Integer, List(Of Peer))("EasyTier CLI", AddressOf RefreshPeer)
+    ''' <summary>
+    ''' 启动进程并读取其标准输出（用于调用 EasyTier CLI），超时会强制结束进程。
+    ''' </summary>
+    Private Function StartProcessAndGetOutput(FileName As String, Arguments As String, TimeoutMilliseconds As Integer) As String
+        Dim StartInfo As New ProcessStartInfo With {
+            .FileName = FileName,
+            .Arguments = Arguments,
+            .UseShellExecute = False,
+            .CreateNoWindow = True,
+            .RedirectStandardOutput = True,
+            .RedirectStandardError = True,
+            .StandardOutputEncoding = Text.Encoding.UTF8,
+            .StandardErrorEncoding = Text.Encoding.UTF8
+        }
+        Using CliProcess = StartProcess(StartInfo)
+            Dim OutputTask = CliProcess.StandardOutput.ReadToEndAsync()
+            CliProcess.StandardError.ReadToEndAsync()
+            If Not CliProcess.WaitForExit(TimeoutMilliseconds) Then
+                Try
+                    CliProcess.Kill()
+                Catch
+                    '忽略
+                End Try
+                Throw New Exception("CLI 调用超时（" & TimeoutMilliseconds & "ms）")
+            End If
+            Return OutputTask.Result
+        End Using
+    End Function
+
     Private Sub RefreshPeer()
         Try
-            Dim CliResult = "" 'StartProcessAndGetOutput(PathEasyTier & "联机模块 CLI.exe", $"-o json -p 127.0.0.1:{RPCPort} peer", 2000, Encoding:=Encoding.UTF8, PrintLog:=False)
+            'EasyTier 2.6 的 CLI 需要 peer list 子命令，且 -p 指向联机模块自己的 RPC 端口
+            Dim CliResult As String = StartProcessAndGetOutput(PathEasyTier & "联机模块 CLI.exe", $"-o json -p 127.0.0.1:{RPCPort} peer list", 3000)
             '解析
+            If String.IsNullOrWhiteSpace(CliResult) Then Return '联机模块还没启动好，等下一轮再取
             If Not CliResult.Contains("lat_ms") Then Throw New Exception("CLI 调用失败：" & vbCrLf & CliResult)
             If GetUuid() Mod If(ModeDebug, 23, 103) = 0 Then Logger.Info($"CLI 输出抽样：{vbCrLf}{CliResult}")
             Dim NewPeers As New List(Of Peer)
