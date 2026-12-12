@@ -69,6 +69,11 @@ Public Class PageInstanceSetup
             '游戏内存
             OnVersionRamTypeChanged(Settings.Get(Of Integer)("VersionRamType", Instance:=PageInstanceLeft.Instance))
 
+            '截图与存档管理
+            RefreshScreenshotList()
+            RefreshSaveList()
+            HintSaveShared.Visibility = If(PageInstanceLeft.Instance IsNot Nothing AndAlso PageInstanceLeft.Instance.PathIndie <> McFolderSelected, Visibility.Visible, Visibility.Collapsed)
+
         Catch ex As Exception
             Logger.Error(ex, "重载版本独立设置时出错")
         End Try
@@ -566,5 +571,334 @@ PreFin:
         sender.Text = NewText
         sender.CaretIndex = Math.Max(0, CaretIndex - 1)
     End Sub
+
+#Region "截图与存档管理"
+
+    Private Const MaxScreenshotPreview As Integer = 40
+    Private Const MaxSaveItems As Integer = 60
+    Private Shared ReadOnly ScreenshotExtensions As String() = {".png", ".jpg", ".jpeg", ".bmp", ".gif"}
+    Private _screenshotToken As String = ""
+    Private _saveToken As String = ""
+
+#Region "截图"
+
+    Private Function GetScreenshotsFolder() As String
+        Return PageInstanceLeft.Instance.PathIndie & "screenshots\"
+    End Function
+
+    ''' <summary>
+    ''' 后台统计并刷新截图列表。
+    ''' </summary>
+    Private Sub RefreshScreenshotList()
+        Try
+            If PageInstanceLeft.Instance Is Nothing Then Return
+            Dim Token As String = Guid.NewGuid().ToString()
+            _screenshotToken = Token
+            LabScreenshotInfo.Text = "正在读取截图…"
+            LabScreenshotEmpty.Visibility = Visibility.Collapsed
+            PanScreenshotList.Children.Clear()
+            Dim Folder As String = GetScreenshotsFolder()
+            RunInNewThread(
+            Sub()
+                Try
+                    Dim Files As New List(Of IO.FileInfo)
+                    Dim TotalSize As Long = 0
+                    Dim FolderInfo = DirectoryUtils.GetInfo(Folder)
+                    If FolderInfo IsNot Nothing AndAlso FolderInfo.Exists Then
+                        For Each File As IO.FileInfo In FolderInfo.EnumerateFiles()
+                            If ScreenshotExtensions.Contains(File.Extension.ToLowerInvariant()) Then
+                                Files.Add(File)
+                                TotalSize += File.Length
+                            End If
+                        Next
+                        Files.Sort(Function(a, b) b.LastWriteTime.CompareTo(a.LastWriteTime))
+                    End If
+                    RunInUi(
+                    Sub()
+                        Try
+                            If _screenshotToken <> Token Then Return
+                            PanScreenshotList.Children.Clear()
+                            LabScreenshotInfo.Text = $"共 {Files.Count} 张，占用 {ModUpdate.FormatSize(TotalSize)}" &
+                                If(Files.Count > MaxScreenshotPreview, $"（仅显示最新 {MaxScreenshotPreview} 张，更多请打开文件夹）", "")
+                            LabScreenshotEmpty.Visibility = If(Files.Count = 0, Visibility.Visible, Visibility.Collapsed)
+                            For Each File In Files.Take(MaxScreenshotPreview)
+                                PanScreenshotList.Children.Add(CreateScreenshotTile(File))
+                            Next
+                        Catch ex As Exception
+                            Logger.Error(ex, "显示截图列表失败")
+                        End Try
+                    End Sub)
+                Catch ex As Exception
+                    Logger.Error(ex, "读取截图列表失败")
+                    RunInUi(
+                    Sub()
+                        If _screenshotToken <> Token Then Return
+                        LabScreenshotInfo.Text = "读取截图失败：" & ex.Message
+                    End Sub)
+                End Try
+            End Sub, "Refresh Screenshots")
+        Catch ex As Exception
+            Logger.Error(ex, "刷新截图列表失败")
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' 生成一个截图缩略图块。
+    ''' </summary>
+    Private Function CreateScreenshotTile(File As IO.FileInfo) As FrameworkElement
+        Dim Tile As New Shapes.Rectangle With {
+            .Width = 96, .Height = 54, .RadiusX = 4, .RadiusY = 4,
+            .Margin = New Thickness(0, 0, 10, 10),
+            .Cursor = Cursors.Hand,
+            .Tag = File.FullName,
+            .ToolTip = File.Name & vbCrLf & File.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss") & " · " & ModUpdate.FormatSize(File.Length)
+        }
+        Dim Thumb As ImageSource = DecodeThumbnail(File.FullName)
+        If Thumb Is Nothing Then
+            Tile.Fill = New SolidColorBrush(Color.FromArgb(30, 128, 128, 128))
+        Else
+            Tile.Fill = New ImageBrush(Thumb) With {.Stretch = Stretch.UniformToFill}
+        End If
+        AddHandler Tile.MouseLeftButtonUp, Sub(sender, e) OpenScreenshot(CStr(CType(sender, FrameworkElement).Tag))
+        Tile.ContextMenu = BuildItemMenu(File.FullName, False)
+        Return Tile
+    End Function
+
+    ''' <summary>
+    ''' 以较低分辨率解码图片，避免加载大量大图占用内存。
+    ''' 注意：PathIndie 可能带 \\?\ 长路径前缀，不能直接当 Uri 用，这里走内存流解码。
+    ''' </summary>
+    Private Function DecodeThumbnail(Path As String) As ImageSource
+        Try
+            Dim Bytes As Byte() = IO.File.ReadAllBytes(Path)
+            Using Stream As New IO.MemoryStream(Bytes)
+                Dim Bmp As New BitmapImage()
+                Bmp.BeginInit()
+                Bmp.CacheOption = BitmapCacheOption.OnLoad
+                Bmp.DecodePixelWidth = 192
+                Bmp.StreamSource = Stream
+                Bmp.EndInit()
+                Bmp.Freeze()
+                Return Bmp
+            End Using
+        Catch ex As Exception
+            Logger.Warn(ex, $"读取截图缩略图失败（{Path}）")
+            Return Nothing
+        End Try
+    End Function
+
+    Private Sub BtnScreenshotRefresh_Click(sender As Object, e As MouseButtonEventArgs) Handles BtnScreenshotRefresh.Click
+        RefreshScreenshotList()
+    End Sub
+
+    Private Sub BtnScreenshotFolder_Click(sender As Object, e As MouseButtonEventArgs) Handles BtnScreenshotFolder.Click
+        Try
+            Dim Folder As String = GetScreenshotsFolder()
+            DirectoryUtils.Create(Folder)
+            OpenExplorer(Folder)
+        Catch ex As Exception
+            Logger.Error(ex, "打开截图文件夹失败", LogBehavior.Alert)
+        End Try
+    End Sub
+
+    Private Sub OpenScreenshot(Path As String)
+        Try
+            If Not IO.File.Exists(Path) Then
+                Hint("截图已不存在，可能已被移动或删除。", HintType.Red)
+                RefreshScreenshotList()
+                Return
+            End If
+            StartProcess(Path)
+        Catch ex As Exception
+            Logger.Error(ex, $"打开截图失败（{Path}）", LogBehavior.Alert)
+            Try
+                OpenExplorer(Path)
+            Catch
+            End Try
+        End Try
+    End Sub
+
+#End Region
+
+#Region "存档"
+
+    Private Function GetSavesFolder() As String
+        Return PageInstanceLeft.Instance.PathIndie & "saves\"
+    End Function
+
+    ''' <summary>
+    ''' 后台统计并刷新存档列表。
+    ''' </summary>
+    Private Sub RefreshSaveList()
+        Try
+            If PageInstanceLeft.Instance Is Nothing Then Return
+            Dim Token As String = Guid.NewGuid().ToString()
+            _saveToken = Token
+            LabSaveInfo.Text = "正在读取存档…"
+            LabSaveEmpty.Visibility = Visibility.Collapsed
+            PanSaveList.Children.Clear()
+            Dim Folder As String = GetSavesFolder()
+            RunInNewThread(
+            Sub()
+                Try
+                    Dim Entries As New List(Of Tuple(Of IO.DirectoryInfo, Long))
+                    Dim FolderInfo = DirectoryUtils.GetInfo(Folder)
+                    If FolderInfo IsNot Nothing AndAlso FolderInfo.Exists Then
+                        For Each Dir As IO.DirectoryInfo In FolderInfo.EnumerateDirectories()
+                            Entries.Add(Tuple.Create(Dir, GetFolderSize(Dir.FullName)))
+                        Next
+                        Entries.Sort(Function(a, b) b.Item1.LastWriteTime.CompareTo(a.Item1.LastWriteTime))
+                    End If
+                    RunInUi(
+                    Sub()
+                        Try
+                            If _saveToken <> Token Then Return
+                            PanSaveList.Children.Clear()
+                            LabSaveInfo.Text = $"共 {Entries.Count} 个存档" &
+                                If(Entries.Count > MaxSaveItems, $"（仅显示最新 {MaxSaveItems} 个，更多请打开文件夹）", "")
+                            LabSaveEmpty.Visibility = If(Entries.Count = 0, Visibility.Visible, Visibility.Collapsed)
+                            For Each Entry In Entries.Take(MaxSaveItems)
+                                PanSaveList.Children.Add(CreateSaveItem(Entry.Item1, Entry.Item2))
+                            Next
+                        Catch ex As Exception
+                            Logger.Error(ex, "显示存档列表失败")
+                        End Try
+                    End Sub)
+                Catch ex As Exception
+                    Logger.Error(ex, "读取存档列表失败")
+                    RunInUi(
+                    Sub()
+                        If _saveToken <> Token Then Return
+                        LabSaveInfo.Text = "读取存档失败：" & ex.Message
+                    End Sub)
+                End Try
+            End Sub, "Refresh Saves")
+        Catch ex As Exception
+            Logger.Error(ex, "刷新存档列表失败")
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' 递归统计文件夹大小，单个子目录失败时忽略。
+    ''' </summary>
+    Private Function GetFolderSize(Folder As String) As Long
+        Try
+            Dim Total As Long = 0
+            For Each File As IO.FileInfo In New IO.DirectoryInfo(Folder).EnumerateFiles("*", IO.SearchOption.AllDirectories)
+                Total += File.Length
+            Next
+            Return Total
+        Catch ex As Exception
+            Logger.Warn(ex, $"统计存档大小失败（{Folder}）")
+            Return 0
+        End Try
+    End Function
+
+    Private Function CreateSaveItem(Dir As IO.DirectoryInfo, Size As Long) As MyListItem
+        Dim IconPath As String = Dir.FullName & "\icon.png"
+        Dim Item As New MyListItem With {
+            .IsScaleAnimationEnabled = False,
+            .Type = MyListItem.CheckType.Clickable,
+            .Height = 46,
+            .Title = Dir.Name,
+            .Info = $"上次修改：{StringUtils.FormatTimeSpan(Dir.LastWriteTime - Date.Now, False)} · 大小：{ModUpdate.FormatSize(Size)}",
+            .Logo = If(IO.File.Exists(IconPath), IconPath, ""),
+            .ContextMenu = BuildItemMenu(Dir.FullName, True),
+            .Tag = Dir.FullName
+        }
+        AddHandler Item.Click, Sub(sender, e) OpenSaveFolder(CStr(Item.Tag))
+        Return Item
+    End Function
+
+    Private Sub BtnSaveRefresh_Click(sender As Object, e As MouseButtonEventArgs) Handles BtnSaveRefresh.Click
+        RefreshSaveList()
+    End Sub
+
+    Private Sub BtnSaveFolder_Click(sender As Object, e As MouseButtonEventArgs) Handles BtnSaveFolder.Click
+        Try
+            Dim Folder As String = GetSavesFolder()
+            DirectoryUtils.Create(Folder)
+            OpenExplorer(Folder)
+        Catch ex As Exception
+            Logger.Error(ex, "打开存档文件夹失败", LogBehavior.Alert)
+        End Try
+    End Sub
+
+    Private Sub OpenSaveFolder(Folder As String)
+        Try
+            DirectoryUtils.Create(Folder)
+            OpenExplorer(Folder.TrimEnd("\"c) & "\")
+        Catch ex As Exception
+            Logger.Error(ex, $"打开存档文件夹失败（{Folder}）", LogBehavior.Alert)
+        End Try
+    End Sub
+
+#End Region
+
+#Region "通用"
+
+    ''' <summary>
+    ''' 构建截图 / 存档的右键菜单。
+    ''' </summary>
+    Private Function BuildItemMenu(Path As String, IsFolder As Boolean) As ContextMenu
+        Dim Menu As New ContextMenu()
+        Dim OpenItem As New MyMenuItem With {.Header = If(IsFolder, "打开存档文件夹", "打开截图"), .Padding = New Thickness(0, 2, 0, 0)}
+        AddHandler OpenItem.Click, Sub(sender, e)
+                                       If IsFolder Then
+                                           OpenSaveFolder(Path)
+                                       Else
+                                           OpenScreenshot(Path)
+                                       End If
+                                   End Sub
+        Dim ShowItem As New MyMenuItem With {.Header = "在文件夹中显示"}
+        AddHandler ShowItem.Click, Sub(sender, e) OpenExplorer(Path)
+        Dim RemoveItem As New MyMenuItem With {.Header = "删除", .Padding = New Thickness(0, 0, 0, 2)}
+        AddHandler RemoveItem.Click, Sub(sender, e) DeleteItemSafe(Path, IsFolder)
+        Menu.Items.Add(OpenItem)
+        Menu.Items.Add(ShowItem)
+        Menu.Items.Add(RemoveItem)
+        Return Menu
+    End Function
+
+    ''' <summary>
+    ''' 删除截图或存档（进回收站），并刷新对应列表。
+    ''' </summary>
+    Private Sub DeleteItemSafe(Path As String, IsFolder As Boolean)
+        Try
+            If McLaunchLoader.State = LoadState.Loading Then
+                Hint("游戏正在启动，请稍后再删除！", HintType.Red)
+                Return
+            End If
+            If PageInstanceLeft.Instance IsNot Nothing AndAlso McInstanceLock.IsLocked(PageInstanceLeft.Instance) Then
+                Hint("该版本正在被修改，请稍后再删除！", HintType.Red)
+                Return
+            End If
+            Dim Name As String = IO.Path.GetFileName(Path.TrimEnd("\"c))
+            If MyMsgBox($"确定要删除{If(IsFolder, "存档 ", "截图 ")}{Name} 吗？" & vbCrLf & "文件会被放入回收站，可以随时还原。",
+                        "删除确认", "删除", "取消", IsWarn:=True) <> 1 Then Return
+            Dim Result As Boolean?
+            If IsFolder Then
+                Result = DirectoryUtils.Delete(Path, toRecycleBin:=True)
+            Else
+                Result = FileUtils.Delete(Path, toRecycleBin:=True)
+            End If
+            If Result = False Then
+                Hint("删除失败，请关闭游戏或相关程序后重试！", HintType.Red)
+            Else
+                Hint("已删除到回收站", HintType.Green)
+            End If
+            If IsFolder Then
+                RefreshSaveList()
+            Else
+                RefreshScreenshotList()
+            End If
+        Catch ex As Exception
+            Logger.Error(ex, $"删除失败（{Path}）", LogBehavior.Alert)
+        End Try
+    End Sub
+
+#End Region
+
+#End Region
 
 End Class
