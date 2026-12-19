@@ -22,6 +22,8 @@ Imports System.Threading
 Public Class UpdateInfo
     ''' <summary>目标版本号，例如 "2.9.1.0"。</summary>
     Public Property Version As String = ""
+    ''' <summary>版本显示名（如 "PCL Refined Launcher 正式版1.0.6.4"；GitHub 来源时为 Release 标题）。</summary>
+    Public Property VersionName As String = ""
     ''' <summary>更新包下载地址（原始地址，未经过镜像）。</summary>
     Public Property DownloadUrl As String = ""
     ''' <summary>更新包文件名，例如 "PCL.exe" / "PCL.zip"。</summary>
@@ -73,6 +75,9 @@ Public Module ModUpdate
 
     ''' <summary>当前整数版本号，配合更新源的 VersionCode 使用；0 表示只按版本名字符串比较。</summary>
     Public Property CurrentVersionCode As Integer = 0
+
+    ''' <summary>当前版本的显示名称（如 "正式版 1.0.6.3"），用于更新提示文案；为空时回退到版本号。</summary>
+    Public Property CurrentVersionDisplay As String = ""
 
     ''' <summary>更新信息源，按顺序尝试。支持 GitHub Releases API 与简单 manifest JSON 两种格式。</summary>
     Public Property InfoSources As New List(Of String) From {
@@ -130,6 +135,33 @@ Public Module ModUpdate
             End Try
         End Get
     End Property
+
+    ''' <summary>正式版更新源。</summary>
+    Public Const ReleaseUpdateUrl As String = "https://pcl-refined-launcher-update.pages.dev/version.json"
+    ''' <summary>快照版更新源（与 version.json 格式相同，需部署 snapshot.json）。</summary>
+    Public Const SnapshotUpdateUrl As String = "https://pcl-refined-launcher-update.pages.dev/snapshot.json"
+
+    ''' <summary>按更新线路重建更新源列表：0 正式版，1 快照版，其余值按正式版处理。</summary>
+    Public Sub ApplyUpdateChannel(channel As Integer)
+        ApplyUpdateChannels(If(channel = 1, SnapshotUpdateUrl, ReleaseUpdateUrl))
+    End Sub
+
+    ''' <summary>按指定地址（可传多个，逗号分隔）重建更新源列表。</summary>
+    Public Sub ApplyUpdateChannels(urls As String)
+        Dim list As New List(Of String)
+        If Not String.IsNullOrWhiteSpace(urls) Then
+            For Each raw In urls.Split({","c}, StringSplitOptions.RemoveEmptyEntries)
+                Dim url = raw.Trim()
+                If url.Length > 0 Then list.Add(url & If(url.IndexOf("?"c) >= 0, "&", "?") & "t=" & DateTime.Now.Ticks.ToString())
+            Next
+        End If
+        SyncLock InfoSources
+            InfoSources.Clear()
+            For Each url In list
+                InfoSources.Add(url)
+            Next
+        End SyncLock
+    End Sub
 
 #End Region
 
@@ -214,7 +246,11 @@ Public Module ModUpdate
     ''' <summary>拉取最新版本信息（阻塞，请在后台线程调用）。失败抛出 <see cref="UpdateException"/>。</summary>
     Public Function GetLatestInfo() As UpdateInfo
         Dim errors As New List(Of String)
-        For Each src In InfoSources
+        Dim sources As String()
+        SyncLock InfoSources
+            sources = InfoSources.ToArray()
+        End SyncLock
+        For Each src In sources
             If String.IsNullOrWhiteSpace(src) Then Continue For
             For attempt = 0 To RetryCount
                 Try
@@ -233,6 +269,66 @@ Public Module ModUpdate
         Throw New UpdateException("无法连接更新服务器。" & vbCrLf & String.Join(vbCrLf, errors.Take(4)))
     End Function
 
+#Region "更新文案"
+
+    ''' <summary>把整数版本号还原为 "主.次.修订.编译"（1000604 → 1.0.6.4），用于提示文案。</summary>
+    Public Function VersionStringFromCode(code As Integer) As String
+        If code <= 0 Then Return ""
+        Dim major = code \ 1000000
+        Dim minor = (code \ 10000) Mod 100
+        Dim patch = (code \ 100) Mod 100
+        Dim build = code Mod 100
+        Return major & "." & minor & "." & patch & "." & build
+    End Function
+
+    ''' <summary>从版本显示名推断通道（"快照版"/"正式版"），推断不出返回空字符串。</summary>
+    Public Function BranchFromVersionName(name As String) As String
+        If String.IsNullOrWhiteSpace(name) Then Return ""
+        If name.Contains("快照") Then Return "快照版"
+        If name.Contains("正式") Then Return "正式版"
+        Return ""
+    End Function
+
+    ''' <summary>当前版本的展示文本（如 "正式版 1.0.6.3"）。</summary>
+    Public Function GetCurrentVersionDisplay() As String
+        If Not String.IsNullOrWhiteSpace(CurrentVersionDisplay) Then Return CurrentVersionDisplay.Trim()
+        If CurrentVersionCode > 0 Then Return VersionStringFromCode(CurrentVersionCode)
+        Return CurrentVersion
+    End Function
+
+    ''' <summary>服务器版本的展示文本（如 "正式版 1.0.6.4"）。</summary>
+    Public Function GetServerVersionDisplay(info As UpdateInfo) As String
+        If info Is Nothing Then Return ""
+        Dim number As String = If(info.VersionCode > 0, VersionStringFromCode(info.VersionCode), info.Version)
+        Dim branch = BranchFromVersionName(info.VersionName)
+        If branch <> "" AndAlso Not number.StartsWith(branch, StringComparison.Ordinal) Then Return branch & " " & number
+        Return number
+    End Function
+
+    ''' <summary>更新提示首行：当前版本 → 服务器最新版本。</summary>
+    Public Function BuildVersionHeadline(info As UpdateInfo) As String
+        Return "当前版本 " & GetCurrentVersionDisplay() & "  →  服务器最新版本 " & GetServerVersionDisplay(info)
+    End Function
+
+    ''' <summary>把更新日志整理成适合弹窗显示的文本：统一换行、去行尾空白、去掉首尾空行。</summary>
+    Public Function FormatUpdateLogText(log As String) As String
+        If String.IsNullOrWhiteSpace(log) Then Return ""
+        Dim lines = log.Replace(vbCrLf, vbLf).Replace(vbCr, vbLf).Split(ControlChars.Lf)
+        Dim out As New List(Of String)
+        For Each raw In lines
+            out.Add(raw.TrimEnd())
+        Next
+        While out.Count > 0 AndAlso out(0).Trim().Length = 0
+            out.RemoveAt(0)
+        End While
+        While out.Count > 0 AndAlso out(out.Count - 1).Trim().Length = 0
+            out.RemoveAt(out.Count - 1)
+        End While
+        Return String.Join(vbCrLf, out)
+    End Function
+
+#End Region
+
     ''' <summary>
     ''' 静默自动更新（原版 PCL2 的行为）：发现新版本就在后台下载、校验、替换并重启，不弹更新窗口。
     ''' interactive=True 时（手动点「检查更新」）会在没有新版本或失败时用界面提示反馈。
@@ -249,10 +345,22 @@ Public Module ModUpdate
                     If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：发现新版本 " & info.Version)
                     '---- 询问用户是否立即更新（与原版 PCL 一致：发现更新！→ 更新！冲！/取消）----
                     If Not info.Mandatory Then
+                        '更新日志：优先从公告链接（announce.json）的 Content 获取，失败回退本地公告缓存，最后回退 version.json 的 UpdateLog
+                        Dim changelog As String = info.Changelog
+                        Try
+                            changelog = ModAnnouncement.GetUpdateLogText(info.Changelog)
+                        Catch ex As Exception
+                            If Logger.Instance IsNot Nothing Then Logger.Warn(ex, "获取更新日志失败，改用更新源自带日志")
+                            changelog = info.Changelog
+                        End Try
+                        Dim logText As String = FormatUpdateLogText(changelog)
+                        Dim caption As String = BuildVersionHeadline(info) & vbCrLf & vbCrLf &
+                            If(logText <> "", logText, "（暂无更新日志）") & vbCrLf & vbCrLf &
+                            "是否立即下载并更新？"
                         Dim confirmed As Boolean = False
                         RunInUi(
                             Sub()
-                                confirmed = (MyMsgBox("发现启动器更新，是否立即下载？", "发现更新！", "更新！冲！", "取消") = 1)
+                                confirmed = (MyMsgBox(caption, "发现更新！", "更新！冲！", "取消") = 1)
                             End Sub)
                         If Not confirmed Then
                             If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：用户取消了本次更新")
@@ -298,6 +406,7 @@ Public Module ModUpdate
         If json.IndexOf("""assets""", StringComparison.Ordinal) >= 0 Then
             '---- GitHub Releases API ----
             info.Version = JsonValue(json, "tag_name")
+            info.VersionName = JsonValue(json, "name")
             info.Changelog = JsonValue(json, "body")
 
             Dim assets = JsonArrayRegion(json, "assets")
@@ -325,6 +434,7 @@ Public Module ModUpdate
             '---- 简单 manifest ----
             info.Version = JsonValue(json, "version")
             If String.IsNullOrWhiteSpace(info.Version) Then info.Version = JsonValue(json, "versionName") '兼容 PCL Refined Launcher 的 version.json
+            info.VersionName = JsonValue(json, "versionName")
             info.DownloadUrl = JsonValue(json, "url")
             If String.IsNullOrWhiteSpace(info.DownloadUrl) Then info.DownloadUrl = JsonValue(json, "download_url")
             If String.IsNullOrWhiteSpace(info.DownloadUrl) Then info.DownloadUrl = JsonValue(json, "downloadUrl")
@@ -340,6 +450,7 @@ Public Module ModUpdate
             If Long.TryParse(JsonValue(json, "size"), size) Then info.Size = size
         End If
 
+        If String.IsNullOrWhiteSpace(info.VersionName) Then info.VersionName = info.Version
         If String.IsNullOrWhiteSpace(info.FileName) Then
             '没写 file_name 时从下载地址推断，否则 zip 会被当成未知类型
             Try

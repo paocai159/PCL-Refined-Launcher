@@ -21,8 +21,9 @@ Public Class Application
                 ModUpdate.PassUpdatedVersion = True
                 '本地整数版本号，直接由程序集版本换算（0.0.5.1 → 501），不用再手写
                 ModUpdate.CurrentVersionCode = ModUpdate.VersionCodeFromVersionString(VersionBaseName)
-                ModUpdate.InfoSources.Clear()
-                ModUpdate.InfoSources.Add("https://pcl-refined-launcher-update.pages.dev/version.json?t=" & DateTime.Now.Ticks.ToString())
+                ModUpdate.CurrentVersionDisplay = VersionDisplay '更新提示里显示的「当前版本」，如「正式版 1.0.6.3」
+                '更新源地址：按设置中的更新线路（正式版 / 快照版）
+                ModUpdate.ApplyUpdateChannel(Settings.Get(Of Integer)("UpdateChannel"))
                 '提前注册通知身份（AppUserModelId + 开始菜单快捷方式），保证第一条通知就有启动器图标
                 Try : ModNotify.EnsureReady() : Catch : End Try
                 '等主窗口加载完再检查；发现新版本直接后台下载、自动替换并重启，不弹更新窗口
