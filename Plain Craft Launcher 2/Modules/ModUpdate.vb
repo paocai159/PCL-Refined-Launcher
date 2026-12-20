@@ -138,8 +138,8 @@ Public Module ModUpdate
 
     ''' <summary>正式版更新源。</summary>
     Public Const ReleaseUpdateUrl As String = "https://pcl-refined-launcher-update.pages.dev/version.json"
-    ''' <summary>快照版更新源（与 version.json 格式相同，需部署 snapshot.json）。</summary>
-    Public Const SnapshotUpdateUrl As String = "https://pcl-refined-launcher-update.pages.dev/snapshot.json"
+    ''' <summary>快照版更新源（与 version.json 格式相同）。</summary>
+    Public Const SnapshotUpdateUrl As String = "https://pcl-refined-launcher-beta-update.pages.dev/version.json"
 
     ''' <summary>按更新线路重建更新源列表：0 正式版，1 快照版，其余值按正式版处理。</summary>
     Public Sub ApplyUpdateChannel(channel As Integer)
@@ -345,14 +345,8 @@ Public Module ModUpdate
                     If Logger.Instance IsNot Nothing Then Logger.Info("自动更新：发现新版本 " & info.Version)
                     '---- 询问用户是否立即更新（与原版 PCL 一致：发现更新！→ 更新！冲！/取消）----
                     If Not info.Mandatory Then
-                        '更新日志：优先从公告链接（announce.json）的 Content 获取，失败回退本地公告缓存，最后回退 version.json 的 UpdateLog
+                        '更新日志：直接使用服务器新版本链接（version.json）里的 UpdateLog 字段
                         Dim changelog As String = info.Changelog
-                        Try
-                            changelog = ModAnnouncement.GetUpdateLogText(info.Changelog)
-                        Catch ex As Exception
-                            If Logger.Instance IsNot Nothing Then Logger.Warn(ex, "获取更新日志失败，改用更新源自带日志")
-                            changelog = info.Changelog
-                        End Try
                         Dim logText As String = FormatUpdateLogText(changelog)
                         Dim caption As String = BuildVersionHeadline(info) & vbCrLf & vbCrLf &
                             If(logText <> "", logText, "（暂无更新日志）") & vbCrLf & vbCrLf &

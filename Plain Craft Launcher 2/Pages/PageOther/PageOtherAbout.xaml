@@ -210,6 +210,11 @@
                                     local:CustomEventService.EventType="打开网页" local:CustomEventService.EventData="https://github.com/HMCL-dev/HMCL/blob/main/LICENSE" />
                 </Grid>
             </local:MyCard>
+            <local:MyCard Margin="0,0,0,15" Title="开发者的话" IsSwapped="True" CanSwap="True">
+                <StackPanel Margin="25,39,23,20">
+                    <TextBlock LineHeight="17" TextWrapping="Wrap" Text="感谢你使用 PCL Refined Launcher！本启动器由 a泡菜吃米醋 在 PCL2 基础上维护。如果你在使用过程中遇到问题或有建议，欢迎到 GitHub 反馈；也感谢每一位使用和支持它的人。" />
+                </StackPanel>
+            </local:MyCard>
         </StackPanel>
     </local:MyScrollViewer>
 </local:MyPageRight>

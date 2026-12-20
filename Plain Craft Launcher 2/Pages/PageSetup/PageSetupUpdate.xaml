@@ -21,7 +21,7 @@
                         <local:MyComboBox Grid.Row="0" x:Name="ComboUpdateChannel" Grid.ColumnSpan="2" local:SettingService.Key="UpdateChannel" Grid.Column="1"
                             ToolTip="选择启动器自动更新与「检查更新」使用的更新线路。&#xa;正式版：稳定版本；快照版：提前体验新功能。">
                             <local:MyComboBoxItem Content="正式版" local:SettingService.Value="0" IsSelected="True" ToolTip="使用正式版更新源（version.json）。" />
-                            <local:MyComboBoxItem Content="快照版" local:SettingService.Value="1" ToolTip="使用快照版更新源（snapshot.json）。" />
+                            <local:MyComboBoxItem Content="快照版" local:SettingService.Value="1" ToolTip="使用快照版更新源。" />
                         </local:MyComboBox>
                     </Grid>
                 </StackPanel>

@@ -6,6 +6,9 @@ Public Class PageLaunchRight
     ''' <summary>本次运行是否已经检查过公告弹窗（避免页面切换时重复弹出）。</summary>
     Private Shared _announcementChecked As Boolean = False
 
+    ''' <summary>设置页取消「关闭所有公告」时用于跳过本次刷新，避免取消操作又弹出公告。</summary>
+    Friend Shared _suppressActivityRefresh As Boolean = False
+
     Private Sub Init() Handles Me.Loaded
         PanBack.ScrollToHome()
         PanLog.Visibility = ModeDebug.ToVisibility
@@ -18,10 +21,28 @@ Public Class PageLaunchRight
 
 #Region "公告"
 
-    ''' <summary>启动时拉取远程公告，成功后弹出公告窗口；「不再显示」后同一公告不再弹出。</summary>
-    Private Sub ShowAnnouncementPopupIfNeeded()
+    ''' <summary>启动时尝试显示远程公告；「不再显示」或设置里关闭公告后不再弹出。</summary>
+    Public Shared Sub ShowAnnouncementPopupIfNeeded()
         If _announcementChecked Then Return
         _announcementChecked = True
+        ShowAnnouncementAsync()
+    End Sub
+
+    ''' <summary>在设置里重新开启公告后调用：标记已检查并立即检查、弹出公告。</summary>
+    Public Shared Sub RefreshAnnouncement()
+        _announcementChecked = True
+        ShowAnnouncementAsync()
+    End Sub
+
+    Friend Shared Sub OnSystemActivityChanged(Value As Integer)
+        If _suppressActivityRefresh Then
+            _suppressActivityRefresh = False
+            Return
+        End If
+        If Value <> 2 Then RefreshAnnouncement()
+    End Sub
+
+    Private Shared Sub ShowAnnouncementAsync()
         If Settings.Get(Of Integer)("SystemSystemActivity") = 2 Then Return
         Global.System.Threading.Tasks.Task.Run(
             Sub()
@@ -35,14 +56,12 @@ Public Class PageLaunchRight
     End Sub
 
     ''' <summary>弹出公告窗口。必须在 UI 线程调用。</summary>
-    Private Sub ShowAnnouncementPopup(Item As ModAnnouncement.AnnounceItem)
+    Private Shared Sub ShowAnnouncementPopup(Item As ModAnnouncement.AnnounceItem)
         If Item Is Nothing Then Return
         Dim Activity As Integer = Settings.Get(Of Integer)("SystemSystemActivity")
         If Activity = 2 Then Return
         Dim Level As String = If(Item.Level, "").Trim.ToLowerInvariant()
         If Activity = 1 AndAlso (Level = "" OrElse Level = "info") Then Return
-        Dim Key As String = ModAnnouncement.GetAnnouncementKey(Item)
-        If Not String.IsNullOrEmpty(Key) AndAlso Settings.Get(Of String)("AnnouncementDismissed") = Key Then Return
         Dim Text As String = Item.Content
         If Not String.IsNullOrWhiteSpace(Item.Link) Then
             Text &= vbCrLf & If(String.IsNullOrWhiteSpace(Item.LinkText), Item.Link, Item.LinkText & "：" & Item.Link)
@@ -51,9 +70,11 @@ Public Class PageLaunchRight
             Text &= vbCrLf & vbCrLf & "发布时间：" & Item.Time
         End If
         Dim Result As Integer = MyMsgBox(Text, Item.Title, "关闭", "不再显示")
-        If Result = 2 Then Settings.Set("AnnouncementDismissed", Key)
+        If Result = 2 Then
+            '与 设置 → 更新 → 启动器公告 接通：不再显示 = 关闭所有公告，设置页同步显示「关闭所有公告」
+            Settings.Set("SystemSystemActivity", 2)
+        End If
     End Sub
-
 #End Region
 
 #Region "主页"
