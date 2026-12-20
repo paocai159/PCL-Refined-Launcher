@@ -305,9 +305,9 @@ Public Module ModUpdate
         Return number
     End Function
 
-    ''' <summary>更新提示首行：当前版本 → 服务器最新版本。</summary>
+    ''' <summary>更新提示首行：当前版本 → 最新版本。</summary>
     Public Function BuildVersionHeadline(info As UpdateInfo) As String
-        Return "当前版本 " & GetCurrentVersionDisplay() & "  →  服务器最新版本 " & GetServerVersionDisplay(info)
+        Return "当前版本 " & GetCurrentVersionDisplay() & "  →  " & GetServerVersionDisplay(info)
     End Function
 
     ''' <summary>把更新日志整理成适合弹窗显示的文本：统一换行、去行尾空白、去掉首尾空行。</summary>
